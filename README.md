@@ -9,6 +9,8 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
+O `pnpm start` abre um túnel do Expo. Com o celular conectado à internet, leia o QR code no Expo Go (Android) ou na Câmera (iOS). O endereço do túnel é público. Compartilhe o link apenas com pessoas de confiança e encerre o servidor com Ctrl+C ao terminar. Se o celular e o computador estiverem na mesma rede, use `pnpm run start:lan` para conectar sem túnel.
+
 Use `pnpm run web`, `pnpm run android` ou `pnpm run ios` para abrir o alvo configurado. Para validar:
 
 ```sh

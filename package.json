@@ -45,7 +45,8 @@
   },
   "scripts": {
     "refs": "node scripts/refs.mjs",
-    "start": "expo start",
+    "start": "expo start --go --tunnel",
+    "start:lan": "expo start --go --lan",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
