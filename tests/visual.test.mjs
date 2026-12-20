@@ -170,3 +170,83 @@ test('REF-03 offline seed covers each explicit type', (t) => {
     );
   }
 });
+
+const chessEn = 'chess game, premium minimalist, dark wood, gold accents';
+const chessPt =
+  'jogo de xadrez, minimalista premium, madeira escura, detalhes dourados';
+test('REF-04 directions, evidence, gaps and strict filters', (t) => {
+  const run = lab(t, true);
+  const brief = (q, ...flags) => run(['brief', '--offline', q, ...flags]);
+  const en = run(['brief', chessEn]);
+  assert.deepEqual(en.results, brief(chessPt).results);
+  assert.deepEqual(
+    en.results.map((r) => [r.id, r.score, r.gaps.length]),
+    [
+      ['chess-ultra', 80, 0],
+      ['battle-chess', 40, 2],
+    ],
+  );
+  assert.equal(brief('chess dark fantasy').results[0].id, 'battle-chess');
+  assert.equal(
+    brief('chess pixel art').results[0].gaps[0],
+    'style=pixel art retro',
+  );
+  assert.match(brief('chess pixel art').missing, /parciais/);
+  assert.deepEqual(brief('chess', '--style', 'pixel art').results, []);
+  assert.deepEqual(brief('quasar dark fantasy').results, []);
+  assert.deepEqual(
+    brief('menu principal mobile', '--style', 'premium').results,
+    [],
+  );
+  assert.deepEqual(
+    brief(
+      'chess',
+      '--type',
+      'gameplay',
+      '--style',
+      'minimalista premium',
+      '--material',
+      'dark wood',
+      '--color',
+      'dourado',
+      '--detail',
+      'gold accents',
+    ).results.map((r) => r.id),
+    ['chess-ultra'],
+  );
+  for (const [pt, en, id] of [
+    ['medieval fantástico', 'medieval fantasy', 'battle-chess'],
+    ['fantasia sombria', 'dark fantasy', 'battle-chess'],
+    ['cartoon casual', 'casual cartoon', 'fall-course'],
+    ['pixel art retrô', 'retro pixel art', 'valley-farm'],
+    ['sci-fi futurista', 'futuristic sci-fi', 'space-flight'],
+    ['cozy relaxante', 'relaxing cozy', 'island-town'],
+  ]) {
+    assert.equal(brief(pt).results[0].id, id);
+    assert.deepEqual(brief(pt).results, brief(en).results);
+  }
+});
+test('REF-04 add and index validate structured evidence', (t) => {
+  const run = lab(t);
+  run(
+    ['add', 'references/chess-ultra', '--style', 'cozy'],
+    undefined,
+    undefined,
+    2,
+  );
+  const added = run(['add', 'references/chess-ultra', '--style', 'premium']);
+  assert.deepEqual(run(['index', '--material', 'madeira escura']), [added]);
+  assert.deepEqual(run(['index', '--type', 'ui']), []);
+  run(['index', '--color', '?'], undefined, undefined, 2);
+});
+test('REF-04 hybrid never infers attributes from a filename', (t) => {
+  const run = lab(t);
+  const args = ['research', 'pause menu', '--color', 'verde'];
+  assert.deepEqual(
+    run(args, 'ghostchess', [{ ...pause, sha: 'a'.repeat(40) }]).results,
+    [],
+  );
+  const rows = run(args, 'ghostchess', [pause]).results;
+  assert.equal(rows[0].screen, 'pause');
+  assert.deepEqual(run([...args, '--offline']).results, rows);
+});

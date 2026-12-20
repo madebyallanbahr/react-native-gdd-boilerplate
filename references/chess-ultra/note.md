@@ -1,0 +1,1 @@
+Galeria Steam para PC, dispositivo não confirmado. Mesa com veios escuros, coordenadas douradas finas e históricos nos cantos. Leitura premium minimalista pelo miolo livre e acabamentos discretos. Hipótese: testar uma marca dupla na casa ativa para distingui-la sem depender da cor.

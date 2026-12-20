@@ -70,3 +70,35 @@ O JSON informa a intenção e cada ficha tipada. Em meta.json, type é opcional 
 Brief e research exigem tipo e tela compatíveis antes de pontuar. A palavra mobile também exige a tag. O ranking usa termos parciais e sinônimos como jogo/game, opções/settings e cadeira/chair. Tipo e tela contam como tags. Nos recursos, termos específicos precisam de alguma correspondência no título ou nas tags. Em menus o tipo de tela pode fornecer um resultado parcial mesmo quando algum qualificador não aparece. Confira os motivos. Para evitar rede no brief é preciso cobrir todos os termos relevantes em uma única ficha compatível. Uma nota sobre pausa de simulação não basta. Search sem flag preserva o acesso a notas antigas quando não há ficha compatível.
 
 A [avaliação das fontes](VISUAL-SOURCES.md) distingue imagem inspecionada, descoberta e licença. As URLs são dados. Confira a origem e o direito de uso antes de abrir ou compartilhar. Observe contraste, percurso do olhar, densidade, ações e feedback. Uma captura estática não prova animação, resposta ao toque ou acessibilidade. Derive uma hipótese funcional e esboce uma solução original. Por exemplo, em vez de reproduzir a coluna de Asphalt, teste retomar perto do polegar e sair em ação secundária com confirmação. Compare erros e tempo para voltar ao jogo.
+
+## REF-04 · Direção artística
+
+```sh
+pnpm run refs brief --offline "chess game, premium minimalist, dark wood, gold accents"
+pnpm run refs brief --offline "jogo de xadrez, minimalista premium, madeira escura, detalhes dourados" --json
+pnpm run refs research --offline --type gameplay "xadrez" --style "fantasia sombria"
+pnpm run refs brief --offline --type gameplay chess --material "dark wood" --color gold --detail "gold accents"
+pnpm run refs index --type gameplay --style "pixel art retrô"
+pnpm run refs research --type ui "pause menu" --color verde --sources ghostchess
+pnpm run refs brief --offline chess --style "pixel art"
+REFS_DIR=/tmp/estudos-ref04 pnpm run refs add references/chess-ultra --style premium
+```
+
+Os dois primeiros pedidos dão 80 pontos a [Chess Ultra](../references/chess-ultra/meta.json). Jogo e xadrez valem 10 cada nas tags. Cada conceito artístico registrado soma 20 uma vez. [Battle vs Chess](../references/battle-chess/meta.json) recebe 40 pelos dois termos e pelos detalhes dourados. Faltam madeira escura e o estilo pedido. Trocar a direção para dark fantasy coloca Battle vs Chess na frente. O filtro explícito de pixel art para xadrez retorna uma lacuna.
+
+Na linguagem natural, a expressão mais longa prevalece. Cor dourada sozinha não comprova detalhes dourados. A direção sugere busca visual se faltar tipo. Tela e plataforma continuam restrições. Havendo termos específicos como xadrez, pelo menos um deve constar no título ou nas tags. Sem contexto específico nem tela, exige-se alguma coincidência artística. Confira intent.direction, matched, gaps e reasons no JSON. Uma ficha com a mecânica ou tela certa pode ser parcial mesmo sem estilo confirmado. O restante da pontuação e o desempate seguem REF-01.
+
+Os filtros --style, --color, --material e --detail exigem todos os valores, inclusive repetições ou listas separadas por vírgula. Funcionam também sem texto livre. Use --type technical para manter termos como green na busca técnica. Em add os filtros conferem a ficha antes da cópia. Em index restringem a listagem. Registre em meta.json apenas campos observados em referências visuais tipadas, por exemplo:
+
+```json
+{
+  "direction": {
+    "style": ["premium minimalist"],
+    "color": ["gold"],
+    "material": ["dark wood"],
+    "detail": ["gold accents"]
+  }
+}
+```
+
+Consulte o [vocabulário PT/EN](../scripts/direction.mjs) para variantes. Valores desconhecidos em campos estruturados são inválidos. No texto livre ficam como termos comuns. Estilo é uma interpretação editorial da captura. Títulos, notas, tags automáticas e nomes de arquivo não confirmam direção. Sem cobertura em uma ficha, brief pode consultar os mesmos índices de REF-03. A consulta continua local. Research força a tentativa e --offline impede a rede.

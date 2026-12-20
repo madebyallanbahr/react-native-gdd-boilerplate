@@ -31,3 +31,18 @@ A ausência de uma API confirmada aqui indica apenas o limite desta avaliação.
 | [GDC Vault](https://gdcvault.com/terms) e [Game Developer](https://www.gamedeveloper.com/keyword/sponsor-resource-center) | Palestras e artigos contextualizam decisões. Sem autorização ampla de republicação identificada nos [termos Informa](https://www.informa.com/generic-content/terms--conditions/). |
 | [App Store](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/) | Search API documentada em arquivo, com finalidade promocional e consulta remota. Imagens podem conter montagem publicitária. |
 | [Google Play](https://developers.google.com/android-publisher) e [Steam](https://partner.steamgames.com/doc/webapi_overview) | APIs de publicação ou serviços com escopos e autenticação específicos. Não confirmamos permissão geral de republicação de screenshots. |
+
+## REF-04 · Amostra de partidas em 20/12/2026
+
+Inspeção das miniaturas oficiais de 600 × 338 da galeria Steam para PC. Cada meta.json contém a URL direta examinada e os limites de uso. Apenas links e análise própria no repositório. A Steam não foi adicionada ao coletor. Nenhuma captura confirma o dispositivo, toque ou acessibilidade.
+
+| Galeria | Ficha e indício usado na classificação |
+| --- | --- |
+| [Chess Ultra](https://store.steampowered.com/app/518060/) | [Minimalista premium](../references/chess-ultra/note.md) pelo centro livre e filetes dourados |
+| [Battle vs Chess](https://store.steampowered.com/app/211050/) | [Medieval fantástico e dark fantasy](../references/battle-chess/note.md) pelas armaduras e pedra em brasa |
+| [Fall Guys](https://store.steampowered.com/app/1097150/) | [Cartoon casual](../references/fall-course/note.md) pelos volumes arredondados em cores vivas |
+| [Stardew Valley](https://store.steampowered.com/app/413150/) | [Pixel art retrô](../references/valley-farm/note.md) pelas bordas em degraus |
+| [No Man’s Sky](https://store.steampowered.com/app/275850/) | [Sci-fi futurista](../references/space-flight/note.md) pela nave e estrutura luminosa |
+| [Townscaper](https://store.steampowered.com/app/1291340/) | [Cozy relaxante](../references/island-town/note.md) pelo agrupamento de casas sobre água calma |
+
+A [pausa do GhostChess](https://github.com/IanNorris/GhostChess/blob/5551995882633400600f06bfcd959056aa48eee3/screenshots/07-pause-menu.png) mostra Resume verde. O coletor só associa essa cor ao nome e blob inspecionados. Outro conteúdo exige nova análise.

@@ -164,7 +164,7 @@ export function visualEntries(name, data) {
       const revision = observed
         ? '5551995882633400600f06bfcd959056aa48eee3'
         : 'HEAD';
-      return candidate(
+      const row = candidate(
         'https://github.com/' +
           ghost +
           '/blob/' +
@@ -179,6 +179,8 @@ export function visualEntries(name, data) {
             'Classificação pelo nome do arquivo. Imagem não inspecionada.'),
         screen,
       );
+      if (observed && screen === 'pause') row.direction = { color: ['green'] };
+      return row;
     }
     if (name === 'unciv') {
       const label = item.name.slice(0, -4).replace(/([a-z])([A-Z])/g, '$1 $2');

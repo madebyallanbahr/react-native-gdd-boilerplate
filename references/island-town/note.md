@@ -1,0 +1,1 @@
+Galeria Steam para PC, dispositivo não confirmado. Casas claras de telhados quentes agrupadas sobre água azul com amplo espaço livre. Hipótese: testar uma sombra discreta no próximo ponto de construção.
