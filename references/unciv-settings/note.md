@@ -1,0 +1,1 @@
+Estratégia, recurso Android. PNG inspecionado em fundo contrastante. Três engrenagens brancas vazadas, a maior à esquerda. O arquivo isolado não comprova tamanho de toque nem comportamento. Testar uma silhueta original de ajuste em 24 dp.

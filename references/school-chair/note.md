@@ -1,0 +1,1 @@
+Prévia inspecionada no Poly Haven. Concha azul escura, três aberturas verticais no encosto e pernas tubulares finas. Testar se as aberturas permanecem legíveis à distância. Sem jogo, plataforma ou interação declarados. Geometria e custo em aparelho não medidos.

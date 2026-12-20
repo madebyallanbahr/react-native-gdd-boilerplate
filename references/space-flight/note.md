@@ -1,0 +1,1 @@
+Galeria Steam para PC, dispositivo não confirmado. Nave diante de uma estrutura geométrica escura com luzes vermelhas e feixe ao centro. Hipótese: testar um anel interrompido para enquadrar a entrada.

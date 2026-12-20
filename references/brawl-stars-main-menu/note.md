@@ -1,0 +1,1 @@
+Captura inspecionada · jogo mobile de ação em equipe. SO e versão da captura não confirmados. Fundo ciano e personagem central. Play amarelo domina o canto inferior direito, ao lado do modo. Ícones sociais à direita e loja à esquerda. Hipótese para teste: separar a ação de iniciar dos atalhos sociais reduz toques acidentais.
