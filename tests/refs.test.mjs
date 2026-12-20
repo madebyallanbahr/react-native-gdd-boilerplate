@@ -13,7 +13,7 @@ import { join } from 'node:path';
 function run(command, prompt = '', dir = 'references', code = 0) {
   const result = spawnSync(
     process.execPath,
-    ['scripts/refs.mjs', command, prompt],
+    ['scripts/refs.mjs', command, '--offline', prompt],
     { encoding: 'utf8', env: { ...process.env, REFS_DIR: dir } },
   );
   assert.equal(result.status, code, result.stderr);

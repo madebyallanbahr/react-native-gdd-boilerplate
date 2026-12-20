@@ -1,5 +1,16 @@
-import { readdirSync, readFileSync, lstatSync } from 'node:fs';
-import { join } from 'node:path';
+import { research } from './research.mjs';
+import { parseArgs } from 'node:util';
+import { basename, resolve, join } from 'node:path';
+import {
+  mkdirSync,
+  writeFileSync,
+  copyFileSync,
+  constants,
+  rmSync,
+  readdirSync,
+  readFileSync,
+  lstatSync,
+} from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const [command, ...args] = process.argv.slice(2);
 const root =
@@ -52,20 +63,21 @@ function terms(s) {
     ),
   ];
 }
-function index() {
+function index(base = root, only) {
   const rows = [];
   let ids;
   try {
-    ids = readdirSync(root).sort();
+    if (!lstatSync(base).isDirectory()) throw Error();
+    ids = only ? [only] : readdirSync(base).sort();
   } catch {
     console.error('Diretório de referências indisponível.');
     process.exitCode = 1;
     return rows;
   }
   for (const id of ids) {
-    const dir = join(root, id);
-    if (!lstatSync(dir).isDirectory()) continue;
+    const dir = join(base, id);
     try {
+      if (!lstatSync(dir).isDirectory()) continue;
       if (!/^[a-z0-9-]+$/.test(id)) throw Error();
       function local(name) {
         const path = join(dir, name);
@@ -85,11 +97,19 @@ function index() {
         ![title, source, rights, date, note].every(
           (x) => typeof x === 'string' && x.trim(),
         ) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        new Date(date).toISOString().slice(0, 10) !== date ||
         !Array.isArray(tags) ||
         !tags.length ||
         !tags.every((t) => typeof t === 'string' && terms(t).length) ||
         !Array.isArray(assets) ||
-        !assets.every((a) => typeof a === 'string' && local(a))
+        new Set(assets).size !== assets.length ||
+        !assets.every(
+          (a) =>
+            typeof a === 'string' &&
+            !/^(meta\.json|note\.md)$/i.test(a) &&
+            local(a),
+        )
       )
         throw Error();
       rows.push({ id, title, tags, source, rights, date, assets, note });
@@ -137,7 +157,12 @@ function markdown({ prompt, results, missing }) {
       .split(/\r\n?|\n/)
       .map((line) =>
         (
-          '> ' + line.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+          '> ' +
+          line
+            .replaceAll('&', '&amp;')
+            .replaceAll('\\', '&#92;')
+            .replaceAll('[', '&#91;')
+            .replaceAll('<', '&lt;')
         ).trimEnd(),
       )
       .join('\n');
@@ -159,11 +184,100 @@ function markdown({ prompt, results, missing }) {
     .filter(Boolean)
     .join('\n\n');
 }
-if (command === 'index') console.log(JSON.stringify(index(), null, 2));
-else if (['search', 'brief'].includes(command) && args.join(' ').trim()) {
-  const prompt = args.join(' '),
-    query = terms(prompt);
-  const results = index()
+function key(source) {
+  try {
+    const url = new URL(source);
+    url.hash = '';
+    return url.href.replace(/\/$/, '');
+  } catch {
+    return source.trim();
+  }
+}
+
+function save({ id, note, ...meta }, folder) {
+  const dir = join(root, id);
+  mkdirSync(dir);
+  try {
+    writeFileSync(
+      join(dir, 'meta.json'),
+      JSON.stringify(meta, null, 2) + '\n',
+      { flag: 'wx' },
+    );
+    writeFileSync(join(dir, 'note.md'), note + '\n', { flag: 'wx' });
+    for (const asset of meta.assets)
+      copyFileSync(
+        join(folder, asset),
+        join(dir, asset),
+        constants.COPYFILE_EXCL,
+      );
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+async function main() {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      offline: { type: 'boolean' },
+      json: { type: 'boolean' },
+      sources: { type: 'string', default: 'expo,rn,mdn' },
+    },
+  });
+  const prompt = positionals.join(' ').trim();
+  if (
+    !['index', 'brief', 'search', 'research', 'add'].includes(command) ||
+    (command !== 'index' && !prompt)
+  )
+    throw Error(
+      'Use refs index | add PASTA | brief PEDIDO | search PEDIDO | research TERMOS',
+    );
+  if (command === 'add' || command === 'research' || command === 'brief')
+    mkdirSync(root, { recursive: true });
+  let rows = index();
+  if (command === 'index') return console.log(JSON.stringify(rows, null, 2));
+  const sources = new Set(rows.map((r) => key(r.source)));
+  if (command === 'add') {
+    const folder = resolve(prompt);
+    const [row] = index(resolve(folder, '..'), basename(folder));
+    if (!row || process.exitCode || sources.has(key(row.source)))
+      throw Error('Ficha inválida ou fonte repetida.');
+    save(row, folder);
+    return console.log(
+      JSON.stringify(
+        index().find((r) => r.id === row.id),
+        null,
+        2,
+      ),
+    );
+  }
+  const query = terms(prompt);
+  const covered = rows.some((r) => {
+    const strong = terms([r.title, ...r.tags].join(' '));
+    return query.every((t) => strong.includes(t));
+  });
+  if (
+    !values.offline &&
+    query.length &&
+    !process.exitCode &&
+    (command === 'research' || (command === 'brief' && !covered))
+  ) {
+    let added = 0;
+    for (const row of await research(query, terms, values.sources)) {
+      if (sources.has(key(row.source))) continue;
+      try {
+        save(row);
+        sources.add(key(row.source));
+        if (++added === 3) break;
+      } catch {
+        console.error('Não foi possível criar', row.id);
+      }
+    }
+    if (added) rows = index();
+  }
+  const results = rows
     .map((r) => rank(r, query))
     .filter((r) => r.score)
     .sort((a, b) => b.score - a.score)
@@ -177,11 +291,16 @@ else if (['search', 'brief'].includes(command) && args.join(' ').trim()) {
       : 'Sem referências. Solicite evidência ou identifique a hipótese.',
   };
   console.log(
-    command === 'search' ? JSON.stringify(data, null, 2) : markdown(data),
+    command === 'brief' && !values.json
+      ? markdown(data)
+      : JSON.stringify(data, null, 2),
   );
-} else {
+}
+main().catch((error) => {
   console.error(
-    'node scripts/refs.mjs index | search "prompt" | brief "prompt"',
+    error.code
+      ? 'Falha ao ler opções ou arquivos. Verifique o ID e o diretório.'
+      : error.message,
   );
   process.exitCode = 2;
-}
+});
