@@ -1,0 +1,1 @@
+Captura Android inspecionada. Quebra-cabeça com grade clara acima de teclado numérico azul. Célula amarela contrasta com a faixa azul clara. Hipótese: seleção seguida de toque no número. A imagem não confirma a sequência.

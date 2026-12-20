@@ -1,0 +1,1 @@
+Captura inspecionada · jogo mobile de ação em equipe. SO e versão da captura não confirmados. Sobre azul, pares ON/OFF verdes e vermelhos no topo indicam som e pedidos de amizade. Botões azuis abaixo agrupam conta, suporte e idioma. Voltar e início nos cantos. Testar identificação do estado sem depender da cor.

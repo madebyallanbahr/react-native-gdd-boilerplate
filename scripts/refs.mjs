@@ -1,3 +1,4 @@
+import { intent, matches, types, screens } from './visual.mjs';
 import { research } from './research.mjs';
 import { parseArgs } from 'node:util';
 import { basename, resolve, join } from 'node:path';
@@ -24,11 +25,32 @@ const groups = [
   'turn-based turnos turno',
   'touch toque tap tocar',
   'menu menus',
-  'pause pausa',
+  'pause pausa pausado pausar paused',
+  'main principal inicial inicio home',
+  'settings configuracoes configuracao ajustes opcoes options preferencias',
+  'game jogo jogos games',
+  'mobile celular smartphone movel celulares',
+  'screen tela telas screens',
+  'model modelo modelos models',
+  'asset assets recurso recursos',
+  'ui interface interfaces',
+  'gameplay jogabilidade',
+  'visual visuais screenshot screenshots captura capturas',
+  'inventory inventario',
+  'icon icone icones icons',
+  'sprite sprites',
+  'technical tecnico tecnica',
+  'cards cartas',
+  'chair cadeira',
+  'wood madeira',
+  'sword espada',
+  'arrow seta',
+  'left esquerda',
+  'right direita',
   'accessibility acessibilidade contrast contraste',
   'runner corrida endless',
   'architecture arquitetura loop',
-  'composition composicao layout ui',
+  'composition composicao layout',
 ];
 const related = {
   chess: ['board', 'grid', 'turn-based', 'table', 'touch'],
@@ -50,6 +72,7 @@ function terms(s) {
           .normalize('NFD')
           .replace(/\p{M}/gu, '')
           .toLowerCase()
+          .replace(/(main|pause|settings)-menu/g, '$1 menu')
           .replace(/turn +based/g, 'turn-based')
           .match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || []
       )
@@ -91,6 +114,8 @@ function index(base = root, only) {
         rights,
         date,
         assets = [],
+        type,
+        screen,
       } = JSON.parse(readFileSync(local('meta.json'), 'utf8'));
       const note = readFileSync(local('note.md'), 'utf8').trim();
       if (
@@ -99,6 +124,9 @@ function index(base = root, only) {
         ) ||
         !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
         new Date(date).toISOString().slice(0, 10) !== date ||
+        (type !== undefined && !types.includes(type)) ||
+        (screen !== undefined &&
+          (!['ui', 'visual'].includes(type) || !screens.includes(screen))) ||
         !Array.isArray(tags) ||
         !tags.length ||
         !tags.every((t) => typeof t === 'string' && terms(t).length) ||
@@ -112,7 +140,18 @@ function index(base = root, only) {
         )
       )
         throw Error();
-      rows.push({ id, title, tags, source, rights, date, assets, note });
+      rows.push({
+        id,
+        title,
+        tags,
+        source,
+        rights,
+        date,
+        assets,
+        note,
+        type,
+        screen,
+      });
     } catch {
       console.error('Referência incompleta ou inválida:', JSON.stringify(id));
       process.exitCode = 1;
@@ -121,7 +160,41 @@ function index(base = root, only) {
   return rows;
 }
 function rank(row, query) {
-  const tags = terms(row.tags.join(' ')),
+  if (!query.length) return { ...row, score: 0 };
+  if (row.type && row.type !== 'technical') {
+    const specific = query.filter(
+      (t) =>
+        ![
+          'ui',
+          'game',
+          'visual',
+          'model',
+          'asset',
+          'screen',
+          'menu',
+          'mobile',
+          'gameplay',
+          'asset-2d',
+          'asset-3d',
+          '2d',
+          '3d',
+          'icon',
+          'sprite',
+        ].includes(t),
+    );
+    const strong = terms([row.title, ...row.tags, row.screen || ''].join(' '));
+    if (
+      specific.length &&
+      !specific.some((t) => strong.includes(t)) &&
+      !(row.screen && query.includes('menu'))
+    )
+      return { ...row, score: 0 };
+    query = query.filter(
+      (t) => !['visual', 'model', 'asset', 'screen'].includes(t),
+    );
+    if (!query.length) query = [row.type];
+  }
+  const tags = terms([...row.tags, row.screen || '', row.type || ''].join(' ')),
     title = terms(row.title),
     body = terms(row.note);
   const reasons = [];
@@ -223,7 +296,8 @@ async function main() {
     options: {
       offline: { type: 'boolean' },
       json: { type: 'boolean' },
-      sources: { type: 'string', default: 'expo,rn,mdn' },
+      sources: { type: 'string' },
+      type: { type: 'string' },
     },
   });
   const prompt = positionals.join(' ').trim();
@@ -253,10 +327,23 @@ async function main() {
       ),
     );
   }
-  const query = terms(prompt);
+  const words = terms(prompt);
+  const wanted = intent(words, values.type);
+  const query = words.filter((t) => t !== 'technical');
+  const eligible = (r) =>
+    matches(r, wanted) &&
+    (!wanted.type ||
+      wanted.type === 'technical' ||
+      !query.includes('mobile') ||
+      terms(r.tags.join(' ')).includes('mobile'));
   const covered = rows.some((r) => {
-    const strong = terms([r.title, ...r.tags].join(' '));
-    return query.every((t) => strong.includes(t));
+    if (!eligible(r)) return false;
+    const strong = terms(
+      [r.title, ...r.tags, r.screen || '', r.type || ''].join(' '),
+    );
+    return query.every(
+      (t) => (t === 'visual' && wanted.type === 'visual') || strong.includes(t),
+    );
   });
   if (
     !values.offline &&
@@ -265,7 +352,13 @@ async function main() {
     (command === 'research' || (command === 'brief' && !covered))
   ) {
     let added = 0;
-    for (const row of await research(query, terms, values.sources)) {
+    const candidates = await research(query, terms, values.sources, wanted);
+    for (const row of candidates
+      .filter(eligible)
+      .map((r) => ({ row: r, score: rank(r, query).score }))
+      .filter((x) => x.score)
+      .sort((a, b) => b.score - a.score)
+      .map((x) => x.row)) {
       if (sources.has(key(row.source))) continue;
       try {
         save(row);
@@ -277,14 +370,26 @@ async function main() {
     }
     if (added) rows = index();
   }
-  const results = rows
+  const seen = new Set();
+  const pool = rows.filter(eligible);
+  // Preserve legacy local search for untyped design notes.
+  const results = (
+    command === 'search' && !values.type && !pool.length ? rows : pool
+  )
     .map((r) => rank(r, query))
     .filter((r) => r.score)
     .sort((a, b) => b.score - a.score)
+    .filter((r) => {
+      const url = key(r.source);
+      if (seen.has(url)) return false;
+      seen.add(url);
+      return true;
+    })
     .slice(0, 3);
   const data = {
     warning,
     prompt,
+    intent: wanted,
     results,
     missing: results.length
       ? ''

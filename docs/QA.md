@@ -15,3 +15,18 @@ Em hardware de entrada, rode cinco minutos de partidas em release com Android St
 ## REF-02
 
 Linux, Node 22.23.2, 2026-12-20. Passaram `pnpm run check`, `pnpm run test:web` e `pnpm run test:native`. Smoke em pastas temporárias com `research canvas`, `research haptics` e `research accessibility` encontrou títulos de MDN, Expo e React Native. A CI simula as respostas sem rede. Não houve teste em aparelho nem validação manual de todas as páginas externas. A CLI não altera o app.
+
+## REF-03
+
+Linux, Node 22.23.2, 20/12/2026. Base 589b643 com REF-02 presente. Instalação congelada, check, test:web (2 testes) e test:native (exports Android e iOS) passaram. Não houve teste em dispositivo. A CI usa fetch simulado em tests/visual.test.mjs. O smoke real usou uma cópia nova de references em REFS_DIR para cada execução de node scripts/refs.mjs com --json e sem --type. Nas colunas, os números indicam fichas locais / novas externas / imagens inspecionadas manualmente. A linha de base informada era zero visuais nos 12 casos.
+
+| Pedido | brief --offline | brief | research | Evidência local e externa |
+| --- | --- | --- | --- | --- |
+| menu de jogo mobile | 1 / 0 / 1 | 1 / 0 / 1 | 1 / 1 / 2 | [Brawl Stars](https://interfaceingame.com/screenshots/brawl-stars-main-menu/) e [Simple Solitaire](https://github.com/TobiasBielefeld/Simple-Solitaire/blob/b421523616e192ad8304bc4ffafa53ce8a276908/fastlane/metadata/en/phoneScreenshots/1.png), ação principal e escolha de modalidade |
+| mobile game main menu | 1 / 0 / 1 | 1 / 0 / 1 | 1 / 1 / 2 | Mesmas imagens de início acima |
+| pause menu | 1 / 0 / 1 | 1 / 0 / 1 | 1 / 1 / 2 | [Asphalt 9](https://interfaceingame.com/screenshots/asphalt-9-legends-race-pause-menu/) e [GhostChess](https://github.com/IanNorris/GhostChess/blob/5551995882633400600f06bfcd959056aa48eee3/screenshots/07-pause-menu.png), retomar e sair com o jogo escurecido |
+| game settings menu | 1 / 0 / 1 | 1 / 0 / 1 | 1 / 1 / 2 | [Brawl Stars](https://interfaceingame.com/screenshots/brawl-stars-settings/) e [Simple Solitaire](https://github.com/TobiasBielefeld/Simple-Solitaire/blob/b421523616e192ad8304bc4ffafa53ce8a276908/fastlane/metadata/en/phoneScreenshots/6.png), seletores binários e agrupamento por variante |
+
+São 12 ocorrências locais e 4 importações via API, com 6 imagens distintas inspecionadas (3 locais e 3 externas). As importações dependem de uma listagem real e incluem análises previamente curadas por SHA. Não representam descoberta automática de conteúdo inédito. O brief híbrido teve cobertura local nos quatro casos. Em quatro consultas extras com raiz vazia, as duas buscas de início e a pausa retornaram imagens externas. A última, de ajustes, encontrou a cota anônima esgotada e retornou lacuna. A matriz principal já havia terminado. Nenhuma página de busca, documentação técnica ou hipótese entrou nos números.
+
+Filtros explícitos verificados offline e com fixtures para visual, ui, gameplay, asset-2d e asset-3d. Smoke externo adicional encontrou gameplay de Simple Solitaire, ícones de seta do Unciv e modelos de cadeira do Poly Haven. Esses itens estão fora da contagem de menus. Limites e fontes em [VISUAL-SOURCES](VISUAL-SOURCES.md).

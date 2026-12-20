@@ -1,0 +1,1 @@
+Captura inspecionada · jogo mobile de corrida. SO e versão da captura não confirmados. Pista escurecida e carro visível no centro. Faixas diagonais rosa e branco à esquerda. À direita, coluna escura com Resume e Camera acima de um intervalo, Sound e Quit Race abaixo. Hipótese: separar retomar de sair reduz abandono acidental.
