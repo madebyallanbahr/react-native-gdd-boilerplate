@@ -8,3 +8,5 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 4. Após aceite e testes, execute `pnpm exec openspec archive add-combo`. Revise a fusão em specs, atualize os links daqui e de TASKS para o contrato consolidado e o histórico datado em changes/archive. Execute `pnpm run spec` novamente. Corrija regressões por uma nova mudança, preservando o histórico.
 
 [REF-01](../openspec/changes/add-references/specs/references/spec.md) liga P2 e G2 ao laboratório opcional.
+
+[REF-02](../openspec/changes/add-reference-research/specs/reference-research/spec.md) amplia a pesquisa de P2 sem alterar a interação de G2.

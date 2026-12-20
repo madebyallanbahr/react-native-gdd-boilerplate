@@ -1,7 +1,7 @@
 name: Mobile quality
 on:
   pull_request:
-    branches: [main]
+    branches: [main, madebyallanbahr/game-reference-library]
   push:
     branches: [main]
 permissions:
