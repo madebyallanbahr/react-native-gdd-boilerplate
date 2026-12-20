@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oficina do cavalo</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f6efdb;
+      color: #153f36;
+      font:
+        18px Georgia,
+        serif;
+    }
+    main {
+      max-width: 512px;
+      margin: 5vh auto;
+      padding: 0 3px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-weight: normal;
+      font-size: clamp(30px, 8vw, 44px);
+      margin: 12px 0;
+    }
+    small {
+      font: bold 13px monospace;
+      letter-spacing: 0.14em;
+    }
+    button {
+      font: bold 16px Georgia;
+      background: #153f36;
+      color: white;
+      min-height: 48px;
+      padding: 0 16px;
+      border: none;
+      cursor: pointer;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      overflow: auto;
+      margin: 16px 0;
+    }
+    #board button {
+      position: relative;
+      aspect-ratio: 1;
+      min-width: 48px;
+      padding: 0;
+      font: 32px sans-serif;
+    }
+    #board .light {
+      background: #e4d6ae;
+      color: #153f36;
+    }
+    #board .chosen {
+      background: #ffbc43;
+      color: #102e29;
+      box-shadow: inset 0 0 0 3px currentColor;
+    }
+    button:focus-visible {
+      outline: 3px double currentColor;
+      outline-offset: -4px;
+    }
+    span {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      font: 11px monospace;
+    }
+    #board .legal:after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: currentColor;
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      border-radius: 50%;
+    }
+    output {
+      display: block;
+      line-height: 1.45;
+    }
+  </style>
+  <main>
+    <small>ESTUDO 01 / XADREZ</small>
+    <header>
+      <h1>Salto do cavalo</h1>
+      <button id="start">Iniciar</button>
+    </header>
+    Leve o cavalo até f3 ◎ em dois saltos ou menos.
+    <div id="board" role="group" aria-label="Tabuleiro"></div>
+    <output aria-live="polite"></output>
+  </main>
+  <script>
+    const board = document.querySelector('#board'),
+      start = document.querySelector('#start'),
+      statusLine = document.querySelector('output');
+    const square = (i) => 'abcdefgh'[i % 8] + (8 - Math.floor(i / 8));
+    const goal = 45;
+    function legal(from, to) {
+      return (
+        Math.abs(
+          ((from % 8) - (to % 8)) * (Math.floor(from / 8) - Math.floor(to / 8)),
+        ) === 2
+      );
+    }
+    function initial(active) {
+      return {
+        active,
+        pos: 57,
+        selected: false,
+        moves: 0,
+        message: active
+          ? 'Selecione o cavalo em b1.'
+          : 'Pressione Iniciar para jogar.',
+      };
+    }
+    function play(state, i) {
+      if (!state.active) return state;
+      if (i === state.pos)
+        return {
+          ...state,
+          selected: !state.selected,
+          message: state.selected
+            ? 'Seleção cancelada.'
+            : 'Escolha uma casa com ponto.',
+        };
+      if (!state.selected)
+        return { ...state, message: 'Primeiro selecione o cavalo.' };
+      if (!legal(state.pos, i))
+        return {
+          ...state,
+          message: 'Salto inválido. Avance duas casas num eixo e uma no outro.',
+        };
+      const moves = state.moves + 1;
+      return {
+        pos: i,
+        moves,
+        selected: false,
+        active: i !== goal && moves < 2,
+        message:
+          i === goal
+            ? 'Chegou a f3!'
+            : moves === 2
+              ? 'Fim dos saltos. Reinicie para tentar novamente.'
+              : 'Selecione o cavalo em ' + square(i) + '.',
+      };
+    }
+    let state = initial(false);
+    for (let i = 0; i < 64; i++) {
+      const cell = document.createElement('button');
+      cell.onclick = () => {
+        state = play(state, i);
+        render();
+      };
+      board.append(cell);
+    }
+    function render() {
+      Array.from(board.children).forEach((cell, i) => {
+        const piece = i === state.pos,
+          target = i === goal,
+          option = state.selected && legal(state.pos, i);
+        cell.className = [
+          ((i % 8) + Math.floor(i / 8)) % 2 ? '' : 'light',
+          piece && state.selected ? 'chosen' : '',
+          option ? 'legal' : '',
+        ].join(' ');
+        cell.innerHTML =
+          '<span>' + square(i) + '</span>' + (piece ? '♞' : target ? '◎' : '');
+        cell.disabled = !state.active;
+        cell.setAttribute(
+          'aria-label',
+          [
+            square(i),
+            piece ? 'cavalo' : '',
+            target ? 'alvo' : '',
+            option ? 'destino possível' : '',
+          ]
+            .join(' ')
+            .trim(),
+        );
+        cell.setAttribute('aria-pressed', String(piece && state.selected));
+      });
+      statusLine.textContent = state.moves + '/2 · ' + state.message;
+    }
+    start.onclick = () => {
+      state = initial(true);
+      start.textContent = 'Reiniciar';
+      render();
+      board.children[state.pos].focus({ preventScroll: true });
+    };
+    render();
+  </script>
+</html>
