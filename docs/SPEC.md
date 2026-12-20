@@ -6,3 +6,7 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 2. Execute `pnpm exec openspec new change add-combo` para uma nova feature. Use `pnpm exec openspec instructions proposal --change add-combo` e repita para specs, design e tasks conforme `pnpm exec openspec status --change add-combo`. Vincule IDs e defina riscos, exclusões e reversão. Em capacidades novas inclua ## Purpose no delta para evitar um placeholder no arquivo. Em MODIFIED copie o requisito completo com seus cenários. Remoções precisam de motivo e migração.
 3. Valide com `pnpm run spec`. Revise produto e design antes da implementação. Execute `pnpm exec openspec instructions apply --change add-combo`, implemente por ID, revise o diff e registre evidências em tasks.md da mudança. Quatro artefatos completos indicam planejamento concluído. Confira as caixas de execução separadamente.
 4. Após aceite e testes, execute `pnpm exec openspec archive add-combo`. Revise a fusão em specs, atualize os links daqui e de TASKS para o contrato consolidado e o histórico datado em changes/archive. Execute `pnpm run spec` novamente. Corrija regressões por uma nova mudança, preservando o histórico.
+
+[REF-01](../openspec/changes/add-references/specs/references/spec.md) liga P2 e G2 ao laboratório opcional.
+
+[REF-02](../openspec/changes/add-reference-research/specs/reference-research/spec.md) amplia a pesquisa de P2 sem alterar a interação de G2.
