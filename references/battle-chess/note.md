@@ -1,0 +1,1 @@
+Galeria Steam para PC, dispositivo não confirmado. Figuras de armadura sobre pedra fissurada, correntes e luz de fogo. Moldura dourada. Hipótese: testar silhuetas planas para separar as peças escuras do fundo.

@@ -30,3 +30,9 @@ Linux, Node 22.23.2, 20/12/2026. Base 589b643 com REF-02 presente. Instalação 
 São 12 ocorrências locais e 4 importações via API, com 6 imagens distintas inspecionadas (3 locais e 3 externas). As importações dependem de uma listagem real e incluem análises previamente curadas por SHA. Não representam descoberta automática de conteúdo inédito. O brief híbrido teve cobertura local nos quatro casos. Em quatro consultas extras com raiz vazia, as duas buscas de início e a pausa retornaram imagens externas. A última, de ajustes, encontrou a cota anônima esgotada e retornou lacuna. A matriz principal já havia terminado. Nenhuma página de busca, documentação técnica ou hipótese entrou nos números.
 
 Filtros explícitos verificados offline e com fixtures para visual, ui, gameplay, asset-2d e asset-3d. Smoke externo adicional encontrou gameplay de Simple Solitaire, ícones de seta do Unciv e modelos de cadeira do Poly Haven. Esses itens estão fora da contagem de menus. Limites e fontes em [VISUAL-SOURCES](VISUAL-SOURCES.md).
+
+## REF-04
+
+Linux, Node 22.23.2, 20/12/2026. Passaram check (12 testes), test:web (2 cenários) e test:native (Android 2.866.001 bytes e iOS 2.490.259 bytes Hermes). A matriz em tests/visual.test.mjs cobre equivalência PT/EN, troca de estilo, lacunas, filtros, importação, menus e descoberta simulada por SHA. Conferimos as seis imagens de origem e a pausa do GhostChess. A CLI não altera o jogo. As hipóteses de interação das fichas continuam sem protótipo, medição de contraste ou teste em aparelho.
+
+A tentativa ao vivo de research com GhostChess recebeu HTTP 403 por limite anônimo do GitHub. A imagem original foi acessada diretamente e o blob conferido. A importação foi validada com resposta simulada.
