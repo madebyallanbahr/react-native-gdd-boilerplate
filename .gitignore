@@ -49,3 +49,17 @@ example
 /build/native/
 /build/orb.glb
 /signal-win.png
+*.keystore
+*.cer
+*.pfx
+*.provisionprofile
+*.p7b
+credentials.json
+*service-account*.json
+google-services.json
+GoogleService-Info.plist
+/secrets/
+/credentials/
+*.ipa
+*.aab
+*.apk

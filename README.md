@@ -24,6 +24,8 @@ Comece por [produto](docs/PRD.md), [design](docs/GDD.md), [fluxo OpenSpec](docs/
 
 ## Entrega
 
+Consulte o [bootstrap e a auditoria de entrega](docs/DELIVERY.md).
+
 A CI Mobile quality verifica PRs para main e pushes em main. Exija quality, web e native na proteção da branch. Em PRs, commitlint verifica os commits. Para testar localmente use `pnpm exec commitlint --from origin/main --to HEAD`. Preserve o formato também no squash.
 
 Use `fix(game): corrigir reinício` para patch, `feat(game): incluir combo` para minor e `feat(api)!: alterar formato de replay` com rodapé `BREAKING CHANGE: ...` para major. Mantenha a versão inicial do manifesto coerente com o aplicativo ao reutilizar o template.

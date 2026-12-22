@@ -1,0 +1,13 @@
+{
+  "name": "Example",
+  "slug": "example",
+  "owner": "your-org",
+  "scheme": "example",
+  "id": "com.example.game",
+  "projectId": "changeme",
+  "backends": {
+    "dev": "https://dev.example.com",
+    "staging": "https://staging.example.com",
+    "prod": "https://example.com"
+  }
+}
