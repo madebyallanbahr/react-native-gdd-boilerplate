@@ -5,6 +5,10 @@ appId: ${APP_ID}
 - tapOn:
     id: "pad-2"
 - assertVisible: "1 de 3"
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "1 de 3"
 - tapOn:
     id: "pad-3"
 - assertVisible: "0 de 3"
@@ -16,5 +20,14 @@ appId: ${APP_ID}
     id: "pad-3"
 - assertVisible: "Sinal enviado"
 - takeScreenshot: signal-win
-- tapOn: "Repetir"
+- tapOn:
+    id: "replay"
 - assertVisible: "0 de 3"
+- tapOn:
+    id: "pad-2"
+- tapOn:
+    id: "pad-1"
+- tapOn:
+    id: "pad-3"
+- assertVisible: "Sinal enviado"
+- takeScreenshot: second-win

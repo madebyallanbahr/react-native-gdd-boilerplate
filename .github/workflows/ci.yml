@@ -4,6 +4,7 @@ on:
     branches:
       [
         main,
+        delivery/bootstrap,
         madebyallanbahr/game-reference-library,
         feat/visual-game-references,
       ]
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [quality, web, native]
+        suite: [quality, web, bundles]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -47,5 +48,71 @@ jobs:
           name: playwright-diffs
           path: test-results/
           retention-days: 5
-      - if: matrix.suite == 'native'
+      - if: matrix.suite == 'bundles'
         run: pnpm run test:native
+  smoke:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+          - platform: ios
+            runner: macos-26
+    env:
+      LOCAL_SMOKE: '1'
+      APP_VARIANT: dev
+      APP_ID: org.smoke.signal.dev
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: pnpm install --frozen-lockfile --prod=false
+      - run: |
+          mkdir evidence
+          echo "$GITHUB_SHA" > evidence/sha
+          curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.14.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+          pnpm exec expo prebuild --platform ${{ matrix.platform }} --no-install
+      - if: matrix.platform == 'android'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          android/gradlew -p android :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers 2 --stacktrace 2>&1 | tee evidence/gradle.log
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print android/app/build/outputs/apk/release/app-release.apk > evidence/manifest.xml
+          python3 scripts/permissions.py evidence/manifest.xml
+      - if: matrix.platform == 'android'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: bash scripts/smoke.sh android
+      - if: matrix.platform == 'ios'
+        run: |
+          cd ios
+          pod install 2>&1 | tee ../evidence/pods.log
+          xcodebuild -workspace Signaldev.xcworkspace -scheme Signaldev -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build/ios ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build 2>&1 | tee ../evidence/xcode.log
+          cd ..
+          bash scripts/smoke.sh ios
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: smoke-${{ matrix.platform }}-${{ github.sha }}
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: error

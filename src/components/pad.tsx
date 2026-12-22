@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from "react-native";
 
 export function Pad({
   label,
@@ -9,7 +9,7 @@ export function Pad({
 }) {
   return (
     <Pressable
-      testID={`pad-${label}`}
+      testID={label === "Repetir" ? "replay" : `pad-${label}`}
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
@@ -26,11 +26,11 @@ const styles = StyleSheet.create({
     minWidth: 64,
     minHeight: 80,
     borderRadius: 22,
-    backgroundColor: '#c6f97a',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#c6f97a",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 12,
   },
-  down: { backgroundColor: '#99ca54' },
-  label: { fontSize: 24, fontWeight: '700', color: '#14251c' },
+  down: { backgroundColor: "#99ca54" },
+  label: { fontSize: 24, fontWeight: "700", color: "#14251c" },
 });
