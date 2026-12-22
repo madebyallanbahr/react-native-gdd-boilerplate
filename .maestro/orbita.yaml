@@ -8,15 +8,13 @@ name: ORB-01, 02 e 04 partida, pausa e ajuste salvo
 - tapOn:
     id: "open-orbit"
 - assertVisible: "Órbita"
-- assertVisible: "Desligado"
 - tapOn:
     id: "assisted"
-- assertNotVisible: "Desligado"
 - takeScreenshot: orbit-menu
 - tapOn:
     id: "start"
-- assertVisible:
-    id: "release"
+# iOS groups each switch, so the assisted instruction proves the setting.
+- assertVisible: ".*Libere quando ouvir ou sentir o aviso.*"
 - pressKey: Home
 - launchApp:
     stopApp: false
@@ -47,4 +45,6 @@ name: ORB-01, 02 e 04 partida, pausa e ajuste salvo
 - tapOn:
     id: "open-orbit"
 - assertVisible: "Órbita"
-- assertNotVisible: "Desligado"
+- tapOn:
+    id: "start"
+- assertVisible: ".*Libere quando ouvir ou sentir o aviso.*"
