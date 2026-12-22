@@ -18,3 +18,16 @@ else
   export MAESTRO_DRIVER_STARTUP_TIMEOUT=480000
 fi
 maestro test --debug-output evidence --test-output-dir evidence -e APP_ID="$APP_ID" .maestro 2>&1 | tee evidence/maestro.log
+
+# DEV-01: same build with system text at about 200%.
+if [[ "$1" == android ]]; then
+  adb shell settings put system font_scale 2.0
+  adb shell settings get system font_scale | tee evidence/text-size
+  grep -qx '2.0' evidence/text-size
+else
+  xcrun simctl ui "$device" content_size accessibility-large
+  xcrun simctl ui "$device" content_size | tee evidence/text-size
+  grep -qx 'accessibility-large' evidence/text-size
+fi
+mkdir -p evidence/large
+maestro test --debug-output evidence/large --test-output-dir evidence/large -e APP_ID="$APP_ID" .maestro/ampliado 2>&1 | tee evidence/maestro-large.log
