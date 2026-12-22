@@ -1,50 +1,344 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import assert from 'node:assert/strict';
+// Art pipeline gate: rights, provenance, store images and per-scene budgets.
+import { Buffer } from 'node:buffer';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { validateBytes } from 'gltf-validator';
 import { NodeIO } from '@gltf-transform/core';
-const folder = 'assets/game/';
-const manifest = JSON.parse(readFileSync(folder + 'manifest.json'));
-assert.deepEqual(
-  manifest.map((a) => a.file).sort(),
-  readdirSync(folder)
-    .filter((f) => f !== 'manifest.json')
-    .sort(),
-);
-for (const { file, author, source, license } of manifest) {
-  assert(
-    /^[a-z0-9-]+\.(png|glb)$/.test(file) &&
-      author?.trim() &&
-      source?.trim() &&
-      ['MIT', 'CC0-1.0', 'CC-BY-4.0'].includes(license),
-    file,
-  );
-  const bytes = readFileSync(folder + file);
-  assert(bytes.length <= 1024 * 1024, file);
-  if (file.endsWith('.png')) {
-    assert(
-      Math.max(bytes.readUInt32BE(16), bytes.readUInt32BE(20)) <= 1024,
-      file,
-    );
-    PNG.sync.read(bytes);
-  } else {
-    const report = await validateBytes(bytes);
-    assert.equal(report.issues.numErrors, 0, JSON.stringify(report.issues));
-    const doc = await new NodeIO().readBinary(bytes);
-    const root = doc.getRoot();
-    assert.equal(
-      root.listTextures().length,
-      0,
-      'Use untextured GLB for this profile',
-    );
-    let triangles = 0;
-    for (const node of root.listNodes())
-      for (const p of node.getMesh()?.listPrimitives() ?? []) {
-        assert.equal(p.getMode(), 4);
-        triangles +=
-          (p.getIndices() ?? p.getAttribute('POSITION')).getCount() / 3;
-      }
-    assert(triangles > 0 && triangles <= 10000, file);
+
+export const licenses = {
+  MIT: { credit: false },
+  'CC0-1.0': { credit: false },
+  'CC-BY-4.0': {
+    credit: true,
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+};
+const unknown = /^(unknown|desconhecid[oa]|n\/?a|tbd|\?+|-+)$/i;
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const https = /^https:\/\/[^\s]+$/;
+const text = (value) =>
+  typeof value === 'string' &&
+  value.trim() !== '' &&
+  !unknown.test(value.trim());
+const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+
+// Each entry must say who made it, under which license and how to verify it.
+export function checkEntry(entry, { root = '.', scenes = {}, bytes } = {}) {
+  const errors = [];
+  const fail = (message) => errors.push(`${entry?.file ?? '?'}: ${message}`);
+  if (!/^[a-z0-9-]+\.(png|glb)$/.test(entry?.file ?? ''))
+    fail('nome deve ser kebab-case .png ou .glb');
+  if (!text(entry?.author)) fail('autor ausente ou desconhecido');
+  if (!Object.hasOwn(scenes, entry?.scene ?? '')) fail('cena sem orçamento');
+  const license = licenses[entry?.license];
+  if (!license) fail(`licença não permitida: ${entry?.license}`);
+  const p = entry?.provenance;
+  if (!p || typeof p !== 'object') fail('procedência ausente');
+  else if (!isoDate.test(p.date ?? '')) fail('procedência sem data ISO');
+  else if (p.kind === 'generated') {
+    if (!text(p.tool) || !existsSync(join(root, p.tool)))
+      fail('gerador inexistente no repositório');
+  } else if (p.kind === 'original') {
+    const local = text(p.source) && existsSync(join(root, p.source));
+    if (!local && !https.test(p.source ?? ''))
+      fail('fonte editável sem caminho no repositório ou URL https');
+  } else if (p.kind === 'external') {
+    if (!https.test(p.url ?? '')) fail('origem externa sem URL https');
+    if (!https.test(p.licenseUrl ?? ''))
+      fail('origem externa sem prova de licença');
+    if (!/^[a-f0-9]{64}$/.test(p.sha256 ?? ''))
+      fail('origem externa sem sha256 do arquivo obtido');
+    else if (bytes && !text(entry.changes)) {
+      const sha = createHash('sha256').update(bytes).digest('hex');
+      if (sha !== p.sha256)
+        fail('sha256 diverge e changes não descreve alteração');
+    }
+  } else fail('procedência deve ser generated, original ou external');
+  if (license?.credit) {
+    if (!text(entry.attribution) || !entry.attribution.includes(entry.author))
+      fail('CC BY exige attribution com o nome do autor');
+    if (!text(entry.changes)) fail('CC BY exige changes, mesmo que "nenhuma"');
   }
-  console.log(file, bytes.length);
+  return errors;
+}
+
+// CC BY credit must ship with the game, not only live in the manifest.
+export function checkCredits(assets, credits) {
+  return assets
+    .filter((entry) => licenses[entry.license]?.credit)
+    .flatMap((entry) => {
+      const missing = [entry.attribution, licenses[entry.license].url].filter(
+        (part) => typeof part === 'string' && !credits.includes(part),
+      );
+      return missing.length
+        ? [`${entry.file}: assets/CREDITS.md sem ${missing.join(' e ')}`]
+        : [];
+    });
+}
+
+export function inspectPng(bytes) {
+  if (!Buffer.from(bytes.subarray(0, 8)).equals(signature))
+    throw Error('formato não é PNG');
+  const png = PNG.sync.read(Buffer.from(bytes));
+  let transparent = false;
+  let box = [png.width, png.height, -1, -1];
+  for (let y = 0; y < png.height; y++)
+    for (let x = 0; x < png.width; x++) {
+      const alpha = png.data[4 * (y * png.width + x) + 3];
+      if (alpha < 255) transparent = true;
+      if (alpha > 0)
+        box = [
+          Math.min(box[0], x),
+          Math.min(box[1], y),
+          Math.max(box[2], x),
+          Math.max(box[3], y),
+        ];
+    }
+  return {
+    width: png.width,
+    height: png.height,
+    transparent,
+    box,
+    memory: png.width * png.height * 4,
+  };
+}
+
+export async function inspectGlb(bytes) {
+  const report = await validateBytes(new Uint8Array(bytes));
+  if (report.issues.numErrors)
+    throw Error('glTF inválido: ' + JSON.stringify(report.issues.messages));
+  const doc = await new NodeIO().readBinary(new Uint8Array(bytes));
+  const root = doc.getRoot();
+  let triangles = 0;
+  for (const mesh of root.listMeshes())
+    for (const p of mesh.listPrimitives()) {
+      if (p.getMode() !== 4) throw Error('use somente TRIANGLES');
+      triangles +=
+        (p.getIndices() ?? p.getAttribute('POSITION')).getCount() / 3;
+    }
+  const memory = root
+    .listAccessors()
+    .reduce((sum, accessor) => sum + accessor.getByteLength(), 0);
+  return { triangles, textures: root.listTextures().length, memory };
+}
+
+// Decoded RGBA for PNG, vertex and index buffers for GLB.
+export async function measure(file, bytes) {
+  const info = file.endsWith('.png')
+    ? inspectPng(bytes)
+    : await inspectGlb(bytes);
+  const errors = [];
+  if (bytes.length > 1024 * 1024) errors.push(`${file}: acima de 1 MiB`);
+  if (file.endsWith('.png') && Math.max(info.width, info.height) > 1024)
+    errors.push(`${file}: PNG acima de 1024 px por eixo`);
+  if (file.endsWith('.glb')) {
+    if (info.textures)
+      errors.push(`${file}: use GLB sem texturas neste perfil`);
+    if (!(info.triangles > 0 && info.triangles <= 10000))
+      errors.push(`${file}: triângulos fora de 1 a 10000`);
+  }
+  return { bytes: bytes.length, memory: info.memory, info, errors };
+}
+
+export function checkBudgets(scenes, assets, sizes) {
+  const errors = [];
+  const rows = Object.entries(scenes).map(([scene, budget]) => {
+    const used = assets
+      .filter((entry) => entry.scene === scene)
+      .reduce(
+        (sum, entry) => ({
+          bytes: sum.bytes + (sizes[entry.file]?.bytes ?? 0),
+          memory: sum.memory + (sizes[entry.file]?.memory ?? 0),
+        }),
+        { bytes: 0, memory: 0 },
+      );
+    if (!(budget.bytes > 0 && budget.memory > 0))
+      errors.push(`${scene}: orçamento precisa de bytes e memory positivos`);
+    if (used.bytes > budget.bytes)
+      errors.push(`${scene}: ${used.bytes} bytes acima de ${budget.bytes}`);
+    if (used.memory > budget.memory)
+      errors.push(`${scene}: memória ${used.memory} acima de ${budget.memory}`);
+    return { scene, ...used, budget };
+  });
+  return { errors, rows };
+}
+
+// Rules from the Expo 58 icon and splash guide plus Android adaptive icons.
+export function checkStoreImages(expo, { root = '.' } = {}) {
+  const errors = [];
+  const read = (label, path) => {
+    if (typeof path !== 'string') return void errors.push(`${label}: ausente`);
+    try {
+      return inspectPng(readFileSync(join(root, path)));
+    } catch (error) {
+      errors.push(`${label}: ${path} ${error.message}`);
+    }
+  };
+  const square = (label, image, min) => {
+    if (!image) return;
+    if (image.width !== image.height)
+      errors.push(
+        `${label}: precisa ser quadrado, recebeu ${image.width}×${image.height}`,
+      );
+    if (image.width < min)
+      errors.push(`${label}: mínimo ${min} px, recebeu ${image.width}`);
+  };
+  // Content outside the inner 72 of 108 dp can be cropped by launcher masks.
+  const safe = (label, image) => {
+    if (!image) return;
+    const [x0, y0, x1, y1] = image.box.map((v) => v / image.width);
+    if (x0 < 1 / 6 || y0 < 1 / 6 || x1 > 5 / 6 || y1 > 5 / 6)
+      errors.push(`${label}: conteúdo fora da zona segura de 72/108 dp`);
+  };
+  const icon = read('icon', expo.icon);
+  square('icon', icon, 1024);
+  const ios = expo.ios?.icon;
+  if (typeof ios === 'string' && ios.endsWith('.icon')) {
+    const dir = join(root, ios);
+    const json = join(dir, 'icon.json');
+    if (!existsSync(json)) errors.push('ios.icon: icon.json ausente');
+    else {
+      const names = [];
+      const walk = (node) => {
+        if (Array.isArray(node)) node.forEach(walk);
+        else if (node && typeof node === 'object')
+          for (const [key, value] of Object.entries(node))
+            if (key === 'image-name') names.push(value);
+            else walk(value);
+      };
+      walk(JSON.parse(readFileSync(json, 'utf8')));
+      for (const name of names)
+        if (!existsSync(join(dir, 'Assets', name)))
+          errors.push(`ios.icon: camada ${name} ausente`);
+    }
+  } else {
+    const image = typeof ios === 'string' ? read('ios.icon', ios) : icon;
+    square('ios.icon', image, 1024);
+    if (image?.transparent)
+      errors.push('ios.icon: iOS não aceita transparência');
+  }
+  const adaptive = expo.android?.adaptiveIcon;
+  if (adaptive?.foregroundImage) {
+    const fg = read('adaptiveIcon.foregroundImage', adaptive.foregroundImage);
+    square('adaptiveIcon.foregroundImage', fg, 432);
+    if (fg && !fg.transparent)
+      errors.push('adaptiveIcon.foregroundImage: precisa de transparência');
+    safe('adaptiveIcon.foregroundImage', fg);
+    if (adaptive.backgroundImage) {
+      const bg = read('adaptiveIcon.backgroundImage', adaptive.backgroundImage);
+      if (bg && fg && (bg.width !== fg.width || bg.height !== fg.height))
+        errors.push(
+          'adaptiveIcon.backgroundImage: dimensões diferentes do foreground',
+        );
+      if (bg?.transparent)
+        errors.push('adaptiveIcon.backgroundImage: precisa ser opaco');
+    }
+    if (adaptive.monochromeImage) {
+      const mono = read(
+        'adaptiveIcon.monochromeImage',
+        adaptive.monochromeImage,
+      );
+      square('adaptiveIcon.monochromeImage', mono, 432);
+      if (mono && !mono.transparent)
+        errors.push('adaptiveIcon.monochromeImage: precisa de transparência');
+      safe('adaptiveIcon.monochromeImage', mono);
+    }
+  }
+  const splash = (expo.plugins ?? []).find(
+    (plugin) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
+  )?.[1];
+  for (const [label, options] of [
+    ['splash', splash],
+    ['splash.dark', splash?.dark],
+  ]) {
+    if (!options?.image) continue;
+    const image = read(label, options.image);
+    const width = options.imageWidth ?? splash?.imageWidth ?? 100;
+    if (image && image.width < width * 3)
+      errors.push(
+        `${label}: largura mínima ${width * 3} px para imageWidth ${width} em 3x`,
+      );
+    if (image && !image.transparent)
+      errors.push(`${label}: use fundo transparente`);
+  }
+  if (expo.web?.favicon)
+    square('web.favicon', read('web.favicon', expo.web.favicon), 48);
+  return errors;
+}
+
+export async function run(root = '.') {
+  const folder = join(root, 'assets/game');
+  const manifest = JSON.parse(
+    readFileSync(join(folder, 'manifest.json'), 'utf8'),
+  );
+  const { scenes = {}, assets = [] } = manifest;
+  const errors = [];
+  const files = readdirSync(folder)
+    .filter((f) => f !== 'manifest.json')
+    .sort();
+  const listed = assets.map((entry) => entry.file).sort();
+  for (const file of files)
+    if (!listed.includes(file))
+      errors.push(`${file}: arquivo fora do manifesto`);
+  for (const file of listed)
+    if (!files.includes(file)) errors.push(`${file}: listado mas ausente`);
+  if (new Set(listed).size !== listed.length)
+    errors.push('manifesto com arquivo duplicado');
+  const sizes = {};
+  for (const entry of assets) {
+    const path = join(folder, entry.file ?? '');
+    const bytes =
+      existsSync(path) && statSync(path).isFile()
+        ? readFileSync(path)
+        : undefined;
+    errors.push(...checkEntry(entry, { root, scenes, bytes }));
+    if (!bytes) continue;
+    try {
+      sizes[entry.file] = await measure(entry.file, bytes);
+      errors.push(...sizes[entry.file].errors);
+    } catch (error) {
+      errors.push(`${entry.file}: ${error.message}`);
+    }
+  }
+  const credits = join(root, 'assets/CREDITS.md');
+  errors.push(
+    ...checkCredits(
+      assets,
+      existsSync(credits) ? readFileSync(credits, 'utf8') : '',
+    ),
+  );
+  const budgets = checkBudgets(scenes, assets, sizes);
+  errors.push(...budgets.errors);
+  const app = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
+  errors.push(...checkStoreImages(app.expo, { root }));
+  return { errors, sizes, rows: budgets.rows };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { errors, sizes, rows } = await run();
+  const kib = (n) => (n / 1024).toFixed(1) + ' KiB';
+  if (process.argv.includes('--markdown')) {
+    console.log('### Orçamento de arte por cena\n');
+    console.log('| Cena | Disco | Limite | Memória estimada | Limite |');
+    console.log('| --- | --- | --- | --- | --- |');
+    for (const row of rows)
+      console.log(
+        `| ${row.scene} | ${kib(row.bytes)} | ${kib(row.budget.bytes)} | ${kib(row.memory)} | ${kib(row.budget.memory)} |`,
+      );
+    console.log(
+      `\n${errors.length ? '❌ ' + errors.length + ' erro(s)' : '✅ manifesto, ícones e splash válidos'}`,
+    );
+  } else {
+    for (const [file, size] of Object.entries(sizes))
+      console.log(file, size.bytes, 'bytes', size.memory, 'memória');
+    for (const row of rows)
+      console.log(
+        `cena ${row.scene}: ${row.bytes}/${row.budget.bytes} bytes, ${row.memory}/${row.budget.memory} memória`,
+      );
+  }
+  for (const error of errors) console.error('✖', error);
+  if (errors.length) process.exit(1);
 }

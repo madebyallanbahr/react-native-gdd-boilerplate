@@ -1,14 +1,29 @@
-[
-  {
-    "file": "beacon.png",
-    "author": "Template contributors",
-    "source": "scripts/generate.mjs",
-    "license": "MIT"
+{
+  "scenes": {
+    "exemplo": { "bytes": 262144, "memory": 1048576 }
   },
-  {
-    "file": "beacon.glb",
-    "author": "Template contributors",
-    "source": "scripts/generate.mjs",
-    "license": "MIT"
-  }
-]
+  "assets": [
+    {
+      "file": "beacon.png",
+      "scene": "exemplo",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
+        "date": "2026-12-20"
+      }
+    },
+    {
+      "file": "beacon.glb",
+      "scene": "exemplo",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
+        "date": "2026-12-20"
+      }
+    }
+  ]
+}
