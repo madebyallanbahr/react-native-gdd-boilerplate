@@ -1,0 +1,37 @@
+appId: ${APP_ID}
+name: DEV-01 partida completa com texto ampliado
+---
+- launchApp
+- assertVisible: "Siga o sinal"
+- takeScreenshot: large-start
+- scrollUntilVisible:
+    element:
+      id: "pad-3"
+- tapOn:
+    id: "pad-3"
+- assertVisible: ".*Erro.*"
+- takeScreenshot: large-miss
+- scrollUntilVisible:
+    element:
+      id: "pad-2"
+- tapOn:
+    id: "pad-2"
+- scrollUntilVisible:
+    element:
+      id: "pad-1"
+- tapOn:
+    id: "pad-1"
+- scrollUntilVisible:
+    element:
+      id: "pad-3"
+- tapOn:
+    id: "pad-3"
+- scrollUntilVisible:
+    element:
+      id: "replay"
+- takeScreenshot: large-win
+- tapOn:
+    id: "replay"
+- scrollUntilVisible:
+    element: ".*PARTIDA 2"
+    direction: UP
