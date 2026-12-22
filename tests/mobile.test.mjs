@@ -5,8 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import configure from "../app.config.js";
-import app from "../app.json" with { type: "json" };
-import eas from "../eas.json" with { type: "json" };
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const app = require("../app.json");
+const eas = require("../eas.json");
 
 test("perfis, vínculo e identidade", () => {
   const dir = mkdtempSync(join(tmpdir(), "expo-"));
