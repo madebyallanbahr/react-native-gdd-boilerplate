@@ -14,5 +14,7 @@ else
   xcrun simctl bootstatus "$device" -b
   xcrun simctl list devices booted > evidence/device
   xcrun simctl install "$device" "$app"
+  # Cold XCUITest startup can take several minutes on hosted simulators.
+  export MAESTRO_DRIVER_STARTUP_TIMEOUT=480000
 fi
 maestro test --debug-output evidence --test-output-dir evidence -e APP_ID="$APP_ID" .maestro/signal.yaml 2>&1 | tee evidence/maestro.log
