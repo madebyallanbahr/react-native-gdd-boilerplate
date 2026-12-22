@@ -12,3 +12,5 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 [REF-02](../openspec/changes/add-reference-research/specs/reference-research/spec.md) amplia a pesquisa de P2 sem alterar a interação de G2.
 
 [EXP-01 a EXP-05](../openspec/changes/add-experience-quality/specs/experience/spec.md) definem acessibilidade, feedback, responsividade, retomada e sessão offline de G1 sem alterar a regra de SIG-01.
+
+[ART-01 a ART-04](../openspec/changes/add-art-pipeline/specs/art-pipeline/spec.md) definem direitos, imagens de loja, orçamento e descarte de assets sem alterar G1 ou G2.

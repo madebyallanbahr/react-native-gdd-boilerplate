@@ -37,6 +37,9 @@ jobs:
         run: pnpm exec commitlint --from "$BASE" --to "$HEAD"
       - if: matrix.suite == 'quality'
         run: pnpm run check
+      - if: always() && matrix.suite == 'quality'
+        name: Art pipeline summary
+        run: node scripts/assets.mjs --markdown >> "$GITHUB_STEP_SUMMARY"
       - if: matrix.suite == 'web'
         run: |
           pnpm exec playwright install --with-deps chromium --only-shell
