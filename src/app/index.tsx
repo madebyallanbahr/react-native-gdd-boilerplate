@@ -9,15 +9,16 @@ import { useAppResume } from '@/hooks/use-app-resume';
 import { play, restart, resume, route, start } from '@/game/track';
 
 export default function Index() {
-  const [turn, setTurn] = useState(start);
-  const [tick, setTick] = useState(0);
+  // tick counts real transitions so unchanged turns do not replay feedback.
+  const [{ turn, tick }, setSession] = useState({ turn: start, tick: 0 });
   const replayRef = useRef<ComponentRef<typeof View>>(null);
   const firstRef = useRef<ComponentRef<typeof View>>(null);
   const done = turn.step === route.length;
-  const update = (next: (current: typeof turn) => typeof turn) => {
-    setTurn(next);
-    setTick((value) => value + 1);
-  };
+  const update = (next: (current: typeof turn) => typeof turn) =>
+    setSession((session) => {
+      const turn = next(session.turn);
+      return turn === session.turn ? session : { turn, tick: session.tick + 1 };
+    });
   useAppResume(() => update(resume));
   useEffect(() => {
     if (tick === 0) return;
