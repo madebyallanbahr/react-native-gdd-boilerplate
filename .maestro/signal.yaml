@@ -1,17 +1,18 @@
 appId: ${APP_ID}
+name: SIG-01 e EXP-02 feedback, vitória e várias partidas
 ---
 - launchApp
 - assertVisible: "Siga o sinal"
+- assertVisible: ".*PARTIDA 1"
+- assertVisible: "Sequência 2, 1, 3. 0 de 3 concluídos."
 - tapOn:
     id: "pad-2"
 - assertVisible: "1 de 3"
-- pressKey: Home
-- launchApp:
-    stopApp: false
-- assertVisible: "1 de 3"
+- assertVisible: ".*Acerto.*"
 - tapOn:
     id: "pad-3"
 - assertVisible: "0 de 3"
+- assertVisible: ".*Erro.*"
 - tapOn:
     id: "pad-2"
 - tapOn:
@@ -19,10 +20,12 @@ appId: ${APP_ID}
 - tapOn:
     id: "pad-3"
 - assertVisible: "Sinal enviado"
+- assertVisible: ".*Sequência completa.*"
 - takeScreenshot: signal-win
 - tapOn:
     id: "replay"
 - assertVisible: "0 de 3"
+- assertVisible: ".*PARTIDA 2"
 - tapOn:
     id: "pad-2"
 - tapOn:
@@ -31,3 +34,6 @@ appId: ${APP_ID}
     id: "pad-3"
 - assertVisible: "Sinal enviado"
 - takeScreenshot: second-win
+- tapOn:
+    id: "replay"
+- assertVisible: ".*PARTIDA 3"

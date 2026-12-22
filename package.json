@@ -60,7 +60,7 @@
     "web:build": "expo export --platform web --max-workers 2",
     "test:web": "pnpm run web:build && playwright test",
     "test:native": "expo export --platform android --platform ios --output-dir build/native --max-workers 2 && node scripts/budget.mjs",
-    "smoke": "maestro test .maestro/signal.yaml"
+    "smoke": "maestro test .maestro"
   },
   "private": true,
   "engines": {

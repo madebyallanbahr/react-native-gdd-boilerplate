@@ -1,50 +1,76 @@
-import { useState } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { Feedback } from '@/components/feedback';
+import { moveFocus } from '@/components/focus';
 import { Pad } from '@/components/pad';
-import { advance, route } from '@/game/track';
+import { useAppResume } from '@/hooks/use-app-resume';
+import { play, restart, resume, route, start } from '@/game/track';
 
 export default function Index() {
-  const [step, setStep] = useState(0);
-  const done = step === route.length;
+  const [turn, setTurn] = useState(start);
+  const [tick, setTick] = useState(0);
+  const replayRef = useRef<ComponentRef<typeof View>>(null);
+  const firstRef = useRef<ComponentRef<typeof View>>(null);
+  const done = turn.step === route.length;
+  const update = (next: (current: typeof turn) => typeof turn) => {
+    setTurn(next);
+    setTick((value) => value + 1);
+  };
+  useAppResume(() => update(resume));
+  useEffect(() => {
+    if (tick === 0) return;
+    if (done) moveFocus(replayRef.current);
+    else if (turn.round > 1 && turn.feedback === 'ready')
+      moveFocus(firstRef.current);
+  }, [done, tick, turn.round, turn.feedback]);
   return (
     <SafeAreaView style={styles.screen}>
       <StatusBar style="light" />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.panel}>
-          <Text style={styles.brand}>ESTAÇÃO / 01</Text>
+          <Text style={styles.brand}>ESTAÇÃO / 01 · PARTIDA {turn.round}</Text>
           <Text accessibilityRole="header" style={styles.heading}>
             {done ? 'Sinal enviado' : 'Siga o sinal'}
           </Text>
           <Text style={styles.copy}>
             {done
-              ? 'Sequência completa.'
+              ? 'Toque em Repetir para jogar outra partida.'
               : 'Toque na ordem indicada. Um erro reinicia a sequência.'}
           </Text>
           <View
+            testID="route"
             style={styles.row}
             accessible
-            accessibilityLabel={route.join(', ')}
+            accessibilityLabel={`Sequência ${route.join(', ')}. ${turn.step} de ${route.length} concluídos.`}
           >
             {route.map((n, i) => (
-              <Text key={n} style={[styles.note, i < step && styles.hit]}>
-                {n}
+              <Text key={n} style={[styles.note, i < turn.step && styles.hit]}>
+                {i < turn.step ? `✓${n}` : n}
               </Text>
             ))}
           </View>
-          <Text accessibilityLiveRegion="polite" style={styles.copy}>
-            {step} de {route.length}
+          <Text style={styles.copy}>
+            {turn.step} de {route.length}
           </Text>
+          <Feedback kind={turn.feedback} tick={tick} />
           <View style={styles.row}>
             {done ? (
-              <Pad label="Repetir" onPress={() => setStep(0)} />
+              <Pad
+                ref={replayRef}
+                label="Repetir"
+                hint="Inicia uma nova partida"
+                onPress={() => update(restart)}
+              />
             ) : (
               [1, 2, 3].map((n) => (
                 <Pad
                   key={n}
+                  ref={n === 1 ? firstRef : undefined}
                   label={String(n)}
-                  onPress={() => setStep((previous) => advance(previous, n))}
+                  hint="Toque na ordem da sequência"
+                  onPress={() => update((current) => play(current, n))}
                 />
               ))
             )}
@@ -87,5 +113,5 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     borderColor: '#53676c',
   },
-  hit: { borderColor: '#c6f97a', color: '#c6f97a' },
+  hit: { borderColor: '#c6f97a', color: '#c6f97a', borderBottomWidth: 8 },
 });

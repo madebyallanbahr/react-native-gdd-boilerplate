@@ -17,4 +17,4 @@ else
   # Cold XCUITest startup can take several minutes on hosted simulators.
   export MAESTRO_DRIVER_STARTUP_TIMEOUT=480000
 fi
-maestro test --debug-output evidence --test-output-dir evidence -e APP_ID="$APP_ID" .maestro/signal.yaml 2>&1 | tee evidence/maestro.log
+maestro test --debug-output evidence --test-output-dir evidence -e APP_ID="$APP_ID" .maestro 2>&1 | tee evidence/maestro.log

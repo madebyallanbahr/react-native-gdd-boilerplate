@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: EXP-04 segundo plano e retomada
+---
+- launchApp
+- assertVisible: "Siga o sinal"
+- tapOn:
+    id: "pad-2"
+- assertVisible: "1 de 3"
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "1 de 3"
+- assertVisible: ".*retomada.*"
+- takeScreenshot: resumed
+- tapOn:
+    id: "pad-1"
+- tapOn:
+    id: "pad-3"
+- assertVisible: "Sinal enviado"
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "Sinal enviado"
+- assertVisible: ".*Sequência completa.*"
+- launchApp
+- assertVisible: "0 de 3"
+- assertVisible: ".*PARTIDA 1"
