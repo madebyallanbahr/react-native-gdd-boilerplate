@@ -16,3 +16,5 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 [ART-01 a ART-04](../openspec/changes/add-art-pipeline/specs/art-pipeline/spec.md) definem direitos, imagens de loja, orçamento e descarte de assets sem alterar G1 ou G2.
 
 [DEV-01 a DEV-03](../openspec/changes/add-device-validation/specs/device-validation/spec.md) definem a evidência para aceitar uma build em aparelho. A ordem das fases está em [ROADMAP](ROADMAP.md).
+
+[ORB-01 a ORB-05](../openspec/changes/add-orbit/specs/orbit/spec.md) definem Órbita para P3 e G3. [ART-05](../openspec/changes/add-orbit/specs/art-pipeline/spec.md) estende direitos e orçamento a efeitos sonoros.

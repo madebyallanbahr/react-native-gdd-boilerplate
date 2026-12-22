@@ -9,12 +9,14 @@ export function Pad({
   onPress,
   ref,
   testID,
+  quiet = false,
 }: {
   label: string;
   hint?: string;
   onPress: () => void;
   ref?: Ref<ComponentRef<typeof View>>;
   testID?: string;
+  quiet?: boolean;
 }) {
   return (
     <Pressable
@@ -25,9 +27,13 @@ export function Pad({
       accessibilityHint={hint}
       onPress={onPress}
       hitSlop={8}
-      style={({ pressed }) => [styles.key, pressed && styles.down]}
+      style={({ pressed }) => [
+        styles.key,
+        quiet && styles.quiet,
+        pressed && (quiet ? styles.quietDown : styles.down),
+      ]}
     >
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, quiet && styles.quietLabel]}>{label}</Text>
     </Pressable>
   );
 }
@@ -43,6 +49,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 12,
   },
+  quiet: {
+    minHeight: 56,
+    backgroundColor: '#17292e',
+    borderWidth: 2,
+    borderColor: '#70878d',
+  },
+  quietDown: { backgroundColor: '#2a4148' },
+  quietLabel: { fontSize: 18, color: '#faf8eb' },
   down: { backgroundColor: '#99ca54' },
   label: { fontSize: 24, fontWeight: '700', color: '#14251c' },
 });

@@ -21,8 +21,13 @@ Execute uma vez no Android e uma no iPhone, com a mesma build e SHA. Prefira um 
 | D7 | Ative texto no tamanho máximo do sistema | Nada cortado. Todos os botões alcançáveis por rolagem |
 | D8 | Ative redução de movimento e erre | O aviso aparece parado |
 | D9 | Jogue cinco minutos com Android Studio Profiler ou Instruments | p95 do quadro até 16,7 ms em 60 Hz, memória estável, aparelho sem aquecer |
+| D10 | Em Órbita, jogue cinco partidas no modo normal | O movimento é fluido e o toque vale no instante em que encosta |
+| D11 | Ligue o modo assistido e o leitor de tela, desligue o brilho ou feche os olhos e jogue | O aviso chega a tempo e é possível pontuar sem ver |
+| D12 | Durante uma partida receba uma ligação ou abra a central de controle | A partida pausa e espera Continuar |
+| D13 | Ative o modo silencioso e jogue com música de outro app | Efeitos mudos no iPhone, vibração mantida e música sem interrupção |
+| D14 | Feche o app à força e reabra Órbita | Recordes e ajustes mantidos |
 
-D9 exige build perfilável. Se a de preview não permitir, use uma build local de release do mesmo SHA e anote.
+D9 vale também para Órbita. D9 exige build perfilável. Se a de preview não permitir, use uma build local de release do mesmo SHA e anote.
 
 ## Registro
 
@@ -42,8 +47,13 @@ Data:
 | D7 | | |
 | D8 | | |
 | D9 | | p95, memória inicial e final |
+| D10 | | |
+| D11 | | |
+| D12 | | |
+| D13 | | |
+| D14 | | |
 
 Decisão (aprovado, reprovado):
 ```
 
-Aprovado exige D1 a D9 como passou. Item não executado mantém a tarefa aberta. Uma correção de código gera novo SHA e pede repetir os itens afetados.
+Aprovado exige D1 a D14 como passou. Item não executado mantém a tarefa aberta. Uma correção de código gera novo SHA e pede repetir os itens afetados.

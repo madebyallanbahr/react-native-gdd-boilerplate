@@ -9,7 +9,7 @@ Este arquivo guarda ordem e critério de saída. O estado de cada tarefa vive no
 | 3 | Acessibilidade, feedback, retomada e regressão visual | Integrada em #14, falta aparelho |
 | 4 | Direitos, ícones, splash e orçamento de arte | Integrada em #15, falta build de preview |
 | 5 | Validação em aparelho e primeiro beta | Em andamento em [add-device-validation](../openspec/changes/add-device-validation/tasks.md) |
-| 6 | Um jogo original pequeno feito com o template | Proposta, depende de decisões de design |
+| 6 | Um jogo original pequeno feito com o template | Em andamento em [add-orbit](../openspec/changes/add-orbit/tasks.md) |
 
 ## Fase 5
 
@@ -19,4 +19,10 @@ Sai da fase quando um registro aprovado por plataforma, no mesmo SHA, cobrir tod
 
 ## Fase 6
 
-O exemplo atual tem três botões e não exercita tempo contínuo, som, vibração nem progresso salvo. Um jogo pequeno mostra o que falta no template. Resolva loop, falha, controles e exclusões com grill-me antes de abrir a mudança. Só leve ao template o que outro jogo também usaria.
+O primeiro exemplo tem três botões e não exercita tempo contínuo, som, vibração nem progresso salvo. Órbita cobre essas lacunas em uma segunda rota, conforme G3 do [GDD](GDD.md).
+
+O que ficou reutilizável: relógio de passo fixo, pausa por AppState, avisos sonoros e táteis, gravação local tolerante a falhas, interruptor acessível e validação de efeitos WAV.
+
+Para começar um produto sem Órbita, siga a seção de reversão em [design](../openspec/changes/add-orbit/design.md).
+
+Sai da fase quando os itens de Órbita do [roteiro](DEVICES.md) passarem nos dois sistemas e o playtest de P3 no [PRD](PRD.md) tiver resultado.
