@@ -1,0 +1,30 @@
+{
+  "cli": { "appVersionSource": "remote" },
+  "build": {
+    "simulator": {
+      "environment": "development",
+      "distribution": "internal",
+      "env": { "APP_VARIANT": "dev" },
+      "ios": { "simulator": true },
+      "android": { "buildType": "apk" }
+    },
+    "preview": {
+      "environment": "preview",
+      "distribution": "internal",
+      "env": { "APP_VARIANT": "staging" }
+    },
+    "production": {
+      "environment": "production",
+      "distribution": "store",
+      "autoIncrement": true,
+      "env": { "APP_VARIANT": "prod" },
+      "android": { "buildType": "app-bundle" }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": { "track": "internal", "releaseStatus": "completed" },
+      "ios": {}
+    }
+  }
+}
