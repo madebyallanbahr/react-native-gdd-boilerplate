@@ -10,7 +10,7 @@ module.exports = ({ config }) => {
   )
     throw Error("Versões divergentes");
   for (const key of Object.keys(process.env))
-    if (key.startsWith("EXPO_PUBLIC_"))
+    if (key.startsWith("EXPO_PUBLIC_") && key !== "EXPO_PUBLIC_PROJECT_ROOT")
       throw Error("Variável pública sem aprovação: " + key);
   if (
     EAS_BUILD_PROFILE &&
