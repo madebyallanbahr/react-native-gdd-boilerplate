@@ -7,6 +7,7 @@ export default defineConfig({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     locale: 'pt-BR',
+    reducedMotion: 'reduce',
     trace: 'retain-on-failure',
   },
   webServer: {

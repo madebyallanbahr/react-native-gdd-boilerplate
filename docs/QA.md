@@ -1,12 +1,12 @@
 # Evidência por mudança
 
 - `pnpm run check` verifica lint, tipos, replay, arquivos e contratos. Teste também entradas consecutivas, transições inválidas e estado terminal ao expandir o jogo.
-- `pnpm run test:web` exporta o site e compara início e vitória em Chromium Linux 390×844. Inspecione diferenças em test-results. Para uma mudança intencional, use Ubuntu 24.04, `pnpm run web:build` e `pnpm exec playwright test --update-snapshots`. Revise PNGs, execute de novo sem atualização e versione a alteração.
+- `pnpm run test:web` exporta o site e compara início, erro e vitória em Chromium Linux 390×844 e em seis viewports de 320×568 a 768×1024, incluindo paisagem. Também verifica papéis, rótulos, ordem e movimento de foco, alvos de 48 px, redução de movimento, retomada por visibilitychange, três partidas offline e ausência de requisições externas. O padrão é reducedMotion reduce; um teste cobre o caminho com animação. Inspecione diferenças em test-results. Para uma mudança intencional, use Ubuntu 24.04, `pnpm run web:build` e `pnpm exec playwright test --update-snapshots`. Revise PNGs, execute de novo sem atualização e versione a alteração.
 - `pnpm run test:native` exporta bytecode Hermes e limita a soma a 3 MiB por plataforma. É um indicador de tamanho. Não mede FPS, memória nem instalação.
 
-## Smoke nativo SIG-01
+## Smoke nativo SIG-01 e EXP
 
-Defina expo.android.package e expo.ios.bundleIdentifier únicos no app.json do jogo. Em ambiente com Android SDK ou macOS com Xcode, instale uma build local com `pnpm exec expo run:android --variant release` ou `pnpm exec expo run:ios --configuration Release`. Com um único alvo conectado e Maestro disponível, use `maestro test -e APP_ID=com.exemplo.jogo .maestro/signal.yaml` substituindo o ID. Alternativamente exporte APP_ID e use `pnpm run smoke`. Guarde signal-win.png por alvo.
+Defina expo.android.package e expo.ios.bundleIdentifier únicos no app.json do jogo. Em ambiente com Android SDK ou macOS com Xcode, instale uma build local com `pnpm exec expo run:android --variant release` ou `pnpm exec expo run:ios --configuration Release`. Com um único alvo conectado e Maestro disponível, use `maestro test -e APP_ID=com.exemplo.jogo .maestro` substituindo o ID. A pasta roda signal.yaml, com feedback e três partidas, e resume.yaml, com segundo plano no meio e após a vitória e reabertura do zero. Alternativamente exporte APP_ID e use `pnpm run smoke`. Guarde signal-win.png e resumed.png por alvo. Na CI o Android roda sem rede.
 
 Repita sem rede, mande para segundo plano após o primeiro toque e retome. Confira contador, retorno, nova partida, safe areas, texto a 200%, foco e leitura por TalkBack e VoiceOver. Verifique alvos de pelo menos 48 dp, contraste de texto normal de 4,5:1, feedback além da cor e redução de movimento quando aplicável.
 

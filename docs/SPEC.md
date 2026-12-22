@@ -10,3 +10,5 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 [REF-01](../openspec/changes/add-references/specs/references/spec.md) liga P2 e G2 ao laboratório opcional.
 
 [REF-02](../openspec/changes/add-reference-research/specs/reference-research/spec.md) amplia a pesquisa de P2 sem alterar a interação de G2.
+
+[EXP-01 a EXP-05](../openspec/changes/add-experience-quality/specs/experience/spec.md) definem acessibilidade, feedback, responsividade, retomada e sessão offline de G1 sem alterar a regra de SIG-01.
