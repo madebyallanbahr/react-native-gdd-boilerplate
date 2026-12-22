@@ -1,0 +1,81 @@
+name: Store beta
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: read
+concurrency: mobile-stores
+jobs:
+  beta:
+    if: github.ref == 'refs/heads/main'
+    environment: beta
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      APP_VARIANT: prod
+      EAS_BUILD_PROJECT_ID: ${{ vars.EAS_BUILD_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          node scripts/candidate.mjs
+          tag="v$(node -p "require('./package.json').version")"
+          test "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA"
+          gh release view "$tag" --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease)' | grep -x false
+          test -n "$EAS_BUILD_PROJECT_ID"
+          jq -e '.submit.production.ios.ascAppId | test("^[0-9]+$")' eas.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          pnpm install --frozen-lockfile
+          pnpm exec expo config --type public
+          npm install -g eas-cli@28.5.0
+      - run: bash scripts/signed.sh
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: signed-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+      - run: node scripts/candidate.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          for platform in android ios; do
+            id=$(jq -er .id "receipt/$platform.json")
+            eas submit --non-interactive --wait --profile production --platform "$platform" --id "$id"
+          done
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+  production:
+    needs: beta
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: node scripts/candidate.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: signed-${{ github.sha }}
+          path: receipt
+      - run: |
+          for platform in android ios; do
+            jq -e --arg sha "$GITHUB_SHA" '.gitCommitHash == $sha' "receipt/$platform.json"
+            cat "receipt/$platform.json" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo 'Promova estes mesmos builds manualmente no Play Console e App Store Connect.' >> "$GITHUB_STEP_SUMMARY"

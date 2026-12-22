@@ -51,6 +51,9 @@ jobs:
       - if: matrix.suite == 'bundles'
         run: pnpm run test:native
   smoke:
+    defaults:
+      run:
+        shell: bash
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
