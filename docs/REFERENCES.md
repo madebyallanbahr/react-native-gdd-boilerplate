@@ -102,3 +102,25 @@ Os filtros --style, --color, --material e --detail exigem todos os valores, incl
 ```
 
 Consulte o [vocabulário PT/EN](../scripts/direction.mjs) para variantes. Valores desconhecidos em campos estruturados são inválidos. No texto livre ficam como termos comuns. Estilo é uma interpretação editorial da captura. Títulos, notas, tags automáticas e nomes de arquivo não confirmam direção. Sem cobertura em uma ficha, brief pode consultar os mesmos índices de REF-03. A consulta continua local. Research força a tentativa e --offline impede a rede.
+
+## Objetos e espaços em jogos mobile
+
+Agentes locais podem consultar as fichas versionadas diretamente na raiz deste checkout. Deixe `REFS_DIR` sem definir para usar `references/`. O índice é reconstruído em memória. Para obter as fontes e os limites de uso, abra `references/<id>/meta.json` e `note.md`. Os números junto aos links das capturas indicam a posição na galeria do iPhone nos EUA em 22/12/2026. Os links podem mudar por região ou atualização. As capturas não demonstram gestos, som, vibração ou tolerâncias.
+
+```sh
+node scripts/refs.mjs brief --offline "gameplay mobile consertar objetos"
+node scripts/refs.mjs search --offline "assemble model kits"
+node --test tests/refs.test.mjs
+```
+
+O teste compara os dois primeiros resultados em português e inglês, com e sem o prefixo `gameplay mobile`. Leia a mecânica antes de selecionar um exemplo. Alguns pares incluem uma analogia indicada na nota.
+
+| Consulta | English | Distinção entre os exemplos |
+| --- | --- | --- |
+| empacotar malas caixas mobile | packing suitcases boxes mobile | Preenchimento de caixa e encaixe em mala |
+| desempacotar decorar quarto | unpacking decorate room | Decoração de quarto e organização de ferramentas |
+| consertar objetos | repair objects | Restauração narrativa e reparo de telefone |
+| montar maquetes | assemble model kits | Kit de veículo e construção de cenário |
+| desmontar objetos | disassemble objects | Remoção de peças e puzzle mecânico |
+
+Na terceira posição, palavras do título podem produzir coincidências como The Room Pocket para “room” e Assemble with Care para “assemble”. Confira a evidência antes de usar esses resultados.

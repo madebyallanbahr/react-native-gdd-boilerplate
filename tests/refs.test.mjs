@@ -55,3 +55,66 @@ test('REF-01 custom folder, quoted evidence and missing asset', (t) => {
   );
   assert.deepEqual(JSON.parse(run('index', '', root, 1)), []);
 });
+
+test('mobile objects: bilingual top two and unique store listings', () => {
+  const rows = JSON.parse(run('index'));
+  const cases = [
+    [
+      'empacotar malas caixas mobile',
+      'packing suitcases boxes mobile',
+      'pack-it-3d',
+      'pack-master',
+    ],
+    [
+      'desempacotar decorar quarto',
+      'unpacking decorate room',
+      'unpacking',
+      'a-little-to-the-left',
+    ],
+    [
+      'consertar objetos',
+      'repair objects',
+      'assemble-with-care',
+      'repair-master-3d',
+    ],
+    [
+      'montar maquetes',
+      'assemble model kits',
+      'model-constructor-3d',
+      'pocket-build',
+    ],
+    [
+      'desmontar objetos',
+      'disassemble objects',
+      'disassembly-3d',
+      'the-room-pocket',
+    ],
+  ];
+  for (const [pt, en, ...ids] of cases) {
+    for (const id of ids) {
+      const row = rows.find((item) => item.id === id);
+      const storeId = row.source.match(/\/id\d+/)[0];
+      assert.deepEqual(
+        rows
+          .filter((item) => item.source.match(/\/id\d+/)?.[0] === storeId)
+          .map((item) => item.id),
+        [id],
+      );
+      assert.deepEqual(row.assets, []);
+      assert.match(row.note, /https:\/\/is1-ssl\.mzstatic\.com\//);
+    }
+    for (const query of [
+      pt,
+      en,
+      'gameplay mobile ' + pt,
+      'gameplay mobile ' + en,
+    ]) {
+      const { results } = JSON.parse(run('search', query));
+      assert.deepEqual(
+        results.slice(0, 2).map((item) => item.id),
+        ids,
+        query,
+      );
+    }
+  }
+});

@@ -4,7 +4,6 @@ on:
     branches:
       [
         main,
-        delivery/bootstrap,
         madebyallanbahr/game-reference-library,
         feat/visual-game-references,
       ]
