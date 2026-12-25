@@ -23,3 +23,4 @@
 - [ ] 4.1 O dono aprova o visual e o jogo no iPhone
 - [x] 4.2 Latência do toque ao som registrada no iPhone
 - [ ] 4.3 Playtest com cinco pessoas: quatro entendem o toque sem ajuda e três querem ver a próxima cena
+- [x] Corrigir a raposa duplicada no iPhone: poses e chapéus numa tira única atrás de uma janela, com teste sob a regra do driver nativo.

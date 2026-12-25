@@ -42,11 +42,12 @@ export type StageProps = {
   width: number;
   height: number;
 };
-type Old = { level: number; pins: readonly number[]; clock: Animated.Value };
+type Shown = Pick<StageProps, 'level' | 'pins' | 'gone'>;
+type Old = Shown & { clock: Animated.Value };
 
 export function BoxStage(props: StageProps) {
-  const { level, pins, reduced, width, height } = props;
-  const [shown, setShown] = useState({ level, pins });
+  const { level, pins, gone, reduced, width, height } = props;
+  const [shown, setShown] = useState<Shown>({ level, pins, gone });
   const [old, setOld] = useState<Old>();
   const [open, setOpen] = useState(true); // the iris already let the old go
   if (shown.level !== level) {
@@ -54,8 +55,9 @@ export function BoxStage(props: StageProps) {
       setOld({ ...shown, clock: new Animated.Value(0) });
       setOpen(false);
     }
-    setShown({ level, pins });
-  } else if (shown.pins !== pins) setShown({ level, pins });
+    setShown({ level, pins, gone });
+  } else if (shown.pins !== pins || shown.gone !== gone)
+    setShown({ level, pins, gone });
   useEffect(() => {
     if (!old) return;
     const move = Animated.timing(old.clock, {
@@ -92,6 +94,7 @@ export function BoxStage(props: StageProps) {
           {...props}
           level={old.level}
           pins={old.pins}
+          gone={old.gone}
           still
         />
       ) : null}

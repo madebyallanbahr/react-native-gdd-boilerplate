@@ -164,7 +164,7 @@ test('CAI-10 a raposa pousa na nota e salta para a próxima', () => {
 
 test('CAI-10 os desenhos trocam de uma vez, sem meio-termo', () => {
   assert.deepEqual(drawn([1, 1, 0]), {
-    inputRange: [0, 1.999, 2, 3],
+    inputRange: [0, 1.999999, 2, 3],
     outputRange: [1, 1, 0, 0],
     extrapolate: 'clamp',
   });

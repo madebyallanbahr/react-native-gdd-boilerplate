@@ -58,7 +58,7 @@ export function drawn(values: readonly number[]) {
   const outputRange = [values[0]];
   for (let i = 1; i < values.length; i++) {
     if (values[i] === values[i - 1]) continue;
-    inputRange.push(i - 0.001, i);
+    inputRange.push(i - 1e-6, i);
     outputRange.push(values[i - 1], values[i]);
   }
   inputRange.push(values.length);

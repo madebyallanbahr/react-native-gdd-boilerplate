@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { Fragment, type ReactNode, useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -58,6 +58,19 @@ export function useDrawings(key: string, length: number, runs: boolean) {
   return clock;
 }
 
+// All the drawings of the fox stand in a row behind a window that fits only one.
+// A single number chooses which one is seen, so two can never be seen at once,
+// and the hat on the head cannot be from another drawing. Fading each drawing
+// on its own failed on phones: a style that stops being animated there keeps
+// its last value, and the last drawing stayed under the next one.
+const all = poses.flatMap((pose) => [fox[pose], hats[pose]]);
+const box = {
+  x: Math.min(...all.map((d) => d.x)),
+  y: Math.min(...all.map((d) => d.y)),
+  right: Math.max(...all.map((d) => d.x + d.w)),
+  bottom: Math.max(...all.map((d) => d.y + d.h)),
+};
+
 // Path of the hat in the wind, one place per drawing.
 const flight = Array.from({ length: 28 }, (_, i) => {
   const t = i / 27;
@@ -104,28 +117,35 @@ export function Fox({
     dances && beat.count > first
       ? dance(beat.count % 2 ? 'd' : 'e', beat.next)
       : ['fica-d'];
-  const clock = useDrawings(`${beat.count}`, moves.length, moves.length > 1);
+  // It runs even for a single drawing. At rest the phone would not hear of it.
+  const clock = useDrawings(`${beat.count} ${moves}`, moves.length, true);
   // On the last page the hat is already gone. It does not leave twice.
   const [landed] = useState(gone);
-  const wind = useDrawings(`${gone}`, flight.length, gone && !still && !landed);
+  const wind = useDrawings(
+    `${gone}`,
+    flight.length,
+    gone && !reduced && !landed,
+  );
   const away = hat !== undefined && gone;
-  const settled = reduced || still || landed;
-  // Drawings out of this move stay loaded, but cost nothing.
-  const show = (pose: Pose, on: boolean) =>
-    !on || !moves.includes(pose)
-      ? 0
-      : moves.length === 1
-        ? 1
-        : clock.interpolate(
-            drawn(moves.map((move) => (move === pose ? 1 : 0))),
-          );
+  const settled = reduced || landed;
+  const view = {
+    left: Math.floor(box.x * u),
+    top: Math.floor(box.y * u),
+    width: Math.ceil((box.right - box.x) * u) + 2,
+    height: Math.ceil((box.bottom - box.y) * u) + 2,
+  };
+  // The gap between two drawings is as wide as the window.
+  const step = view.width * 2;
+  const row = clock.interpolate(
+    drawn(moves.map((move) => -poses.indexOf(move) * step)),
+  );
   const up = clock.interpolate(drawn(moves.map((move) => -lift(move) * u)));
   const spread = clock.interpolate(
     drawn(moves.map((move) => 1 - lift(move) / 130)),
   );
-  const place = (d: Drawing) => ({
-    left: d.x * u,
-    top: d.y * u,
+  const place = (d: Drawing, left = 0, top = 0) => ({
+    left: d.x * u + left,
+    top: d.y * u + top,
     width: d.w * u,
     height: d.h * u,
   });
@@ -137,6 +157,19 @@ export function Fox({
       fadeDuration={0}
       resizeMode="stretch"
       style={[styles.piece, place(d), more]}
+    />
+  );
+  // Never animated: React alone decides if these are seen.
+  const print = (
+    d: Drawing,
+    [left, top]: readonly [number, number],
+    more?: ImageStyle,
+  ) => (
+    <Image
+      source={d.source}
+      fadeDuration={0}
+      resizeMode="stretch"
+      style={[styles.piece, place(d, left, top), more]}
     />
   );
   const last = flight[flight.length - 1];
@@ -176,15 +209,25 @@ export function Fox({
         ]}
       >
         {painted ? null : drawing('plain', fox.plain)}
-        {poses.map((pose) =>
-          drawing(pose, fox[pose], { opacity: show(pose, painted) }),
-        )}
+        <View
+          style={[styles.piece, styles.window, view, seen(painted)]}
+          testID="fox-window"
+        >
+          <Animated.View
+            style={[styles.piece, { transform: [{ translateX: row }] }]}
+          >
+            {poses.map((pose, i) => {
+              const at = [i * step - view.left, -view.top] as const;
+              return (
+                <Fragment key={pose}>
+                  {print(fox[pose], at)}
+                  {print(hats[pose], at, seen(covered && !away))}
+                </Fragment>
+              );
+            })}
+          </Animated.View>
+        </View>
         {covered ? null : drawing('bare hat', hats.plain)}
-        {poses.map((pose) =>
-          drawing(`${pose} hat`, hats[pose], {
-            opacity: show(pose, covered && !away),
-          }),
-        )}
         {away && !settled
           ? drawing('torn', hats['fica-d'], {
               opacity: torn,
@@ -193,7 +236,9 @@ export function Fox({
           : null}
         {hat === undefined
           ? null
-          : drawing('loose', loose, {
+          : // Loaded before its note. It is another view once it flies, so
+            // nothing animated is left behind when the hat comes back.
+            drawing(away ? 'loose' : 'waiting', loose, {
               opacity: !away ? 0 : settled ? 1 : whole,
               transform: [...flying, { rotate: turning }],
             })}
@@ -201,6 +246,8 @@ export function Fox({
     </>
   );
 }
+
+const seen = (on: boolean) => ({ opacity: on ? 1 : 0 });
 
 // Flat shadow of a foot on the ground: a disc seen almost from the side.
 export function Spot({ x, y, w }: { x: number; y: number; w: number }) {
@@ -293,6 +340,7 @@ export function Fade({
 
 const styles = StyleSheet.create({
   piece: { position: 'absolute' },
+  window: { overflow: 'hidden' },
   spot: {
     position: 'absolute',
     aspectRatio: 1,
