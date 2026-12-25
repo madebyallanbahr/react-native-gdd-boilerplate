@@ -29,8 +29,8 @@ const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 export function checkEntry(entry, { root = '.', scenes = {}, bytes } = {}) {
   const errors = [];
   const fail = (message) => errors.push(`${entry?.file ?? '?'}: ${message}`);
-  if (!/^[a-z0-9-]+\.(png|glb)$/.test(entry?.file ?? ''))
-    fail('nome deve ser kebab-case .png ou .glb');
+  if (!/^[a-z0-9-]+\.(png|glb|wav)$/.test(entry?.file ?? ''))
+    fail('nome deve ser kebab-case .png, .glb ou .wav');
   if (!text(entry?.author)) fail('autor ausente ou desconhecido');
   if (!Object.hasOwn(scenes, entry?.scene ?? '')) fail('cena sem orçamento');
   const license = licenses[entry?.license];
@@ -106,6 +106,25 @@ export function inspectPng(bytes) {
   };
 }
 
+// Short effects only: uncompressed 16-bit PCM decodes to its own data size.
+export function inspectWav(bytes) {
+  const b = Buffer.from(bytes);
+  if (
+    b.length < 44 ||
+    b.toString('latin1', 0, 4) !== 'RIFF' ||
+    b.toString('latin1', 8, 16) !== 'WAVEfmt ' ||
+    b.toString('latin1', 36, 40) !== 'data'
+  )
+    throw Error('formato não é WAV PCM simples');
+  const [format, channels] = [b.readUInt16LE(20), b.readUInt16LE(22)];
+  const [rate, bits] = [b.readUInt32LE(24), b.readUInt16LE(34)];
+  const memory = b.readUInt32LE(40);
+  if (format !== 1 || bits !== 16 || channels < 1 || channels > 2 || !rate)
+    throw Error('use PCM de 16 bits mono ou estéreo');
+  if (memory !== b.length - 44) throw Error('WAV truncado');
+  return { seconds: memory / (rate * channels * 2), memory };
+}
+
 export async function inspectGlb(bytes) {
   const report = await validateBytes(new Uint8Array(bytes));
   if (report.issues.numErrors)
@@ -129,11 +148,15 @@ export async function inspectGlb(bytes) {
 export async function measure(file, bytes) {
   const info = file.endsWith('.png')
     ? inspectPng(bytes)
-    : await inspectGlb(bytes);
+    : file.endsWith('.wav')
+      ? inspectWav(bytes)
+      : await inspectGlb(bytes);
   const errors = [];
   if (bytes.length > 1024 * 1024) errors.push(`${file}: acima de 1 MiB`);
   if (file.endsWith('.png') && Math.max(info.width, info.height) > 1024)
     errors.push(`${file}: PNG acima de 1024 px por eixo`);
+  if (file.endsWith('.wav') && !(info.seconds > 0 && info.seconds <= 3))
+    errors.push(`${file}: efeito WAV fora de 0 a 3 s`);
   if (file.endsWith('.glb')) {
     if (info.textures)
       errors.push(`${file}: use GLB sem texturas neste perfil`);

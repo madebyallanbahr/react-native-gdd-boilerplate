@@ -1,0 +1,50 @@
+appId: ${APP_ID}
+name: ORB-01, 02 e 04 partida, pausa e ajuste salvo
+---
+- launchApp
+- scrollUntilVisible:
+    element:
+      id: "open-orbit"
+- tapOn:
+    id: "open-orbit"
+- assertVisible: "Órbita"
+- tapOn:
+    id: "assisted"
+- takeScreenshot: orbit-menu
+- tapOn:
+    id: "start"
+# iOS groups each switch, so the assisted instruction proves the setting.
+- assertVisible: ".*Libere quando ouvir ou sentir o aviso.*"
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: ".*Partida pausada.*"
+- takeScreenshot: orbit-paused
+- tapOn:
+    id: "continue"
+- takeScreenshot: orbit-playing
+# Taps are not aligned with the gap, so any mix of hits and misses is valid.
+- repeat:
+    times: 40
+    while:
+      visible:
+        id: "release"
+    commands:
+      - tapOn:
+          id: "release"
+          optional: true
+          waitToSettleTimeoutMs: 50
+- assertVisible: "Fim da partida"
+- takeScreenshot: orbit-over
+- tapOn:
+    id: "menu"
+- launchApp
+- scrollUntilVisible:
+    element:
+      id: "open-orbit"
+- tapOn:
+    id: "open-orbit"
+- assertVisible: "Órbita"
+- tapOn:
+    id: "start"
+- assertVisible: ".*Libere quando ouvir ou sentir o aviso.*"

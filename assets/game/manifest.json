@@ -1,6 +1,13 @@
 {
   "scenes": {
-    "exemplo": { "bytes": 262144, "memory": 1048576 }
+    "exemplo": {
+      "bytes": 262144,
+      "memory": 1048576
+    },
+    "orbita": {
+      "bytes": 131072,
+      "memory": 131072
+    }
   },
   "assets": [
     {
@@ -23,6 +30,50 @@
         "kind": "generated",
         "tool": "scripts/generate.mjs",
         "date": "2026-12-20"
+      }
+    },
+    {
+      "file": "orbit-cue.wav",
+      "scene": "orbita",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "file": "orbit-hit.wav",
+      "scene": "orbita",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "file": "orbit-miss.wav",
+      "scene": "orbita",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "file": "orbit-over.wav",
+      "scene": "orbita",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
+        "date": "2026-12-22"
       }
     }
   ]

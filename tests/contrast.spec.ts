@@ -78,3 +78,22 @@ test('DEV-02 · contraste do texto em cada estado', async ({ page }) => {
     'o teste detecta texto ilegível',
   ).toHaveLength(1);
 });
+
+test('DEV-02 e ORB-05 · contraste nas telas de Órbita', async ({ page }) => {
+  const button = (name: string) =>
+    page.getByRole('button', { name, exact: true });
+  const check = async () => {
+    const { checked, bad } = await failures(page);
+    expect(checked).toBeGreaterThan(3);
+    expect(bad).toEqual([]);
+  };
+  await page.goto('/orbita');
+  await expect(button('Jogar')).toBeVisible();
+  await check();
+  await button('Jogar').click();
+  await check();
+  await button('Pausar').click();
+  await check();
+  await button('Encerrar').click();
+  await check();
+});

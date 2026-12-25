@@ -19,6 +19,8 @@ import {
   checkEntry,
   checkStoreImages,
   inspectGlb,
+  inspectWav,
+  measure,
   run,
 } from '../scripts/assets.mjs';
 import { createAssetCache } from '../src/lib/asset-cache.ts';
@@ -336,4 +338,23 @@ test('ART-04 carregar e descartar modelos 3D sem engine', async () => {
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(cache.size(), 0);
   assert.deepEqual(disposed, ['beacon.glb', 'beacon.glb']);
+});
+
+test('ART-05 efeitos WAV por formato, duração e memória', async () => {
+  const wav = readFileSync('assets/game/orbit-cue.wav');
+  assert.equal(inspectWav(wav).memory, wav.length - 44);
+  assert.throws(
+    () => inspectWav(Buffer.from('ID3 mp3 renomeado')),
+    /não é WAV/,
+  );
+  assert.throws(() => inspectWav(wav.subarray(0, 100)), /truncado/);
+  const float = Buffer.from(wav);
+  float.writeUInt16LE(3, 20);
+  assert.throws(() => inspectWav(float), /PCM de 16 bits/);
+  const long = Buffer.concat([
+    wav.subarray(0, 44),
+    Buffer.alloc(22050 * 2 * 4),
+  ]);
+  long.writeUInt32LE(22050 * 2 * 4, 40);
+  assert.match((await measure('long.wav', long)).errors.join(), /0 a 3 s/);
 });

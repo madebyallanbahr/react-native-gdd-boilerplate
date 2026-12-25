@@ -12,7 +12,7 @@ assets/game/manifest.json tem `scenes`, com orçamento por cena, e `assets`, com
 
 | Campo | Regra |
 | --- | --- |
-| file | kebab-case .png ou .glb |
+| file | kebab-case .png, .glb ou .wav |
 | scene | chave existente em `scenes` |
 | author | pessoa ou organização titular |
 | license | MIT, CC0-1.0 ou CC-BY-4.0 |
@@ -26,7 +26,7 @@ Licenças NC, ND, SA, GPL e desconhecidas ficam bloqueadas. Para adicionar outra
 
 ## Orçamento por cena
 
-Cada cena declara `bytes`, a soma em disco, e `memory`, a memória estimada. O PNG conta largura × altura × 4 bytes RGBA decodificados, de modo que 1024² ocupa 4 MiB. O GLB conta os buffers de vértices e índices. Mipmaps, atlas e cópias de GPU não entram e exigem perfil em aparelho conforme docs/QA.md. `node scripts/assets.mjs --markdown` gera a tabela publicada no resumo da CI.
+Cada cena declara `bytes`, a soma em disco, e `memory`, a memória estimada. O PNG conta largura × altura × 4 bytes RGBA decodificados, de modo que 1024² ocupa 4 MiB. O GLB conta os buffers de vértices e índices. O WAV conta as amostras e deve ser PCM de 16 bits com até 3 segundos. Para música use um formato comprimido e defina a regra em uma mudança própria. Mipmaps, atlas e cópias de GPU não entram e exigem perfil em aparelho conforme docs/QA.md. `node scripts/assets.mjs --markdown` gera a tabela publicada no resumo da CI.
 
 ## Ícones e splash
 

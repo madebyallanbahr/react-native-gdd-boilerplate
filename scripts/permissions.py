@@ -10,7 +10,8 @@ if path.is_file():
              for node in root if node.tag.startswith('uses-permission')}
     print(sorted(names))
     allowed = {'android.permission.' + p for p in
-               ('INTERNET', 'VIBRATE', 'ACCESS_NETWORK_STATE', 'WAKE_LOCK')}
+               ('INTERNET', 'VIBRATE', 'ACCESS_NETWORK_STATE', 'WAKE_LOCK',
+                'MODIFY_AUDIO_SETTINGS')}
     allowed.add(root.attrib['package'] + '.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION')
     if names - allowed:
         sys.exit('Permissões inesperadas: ' + str(names - allowed))

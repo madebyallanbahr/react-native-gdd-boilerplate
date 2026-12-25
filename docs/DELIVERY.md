@@ -8,7 +8,7 @@
 
 ## Auditoria
 
-Execute `python3 scripts/permissions.py manifest.xml` após decodificar APK com apkanalyzer ou AAB com bundletool dump manifest. Internet e estado de rede atendem ao runtime Expo, vibração ao feedback, wake lock à tela ativa e receiver privado ao AndroidX. Remova acessos sem uso e justifique mudanças na lista. Para IPA extraído use `python3 scripts/permissions.py Payload/*.app signed` em macOS. Só identidade, equipe, grupos do chaveiro e beta são aceitos, sem depuração. Revise inventário de APIs e coleta de cada PrivacyInfo, SDKs, extensões, negativa de permissões, privacidade e Data Safety antes de aprovar. Nenhuma atualização OTA configurada.
+Execute `python3 scripts/permissions.py manifest.xml` após decodificar APK com apkanalyzer ou AAB com bundletool dump manifest. Internet e estado de rede atendem ao runtime Expo, vibração ao feedback, ajuste de áudio (MODIFY_AUDIO_SETTINGS) aos efeitos do expo-audio, wake lock à tela ativa e receiver privado ao AndroidX. Remova acessos sem uso e justifique mudanças na lista. Para IPA extraído use `python3 scripts/permissions.py Payload/*.app signed` em macOS. Só identidade, equipe, grupos do chaveiro e beta são aceitos, sem depuração. Revise inventário de APIs e coleta de cada PrivacyInfo, SDKs, extensões, negativa de permissões, privacidade e Data Safety antes de aprovar. O plugin expo-audio desliga microfone e reprodução em segundo plano. Se a App Store pedir texto de uso do microfone no primeiro envio, confirme que o jogo não grava antes de decidir. Nenhuma atualização OTA configurada.
 
 ## Ativação externa e sequência de aprovação
 

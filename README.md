@@ -1,6 +1,6 @@
 # Jogos mobile com Expo 58
 
-Template React Native 0.88, Expo Router e TypeScript. A rota inicial demonstra uma partida offline por turnos. Para trocar o exemplo, substitua a regra em `src/game`, componha a tela em `src/app` e atualize os testes e documentos do exemplo na mesma mudança. Os helpers de tema continuam disponíveis.
+Template React Native 0.88, Expo Router e TypeScript. A rota inicial demonstra uma partida offline por turnos. A rota /orbita é um jogo de tempo com som, vibração e recorde salvo. Para trocar o exemplo, substitua a regra em `src/game`, componha a tela em `src/app` e atualize os testes e documentos do exemplo na mesma mudança. Os helpers de tema continuam disponíveis.
 
 Use Node 22.23.2 e pnpm 12.9.1 (via Corepack ou instalação local). Após clonar, execute na raiz:
 

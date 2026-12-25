@@ -1,6 +1,7 @@
 import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Feedback } from '@/components/feedback';
 import { moveFocus } from '@/components/focus';
@@ -76,6 +77,9 @@ export default function Index() {
               ))
             )}
           </View>
+          <Link href="/orbita" testID="open-orbit" style={styles.link}>
+            Jogar Órbita
+          </Link>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -113,6 +117,12 @@ const styles = StyleSheet.create({
     minWidth: 64,
     borderBottomWidth: 4,
     borderColor: '#53676c',
+  },
+  link: {
+    color: '#c6f97a',
+    fontSize: 18,
+    paddingVertical: 12,
+    textDecorationLine: 'underline',
   },
   hit: { borderColor: '#c6f97a', color: '#c6f97a', borderBottomWidth: 8 },
 });
