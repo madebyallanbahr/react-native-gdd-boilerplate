@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: CAI-01, 04 e 07 toque, fase escolhida e pausa
+---
+- launchApp
+- scrollUntilVisible:
+    element:
+      id: "open-box"
+- tapOn:
+    id: "open-box"
+- assertVisible:
+    id: "surface"
+- takeScreenshot: box-start
+# Taps are not aligned with the holes, so any mix of hits and misses is valid.
+- repeat:
+    times: 6
+    commands:
+      - tapOn:
+          point: "50%,30%"
+          waitToSettleTimeoutMs: 50
+- takeScreenshot: box-playing
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "Pausa"
+- takeScreenshot: box-paused
+- tapOn:
+    id: "level-3"
+- assertVisible:
+    id: "surface"
+- takeScreenshot: box-level-3

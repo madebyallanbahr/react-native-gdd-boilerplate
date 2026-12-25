@@ -38,13 +38,15 @@ const mesh = doc
 doc.createScene().addChild(doc.createNode().setMesh(mesh));
 await new NodeIO().write('assets/game/beacon.glb', doc);
 
-// Short mono PCM tones for the orbit game: [start Hz, end Hz, ms, volume].
+// Short mono PCM tones, most of them for the orbit game: [start Hz, end Hz, ms, volume].
 const rate = 22050;
 for (const [name, from, to, ms, volume] of [
   ['orbit-cue', 660, 660, 90, 0.5],
   ['orbit-hit', 520, 1040, 160, 0.5],
   ['orbit-miss', 220, 140, 220, 0.6],
   ['orbit-over', 330, 110, 480, 0.6],
+  // Silence. Caixa de Música loops it to keep the audio output awake.
+  ['caixa-silencio', 1, 1, 1000, 0],
 ]) {
   const samples = Math.round((rate * ms) / 1000);
   const wav = Buffer.alloc(44 + samples * 2);
