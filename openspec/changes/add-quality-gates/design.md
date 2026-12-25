@@ -1,6 +1,6 @@
 ## Context
 
-O validador de arte já cobre direitos e orçamento só em assets/game. Ícone e splash vinham do template do Expo sem registro. A branch main não tem proteção, então os checks dependem de quem faz o merge.
+O validador de arte já cobre direitos e orçamento só em assets/game. Ícone e splash vinham do template do Expo sem registro. A regra da branch main exige PR e uma aprovação, mas não exige checks verdes. Quem faz o merge precisa conferi-los.
 
 ## Goals / Non-Goals
 
