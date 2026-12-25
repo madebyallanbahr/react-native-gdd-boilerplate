@@ -36,3 +36,7 @@ Filtros explícitos verificados offline e com fixtures para visual, ui, gameplay
 Linux, Node 22.23.2, 20/12/2026. Passaram check (12 testes), test:web (2 cenários) e test:native (Android 2.866.001 bytes e iOS 2.490.259 bytes Hermes). A matriz em tests/visual.test.mjs cobre equivalência PT/EN, troca de estilo, lacunas, filtros, importação, menus e descoberta simulada por SHA. Conferimos as seis imagens de origem e a pausa do GhostChess. A CLI não altera o jogo. As hipóteses de interação das fichas continuam sem protótipo, medição de contraste ou teste em aparelho.
 
 A tentativa ao vivo de research com GhostChess recebeu HTTP 403 por limite anônimo do GitHub. A imagem original foi acessada diretamente e o blob conferido. A importação foi validada com resposta simulada.
+
+## Revisão visual
+
+CI verde não aprova arte. Guarde capturas reais por estado e plataforma, aplique design-critique e registre o parecer Q1 a Q7 de [QUALITY](QUALITY.md) na mudança do jogo.

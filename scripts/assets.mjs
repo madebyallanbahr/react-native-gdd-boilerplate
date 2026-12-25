@@ -2,7 +2,7 @@
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { validateBytes } from 'gltf-validator';
@@ -17,7 +17,6 @@ export const licenses = {
   },
 };
 const unknown = /^(unknown|desconhecid[oa]|n\/?a|tbd|\?+|-+)$/i;
-const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 const https = /^https:\/\/[^\s]+$/;
 const text = (value) =>
   typeof value === 'string' &&
@@ -25,19 +24,67 @@ const text = (value) =>
   !unknown.test(value.trim());
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
-// Each entry must say who made it, under which license and how to verify it.
-export function checkEntry(entry, { root = '.', scenes = {}, bytes } = {}) {
+const realDate = (value) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return false;
+  const time = Date.parse(`${value}T00:00:00Z`);
+  // Rolled-over days such as 2026-02-30 do not survive the round trip. The
+  // extra 14 hours accept "today" in the earliest time zone.
+  return (
+    Number.isFinite(time) &&
+    new Date(time).toISOString().startsWith(value) &&
+    time <= Date.now() + 14 * 3600 * 1000
+  );
+};
+
+// Checks the record only. Whether the owner really approved is a human check.
+export function checkApproval(approval, owner) {
+  if (!approval || typeof approval !== 'object') return ['aprovação ausente'];
+  const errors = [];
+  if (!text(owner) || approval.by !== owner)
+    errors.push(`aprovação precisa ser do dono ${owner ?? '(não definido)'}`);
+  if (!realDate(approval.date)) errors.push('aprovação sem data ISO válida');
+  if (!https.test(approval.link ?? '')) errors.push('aprovação sem link https');
+  return errors;
+}
+
+// Scripted shapes stay prototypes. Final art comes from an artist or a library
+// whose license someone checked, or carries the owner's explicit AI exception.
+function checkStage({ stage, provenance: p }, owner) {
+  if (stage === 'prototype') return [];
+  if (stage !== 'final') return ['stage deve ser prototype ou final'];
+  if (p?.kind === 'generated')
+    return ['forma gerada por script não pode ser final'];
+  if (p?.kind === 'ai')
+    return checkApproval(p.exception, owner).map(
+      (error) => `imagem de IA como final: ${error}`,
+    );
+  if (
+    p?.kind === 'external' &&
+    !(text(p.checked?.by) && realDate(p.checked?.date))
+  )
+    return ['final externo sem conferência de licença em checked'];
+  return [];
+}
+
+export function checkEntry(entry, { scenes = {}, ...options } = {}) {
   const errors = [];
   const fail = (message) => errors.push(`${entry?.file ?? '?'}: ${message}`);
   if (!/^[a-z0-9-]+\.(png|glb|wav)$/.test(entry?.file ?? ''))
     fail('nome deve ser kebab-case .png, .glb ou .wav');
-  if (!text(entry?.author)) fail('autor ausente ou desconhecido');
   if (!Object.hasOwn(scenes, entry?.scene ?? '')) fail('cena sem orçamento');
+  return [...errors, ...checkRights(entry, options)];
+}
+
+// Each entry must say who made it, under which license and how to verify it.
+export function checkRights(entry, { root = '.', bytes, owner } = {}) {
+  const errors = [];
+  const fail = (message) => errors.push(`${entry?.file ?? '?'}: ${message}`);
+  if (!text(entry?.author)) fail('autor ausente ou desconhecido');
   const license = licenses[entry?.license];
   if (!license) fail(`licença não permitida: ${entry?.license}`);
   const p = entry?.provenance;
   if (!p || typeof p !== 'object') fail('procedência ausente');
-  else if (!isoDate.test(p.date ?? '')) fail('procedência sem data ISO');
+  else if (!realDate(p.date)) fail('procedência sem data ISO');
   else if (p.kind === 'generated') {
     if (!text(p.tool) || !existsSync(join(root, p.tool)))
       fail('gerador inexistente no repositório');
@@ -56,7 +103,10 @@ export function checkEntry(entry, { root = '.', scenes = {}, bytes } = {}) {
       if (sha !== p.sha256)
         fail('sha256 diverge e changes não descreve alteração');
     }
-  } else fail('procedência deve ser generated, original ou external');
+  } else if (p.kind === 'ai') {
+    if (!text(p.tool)) fail('imagem de IA sem a ferramenta usada');
+  } else fail('procedência deve ser generated, original, external ou ai');
+  checkStage(entry ?? {}, owner).forEach(fail);
   if (license?.credit) {
     if (!text(entry.attribution) || !entry.attribution.includes(entry.author))
       fail('CC BY exige attribution com o nome do autor');
@@ -292,12 +342,34 @@ export function checkStoreImages(expo, { root = '.' } = {}) {
   return errors;
 }
 
+// Every image app.json ships, with .icon folders expanded to their layers.
+export function appImages(expo, { root = '.' } = {}) {
+  const files = new Set();
+  const walk = (node) => {
+    if (node && typeof node === 'object') Object.values(node).forEach(walk);
+    else if (typeof node === 'string' && /^(\.\/)?assets\//.test(node)) {
+      const path = normalize(node);
+      const layers = join(root, path, 'Assets');
+      if (existsSync(layers))
+        for (const name of readdirSync(layers))
+          files.add(join(path, 'Assets', name));
+      else files.add(path);
+    }
+  };
+  walk(expo);
+  return [...files].sort();
+}
+
 export async function run(root = '.') {
   const folder = join(root, 'assets/game');
   const manifest = JSON.parse(
     readFileSync(join(folder, 'manifest.json'), 'utf8'),
   );
-  const { scenes = {}, assets = [] } = manifest;
+  const { scenes = {}, assets = [], app: images = [] } = manifest;
+  const registry = join(root, 'docs/games.json');
+  const owner = existsSync(registry)
+    ? JSON.parse(readFileSync(registry, 'utf8')).owner
+    : undefined;
   const errors = [];
   const files = readdirSync(folder)
     .filter((f) => f !== 'manifest.json')
@@ -317,7 +389,7 @@ export async function run(root = '.') {
       existsSync(path) && statSync(path).isFile()
         ? readFileSync(path)
         : undefined;
-    errors.push(...checkEntry(entry, { root, scenes, bytes }));
+    errors.push(...checkEntry(entry, { root, scenes, bytes, owner }));
     if (!bytes) continue;
     try {
       sizes[entry.file] = await measure(entry.file, bytes);
@@ -329,7 +401,7 @@ export async function run(root = '.') {
   const credits = join(root, 'assets/CREDITS.md');
   errors.push(
     ...checkCredits(
-      assets,
+      [...assets, ...images],
       existsSync(credits) ? readFileSync(credits, 'utf8') : '',
     ),
   );
@@ -337,6 +409,20 @@ export async function run(root = '.') {
   errors.push(...budgets.errors);
   const app = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
   errors.push(...checkStoreImages(app.expo, { root }));
+  const used = appImages(app.expo, { root });
+  for (const file of used)
+    if (!images.some((entry) => entry.file === file))
+      errors.push(`${file}: imagem do app fora do manifesto`);
+  for (const entry of images) {
+    if (!used.includes(entry.file))
+      errors.push(`${entry.file}: listado em app mas não usado em app.json`);
+    const path = join(root, entry.file ?? '');
+    const bytes =
+      existsSync(path) && statSync(path).isFile()
+        ? readFileSync(path)
+        : undefined;
+    errors.push(...checkRights(entry, { root, bytes, owner }));
+  }
   return { errors, sizes, rows: budgets.rows };
 }
 

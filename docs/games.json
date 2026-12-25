@@ -1,0 +1,19 @@
+{
+  "owner": "madebyallanbahr",
+  "games": [
+    {
+      "id": "sinal",
+      "title": "Sinal",
+      "status": "example",
+      "routes": ["src/app/index.tsx"],
+      "gates": {}
+    },
+    {
+      "id": "orbita",
+      "title": "Órbita",
+      "status": "example",
+      "routes": ["src/app/orbita.tsx"],
+      "gates": {}
+    }
+  ]
+}

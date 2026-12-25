@@ -13,6 +13,7 @@
     {
       "file": "beacon.png",
       "scene": "exemplo",
+      "stage": "prototype",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
@@ -24,6 +25,7 @@
     {
       "file": "beacon.glb",
       "scene": "exemplo",
+      "stage": "prototype",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
@@ -35,6 +37,7 @@
     {
       "file": "orbit-cue.wav",
       "scene": "orbita",
+      "stage": "prototype",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
@@ -46,6 +49,7 @@
     {
       "file": "orbit-hit.wav",
       "scene": "orbita",
+      "stage": "prototype",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
@@ -57,6 +61,7 @@
     {
       "file": "orbit-miss.wav",
       "scene": "orbita",
+      "stage": "prototype",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
@@ -68,12 +73,119 @@
     {
       "file": "orbit-over.wav",
       "scene": "orbita",
+      "stage": "prototype",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
         "kind": "generated",
         "tool": "scripts/generate.mjs",
         "date": "2026-12-22"
+      }
+    }
+  ],
+  "app": [
+    {
+      "file": "assets/images/android-icon-background.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "fb139c2dee362ebf2070e23b96da6fc0d43f8492de38b8af1fd7223e19b5861d",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/images/android-icon-foreground.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/images/android-icon-monochrome.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "6371fc2c12e33ad2215a86c281db3d682a81bebe7c957a842c13b8bf00cceb83",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/images/favicon.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/images/icon.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "7a667804bb80a6a424a5daf18a2599c4f32237cf06fe78fc0de45dbb09e0eccf",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/images/splash-icon.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "27b060a757a29038c9618586baa0ba3894dbe60d084c6059df497ff429c2d92f",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/expo.icon/Assets/expo-symbol 2.svg",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "ad117d20fd819f4ec71876ce09c0e8b9275b1f20c5ec3c9d7d1914977ceffec6",
+        "date": "2026-09-19"
+      }
+    },
+    {
+      "file": "assets/expo.icon/Assets/grid.png",
+      "stage": "prototype",
+      "author": "Expo",
+      "license": "MIT",
+      "provenance": {
+        "kind": "external",
+        "url": "https://www.npmjs.com/package/expo-template-default/v/58.0.41",
+        "licenseUrl": "https://unpkg.com/expo-template-default@58.0.41/LICENSE",
+        "sha256": "8247d79a2b31328fe4e330a973e6fae16924ed9aebd72c64d464d6856ab18c72",
+        "date": "2026-09-19"
       }
     }
   ]
