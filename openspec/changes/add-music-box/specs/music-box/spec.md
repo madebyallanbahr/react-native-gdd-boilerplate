@@ -1,6 +1,6 @@
 ## Purpose
 
-Montar uma melodia curta em laço, com um toque, e testar se essa mecânica diverte antes de produzir arte.
+Montar uma melodia curta em laço, com um toque, e dar cor a uma cena de papel a cada nota.
 
 ## ADDED Requirements
 
@@ -66,3 +66,14 @@ Durante a música a tela SHALL mostrar só o palco, o disco e a pausa, sem corte
 #### Scenario: Leitor de tela
 - **WHEN** o leitor foca a área de toque
 - **THEN** ele fala a fase, as notas encaixadas e as voltas de corda restantes
+
+### Requirement: CAI-10 Cena de papel
+Cada nota encaixada SHALL colorir uma peça da cena e soltar o pino SHALL tirar a cor. Na fase 1 a janela acende, na 2 a raposa dança e na 3 o vento leva o chapéu. Com redução de movimento as peças SHALL mudar só de cor.
+
+#### Scenario: Troca de cena
+- **WHEN** a melodia da fase 1 termina com movimento permitido
+- **THEN** a cena antiga sai enquanto a nova entra e depois só a nova permanece
+
+#### Scenario: Redução de movimento
+- **WHEN** a melodia da fase 1 termina com redução de movimento
+- **THEN** a cena nova aparece direto, sem deslizar

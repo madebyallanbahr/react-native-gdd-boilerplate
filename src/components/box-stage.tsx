@@ -1,81 +1,326 @@
-import { Animated, StyleSheet, View } from 'react-native';
-import { gray } from '@/components/box-colors';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { art, type Piece } from '@/components/box-art';
+import { paint } from '@/components/box-colors';
+import { Cut, degrees, Fade, Fox, run, Shadow } from '@/components/box-puppet';
 
-// One flat block per note, in the order of the holes: left, top, width and
-// height in percent of the stage, then the tone it takes with its note.
-type Block = [number, number, number, number, string];
-const scenes: Block[][] = [
-  [
-    [37, 10, 26, 20, '#e3e3e3'],
-    [0, 34, 34, 54, '#a9a9a9'],
-    [66, 26, 34, 62, '#bcbcbc'],
-    [10, 48, 14, 16, '#f7f7f7'],
-  ],
-  [
-    [37, 8, 26, 18, '#e3e3e3'],
-    [0, 24, 23, 64, '#a3a3a3'],
-    [23, 36, 13, 52, '#c4c4c4'],
-    [64, 32, 13, 56, '#b0b0b0'],
-    [77, 20, 23, 68, '#cfcfcf'],
-    [0, 88, 100, 12, '#959595'],
-    [43, 52, 15, 36, '#f7f7f7'],
-    [40, 42, 10, 10, '#dadada'],
-  ],
-  [
-    [8, 10, 9, 6, '#e3e3e3'],
-    [30, 20, 9, 6, '#cfcfcf'],
-    [55, 9, 9, 6, '#f0f0f0'],
-    [0, 34, 30, 7, '#a9a9a9'],
-    [68, 28, 32, 7, '#bcbcbc'],
-    [30, 46, 38, 4, '#dadada'],
-    [0, 88, 100, 12, '#8f8f8f'],
-    [76, 56, 14, 32, '#b0b0b0'],
-    [42, 58, 15, 30, '#f7f7f7'],
-  ],
+// A paper theatre. Every hole of a phase paints one thing of the scene, in the
+// order of the holes. Units: a scene is 780 wide and 1006 tall, from the top of
+// the screen to the edge of the stage.
+const TALL = 1006;
+const HORIZON = 800;
+type Side = 'left' | 'middle' | 'right' | 'all';
+type Prop = {
+  piece: Piece;
+  note: number;
+  side: Side;
+  at: [number, number];
+  scale?: number;
+  sway?: number; // degrees at its note
+  pivot?: string;
+};
+type Scene = {
+  sky: number;
+  moon: number;
+  ground: number;
+  back: Prop[];
+  fox?: { note: number; hat?: number; at: [number, number] };
+  front: Prop[];
+};
+
+const scenes: Scene[] = [
+  {
+    sky: 0,
+    moon: 1,
+    ground: 2,
+    back: [
+      { piece: 'shop', note: 2, side: 'left', at: [-11, 366], scale: 0.8 },
+      { piece: 'lane', note: 2, side: 'right', at: [410, 340], scale: 0.9 },
+    ],
+    front: [
+      { piece: 'row', note: 2, side: 'left', at: [-62, 366], scale: 0.84 },
+      { piece: 'house', note: 2, side: 'right', at: [488, 146], scale: 1.18 },
+      {
+        piece: 'window',
+        note: 3,
+        side: 'right',
+        at: [488 + 110.7 * 1.18, 146 + 274.9 * 1.18],
+        scale: 1.18,
+        sway: 0,
+      },
+    ],
+  },
+  {
+    sky: 0,
+    moon: 1,
+    ground: 6,
+    back: [
+      { piece: 'shop', note: 3, side: 'left', at: [-54, 262] },
+      { piece: 'lane', note: 4, side: 'right', at: [472, 300] },
+    ],
+    fox: { note: 7, at: [196, 440] },
+    front: [
+      { piece: 'row', note: 2, side: 'left', at: [-108, 292] },
+      { piece: 'house', note: 5, side: 'right', at: [533, 226] },
+      {
+        piece: 'window',
+        note: 5,
+        side: 'right',
+        at: [533 + 110.7, 226 + 274.9],
+        sway: 0,
+      },
+    ],
+  },
+  {
+    sky: 0,
+    moon: 1,
+    ground: 5,
+    back: [
+      {
+        piece: 'willow',
+        note: 3,
+        side: 'right',
+        at: [340, 116],
+        sway: -3,
+        pivot: '40% 100%',
+      },
+      {
+        piece: 'traveller',
+        note: 4,
+        side: 'right',
+        at: [432, 595],
+        scale: 0.72,
+        sway: -5,
+        pivot: '65% 100%',
+      },
+    ],
+    fox: { note: 7, hat: 8, at: [112, 420] },
+    front: [
+      { piece: 'row', note: 2, side: 'left', at: [-172, 320] },
+      {
+        piece: 'reeds',
+        note: 6,
+        side: 'all',
+        at: [0, 872],
+        sway: -1.5,
+        pivot: '50% 100%',
+      },
+    ],
+  },
 ];
 
-export function BoxStage({
-  level,
-  pins,
-  flashes,
-}: {
+export type StageProps = {
   level: number;
   pins: readonly number[];
   flashes: readonly Animated.Value[];
-}) {
-  // Darkens with each note, so light blocks change as clearly as dark ones.
-  const shades = flashes.map((value) => Animated.multiply(value, 0.45));
+  beat: number; // counts the notes heard, so the puppets keep time
+  gone: boolean; // the wind already took the hat
+  reduced: boolean;
+  width: number;
+  height: number;
+};
+
+export function BoxStage(props: StageProps) {
+  const { level, pins, reduced, width, height } = props;
+  // The scene that leaves keeps its paint while the next one slides in.
+  const [shown, setShown] = useState({ level, pins });
+  const [old, setOld] = useState<{ level: number; pins: readonly number[] }>();
+  if (shown.level !== level) {
+    setOld(reduced ? undefined : shown);
+    setShown({ level, pins });
+  } else if (shown.pins !== pins) setShown({ level, pins });
+  const [slide] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    if (!old) return;
+    slide.setValue(0);
+    const move = run(slide, 1, 760, Easing.inOut(Easing.cubic));
+    move.start(({ finished }) => {
+      if (finished) setOld(undefined);
+    });
+    return () => move.stop();
+  }, [old, slide]);
+  const lit = (at: number, on: readonly number[]) =>
+    on.includes(scenes[at].sky);
   return (
     <View
       testID="stage"
-      style={styles.stage}
+      style={[styles.stage, { width, height }]}
       aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {scenes[level].map(([left, top, width, height, tone], i) => (
-        <View
-          key={`${level}-${i}`}
-          style={[
-            styles.block,
-            {
-              left: `${left}%`,
-              top: `${top}%`,
-              width: `${width}%`,
-              height: `${height}%`,
-              backgroundColor: pins.includes(i) ? tone : gray.off,
-            },
-          ]}
-        >
-          <Animated.View style={[styles.flash, { opacity: shades[i] }]} />
-        </View>
-      ))}
+      <Fade on={lit(level, pins)} reduced={reduced} style={styles.night} />
+      <Set key={level} {...props} away={old ? slide : undefined} />
+      {/* The old scene leaves over the new one, so its floor never cuts it. */}
+      {old ? (
+        <Set
+          key={old.level}
+          {...props}
+          level={old.level}
+          pins={old.pins}
+          away={slide}
+          still
+        />
+      ) : null}
     </View>
   );
 }
 
+function Set({
+  level,
+  pins,
+  flashes,
+  beat,
+  gone,
+  reduced,
+  width,
+  height,
+  away,
+  still = false,
+}: StageProps & {
+  away?: Animated.Value;
+  still?: boolean;
+}) {
+  const scene = scenes[level];
+  // Wide stages crop the empty sky first, so the puppets stay large.
+  const u = Math.min(width / 780, height / (TALL - 190));
+  const y = (value: number) => height - (TALL - value) * u;
+  const x = (side: Side, value: number) =>
+    side === 'left'
+      ? value * u
+      : side === 'right'
+        ? width - (780 - value) * u
+        : width / 2 + (value - 390) * u;
+  const on = (note: number) => pins.includes(note);
+  // Wings leave by the sides, the rest goes down through the floor. The scene
+  // that arrives makes the same move backwards.
+  const path = (far: number) => (still ? [0, far] : [far, 0]);
+  const shift = (side: Side) => {
+    if (!away) return [];
+    const far =
+      side === 'left' ? -width * 0.6 : side === 'right' ? width * 0.75 : height;
+    const move = away.interpolate({
+      inputRange: [0, 1],
+      outputRange: path(far),
+    });
+    return side === 'left' || side === 'right'
+      ? [{ translateX: move }]
+      : [{ translateY: move }];
+  };
+  const prop = (p: Prop, i: number) => {
+    const { w, h } = art[p.piece];
+    const s = (p.scale ?? 1) * u;
+    const all = p.side === 'all';
+    const sway = p.sway ?? (p.side === 'left' ? -1.4 : 1.4);
+    return (
+      <Animated.View
+        key={`${p.piece}-${i}`}
+        style={[
+          styles.piece,
+          {
+            left: all ? -12 : x(p.side, p.at[0]),
+            top: y(p.at[1]),
+            width: all ? width + 24 : w * s,
+            height: h * s,
+            transformOrigin:
+              p.pivot ?? (p.side === 'left' ? '0% 100%' : '100% 100%'),
+            transform: [
+              ...shift(p.side),
+              {
+                rotate:
+                  reduced || still || !sway
+                    ? '0deg'
+                    : degrees(flashes[p.note], sway),
+              },
+            ],
+          },
+        ]}
+      >
+        {p.piece === 'window' ? null : <Shadow piece={p.piece} lift={7 * u} />}
+        <Cut piece={p.piece} on={on(p.note)} reduced={reduced} />
+      </Animated.View>
+    );
+  };
+  const moon = Math.max(y(130), Math.min(height * 0.1, 40));
+  return (
+    <>
+      <Animated.View
+        style={[
+          styles.moon,
+          {
+            left: width / 2 - 100 * u,
+            top: moon,
+            width: 200 * u,
+            borderRadius: 100 * u,
+            transform: away
+              ? [
+                  {
+                    translateY: away.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: path(-moon - 200 * u),
+                    }),
+                  },
+                ]
+              : [],
+          },
+        ]}
+      >
+        <Fade on={on(scene.moon)} reduced={reduced} style={styles.moonlight} />
+      </Animated.View>
+      {scene.back.map(prop)}
+      <Animated.View
+        style={[
+          styles.floor,
+          {
+            top: y(HORIZON),
+            opacity:
+              away && still
+                ? away.interpolate({
+                    inputRange: [0, 0.4, 1],
+                    outputRange: [1, 0, 0],
+                  })
+                : 1,
+          },
+        ]}
+      >
+        <Fade on={on(scene.ground)} reduced={reduced} style={styles.earth} />
+      </Animated.View>
+      {scene.fox ? (
+        <Fox
+          {...scene.fox}
+          left={x('middle', scene.fox.at[0])}
+          top={y(scene.fox.at[1])}
+          u={u}
+          pins={pins}
+          beat={beat}
+          gone={gone}
+          still={reduced || still}
+          reduced={reduced}
+          shift={shift('middle')}
+        />
+      ) : null}
+      {scene.front.map(prop)}
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
-  stage: { flex: 1, overflow: 'hidden', backgroundColor: gray.night },
-  block: { position: 'absolute' },
-  flash: { flex: 1, backgroundColor: gray.ink },
+  stage: { overflow: 'hidden', backgroundColor: paint.plainSky },
+  night: { ...StyleSheet.absoluteFill, backgroundColor: paint.night },
+  moon: {
+    position: 'absolute',
+    aspectRatio: 1,
+    overflow: 'hidden',
+    backgroundColor: paint.plainMoon,
+  },
+  moonlight: { flex: 1, backgroundColor: paint.moon },
+  floor: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: paint.plainGround,
+  },
+  earth: { flex: 1, backgroundColor: paint.ground },
+  piece: { position: 'absolute' },
 });

@@ -9,8 +9,14 @@
 - [x] 2.2 Contraste da pausa em tests/contrast.spec.ts
 - [ ] 2.3 Fluxo .maestro/caixa.yaml em Android e iOS na CI
 
-## 3. Decisão do protótipo
+## 3. Identidade visual
 
-- [ ] 3.1 O dono joga as três fases no iPhone e responde se a mecânica diverte
-- [ ] 3.2 Latência do toque ao som registrada no iPhone
-- [ ] 3.3 Playtest com cinco pessoas: quatro entendem o toque sem ajuda e três querem ver a próxima cena
+- [x] 3.1 CAI-10 Palco, bonecos, disco, pausa e fim, com troca de cena em tests/box.spec.ts
+- [x] 3.2 Recortes com receita em art/caixa, procedência e orçamento no manifesto
+- [ ] 3.3 O dono abre as fichas do Met 36957 e 55560 e confirma o domínio público
+
+## 4. Decisão
+
+- [ ] 4.1 O dono aprova o visual e o jogo no iPhone
+- [ ] 4.2 Latência do toque ao som registrada no iPhone
+- [ ] 4.3 Playtest com cinco pessoas: quatro entendem o toque sem ajuda e três querem ver a próxima cena

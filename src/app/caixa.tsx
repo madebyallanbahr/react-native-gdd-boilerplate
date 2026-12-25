@@ -10,11 +10,12 @@ import {
   View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFonts } from 'expo-font';
 import * as Haptics from 'expo-haptics';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { gray } from '@/components/box-colors';
+import { paint } from '@/components/box-colors';
 import { BoxDisc, type Popped } from '@/components/box-disc';
 import { BoxPanel } from '@/components/box-panel';
 import { BoxStage } from '@/components/box-stage';
@@ -55,12 +56,16 @@ export default function MusicBox() {
       live = false;
     };
   }, []);
+  // A missing font never blocks the game.
+  const [loaded, failed] = useFonts({
+    besley: require('../../assets/fonts/besley-regular.ttf'),
+    'besley-bold': require('../../assets/fonts/besley-bold.ttf'),
+  });
   return (
     <View style={styles.screen}>
       {/* A touch near the edge is a note, not the gesture to go back. */}
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <StatusBar style="light" />
-      {settings ? <Game initial={settings} /> : null}
+      {settings && (loaded || failed) ? <Game initial={settings} /> : null}
     </View>
   );
 }
@@ -84,6 +89,7 @@ function Game({ initial }: { initial: Settings }) {
   // view changes on events only. The ref holds the frame-by-frame box.
   const [view, setView] = useState(() => begin(0, initial.assisted));
   const box = useRef(view);
+  const [beat, setBeat] = useState(0);
   const [popped, setPopped] = useState<Popped>();
   const [spoken, setSpoken] = useState('');
   const [turning] = useState(() => new Animated.Value(angle(view) / 100));
@@ -103,6 +109,7 @@ function Game({ initial }: { initial: Settings }) {
     else setSpoken(text);
   };
   const flash = (hole: number) => {
+    setBeat((count) => count + 1);
     const value = flashes[hole];
     value.setValue(1);
     Animated.sequence([
@@ -207,10 +214,25 @@ function Game({ initial }: { initial: Settings }) {
       show(begin(box.current.level, next.assisted));
   };
 
+  const wide = width > height;
+  const scene = {
+    level: view.level,
+    pins: view.pins,
+    flashes,
+    beat,
+    gone:
+      view.level === levels.length - 1 &&
+      (view.stage === 'finale' || view.stage === 'done'),
+    reduced,
+  };
+  const lit = view.pins.includes(0);
+  const bar = <StatusBar style={lit ? 'light' : 'dark'} />;
   if (mode !== 'playing')
     return (
-      <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <View style={styles.screen}>
+        {bar}
         <BoxPanel
+          scene={scene}
           ref={main}
           title={mode === 'over' ? 'Fim da melodia' : 'Pausa'}
           main={mode === 'over' ? 'Tocar de novo' : 'Continuar'}
@@ -223,15 +245,19 @@ function Game({ initial }: { initial: Settings }) {
       </View>
     );
 
-  const wide = width > height;
   const size = wide
     ? Math.min(width * 0.4, height * 0.84)
-    : Math.min(width * 0.72, (height * 0.4 - insets.bottom) * 0.88);
+    : Math.min(width * 0.74, (height * 0.4 - insets.bottom) * 0.88);
   const limit = rules(view).rope;
   return (
     <View style={[styles.screen, wide && styles.wide]}>
+      {bar}
       <View style={wide ? styles.half : styles.top}>
-        <BoxStage level={view.level} pins={view.pins} flashes={flashes} />
+        <BoxStage
+          {...scene}
+          width={wide ? width / 2 : width}
+          height={wide ? height : height * 0.6}
+        />
       </View>
       <View
         style={[
@@ -265,7 +291,7 @@ function Game({ initial }: { initial: Settings }) {
         onPress={pause}
         style={[
           styles.pause,
-          // Always over the dark stage.
+          // Always over the stage.
           { top: insets.top + 8, right: wide ? width / 2 + 12 : 12 },
         ]}
       >
@@ -286,22 +312,22 @@ function Game({ initial }: { initial: Settings }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: gray.night },
+  screen: { flex: 1, backgroundColor: paint.paper },
   wide: { flexDirection: 'row' },
   half: { flex: 1 },
-  top: { flex: 6 },
-  bottom: { flex: 4 },
+  top: { height: '60%' },
+  bottom: { flex: 1 },
   edge: {
     borderTopWidth: 5,
-    borderColor: gray.ink,
-    backgroundColor: gray.paper,
+    borderColor: paint.ink,
+    backgroundColor: paint.paper,
     alignItems: 'center',
     justifyContent: 'center',
   },
   edgeWide: {
     borderLeftWidth: 5,
-    borderColor: gray.ink,
-    backgroundColor: gray.paper,
+    borderColor: paint.ink,
+    backgroundColor: paint.paper,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -312,9 +338,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 5,
+    gap: 4,
   },
-  bar: { width: 6, height: 18, backgroundColor: gray.light },
+  // Paper with an ink edge reads over the sky, the roofs and the leaves.
+  bar: {
+    width: 9,
+    height: 22,
+    borderWidth: 1.5,
+    borderColor: paint.ink,
+    backgroundColor: paint.paper,
+  },
   // Only for screen readers on the web. Phones receive announcements.
   spoken: {
     position: 'absolute',
@@ -323,6 +356,6 @@ const styles = StyleSheet.create({
     width: 1,
     height: 1,
     overflow: 'hidden',
-    color: gray.ink,
+    color: paint.ink,
   },
 });

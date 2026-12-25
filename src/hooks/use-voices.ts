@@ -64,6 +64,23 @@ export function useVoices(enabled: boolean) {
     } catch {
       // Without audio the game still plays.
     }
+    // A silent loop keeps the audio output awake between notes, so a note does
+    // not pay for waking it. Browsers do not need it.
+    if (Platform.OS !== 'web') {
+      try {
+        const awake = createAudioPlayer(
+          require('../../assets/game/caixa-silencio.wav'),
+          {
+            downloadFirst: true,
+            keepAudioSessionActive: true,
+            updateInterval: 60000,
+          },
+        );
+        awake.loop = true;
+        awake.play();
+        all.push(awake);
+      } catch {}
+    }
     // A failed file never blocks the game: it opens anyway after a while.
     const limit = Date.now() + PATIENCE;
     const poll = setInterval(() => {
@@ -93,18 +110,23 @@ export function useVoices(enabled: boolean) {
   return { ready, play };
 }
 
-// Development only. The player clock tells when the sound really started. The
-// output buffer of the device is not visible from here.
+// Development only. The player clock tells when the sound really started, so it
+// is read as soon as it moves. The output buffer of the device is not visible
+// from here.
 function measure(player: AudioPlayer, name: Voice, touch: number) {
   const called = performance.now();
   // Some platforms stamp touches with another clock. Then count from play().
   const same = called >= touch && called - touch < 500;
   const touchedAt = same ? touch : called;
-  setTimeout(() => {
-    const started = performance.now() - player.currentTime * 1000;
-    const ms = (value: number) => Math.round(value);
+  const ms = (value: number) => Math.round(value);
+  const poll = setInterval(() => {
+    const now = performance.now();
+    const heard = player.currentTime * 1000;
+    if (heard <= 0 && now - called < 1000) return;
+    clearInterval(poll);
+    const start = heard > 0 ? `${ms(now - heard - touchedAt)} ms` : 'não tocou';
     console.log(
-      `[caixa] ${name}${same ? '' : ' (sem hora do toque)'} toque→play ${ms(called - touchedAt)} ms, toque→início ${ms(started - touchedAt)} ms`,
+      `[caixa] ${name}${same ? '' : ' (sem hora do toque)'} toque→play ${ms(called - touchedAt)} ms, toque→início ${start}`,
     );
-  }, 120);
+  }, 4);
 }

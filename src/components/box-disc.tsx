@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, View } from 'react-native';
-import { gray } from '@/components/box-colors';
+import { paint } from '@/components/box-colors';
 import { type Level, radii } from '@/game/box-levels';
 
 const marks = Array.from({ length: 120 }, (_, i) => i);
+// Rim, the two grooves around the inner track and the hub.
+const rings = [90, 68, 64, 29];
 const native = Platform.OS !== 'web';
 const place = (at: number, radius: number) => {
   const rad = ((at - 90) * Math.PI) / 180;
@@ -44,7 +46,7 @@ export function BoxDisc({
     height: 2 * r * u,
     borderRadius: r * u,
   });
-  const line = Math.max(1, 0.7 * u);
+  const line = Math.max(StyleSheet.hairlineWidth, 0.45 * u);
   const hole = (i: number) =>
     place(level.holes[i].at, radii[level.holes[i].track]);
   // Stays darker than an empty hole, so a sounding pin never looks empty.
@@ -59,8 +61,8 @@ export function BoxDisc({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <View style={[circle(97), styles.disc, { borderWidth: 1.6 * u }]} />
-      {radii.slice(0, level.tracks).map((r) => (
+      <View style={[circle(97), styles.disc, { borderWidth: line }]} />
+      {rings.map((r) => (
         <View
           key={r}
           style={[circle(r), styles.track, { borderWidth: line }]}
@@ -74,7 +76,11 @@ export function BoxDisc({
           <View
             style={[
               i < lit ? styles.taut : styles.slack,
-              { width: line, height: (i % 5 ? 4 : 7) * u, marginTop: 5 * u },
+              {
+                width: line * (i % 10 ? 1 : 1.6),
+                height: (i % 5 ? 3.4 : 5.6) * u,
+                marginTop: (i % 5 ? 6.6 : 4.4) * u,
+              },
             ]}
           />
         </View>
@@ -86,10 +92,9 @@ export function BoxDisc({
           <View
             key={i}
             style={[
-              circle(filled ? 6.4 : 5.4, x, y),
-              filled
-                ? styles.pin
-                : [styles.hole, { borderWidth: Math.max(1.5, 1.2 * u) }],
+              circle(filled ? 6.2 : 5.2, x, y),
+              filled ? styles.pin : styles.hole,
+              { borderWidth: Math.max(1, 0.7 * u) },
             ]}
           >
             {filled ? (
@@ -102,8 +107,9 @@ export function BoxDisc({
         <Pop
           key={lost.id}
           style={[
-            circle(6.4, ...(hole(lost.hole) as [number, number])),
+            circle(6.2, ...(hole(lost.hole) as [number, number])),
             styles.pin,
+            { borderWidth: Math.max(1, 0.7 * u) },
           ]}
           distance={34 * u}
           reduced={reduced}
@@ -126,22 +132,23 @@ export function BoxDisc({
         ]}
       >
         <View
-          style={[styles.arm, { top: 13 * u, width: 2.4 * u, height: 102 * u }]}
+          style={[styles.arm, { top: 13 * u, width: 1.7 * u, height: 104 * u }]}
         />
         <Animated.View
           style={[
             styles.ring,
             {
-              top: 90.5 * u,
-              width: 19 * u,
-              borderRadius: 9.5 * u,
-              borderWidth: 2.4 * u,
+              top: 91 * u,
+              width: 18 * u,
+              borderRadius: 9 * u,
+              borderWidth: 1.7 * u,
               transform: [{ translateY: Animated.multiply(radius, -u) }],
             },
           ]}
         />
       </Animated.View>
-      <View style={[circle(8), styles.pin]} />
+      <View style={[circle(9.5), styles.hub]} />
+      <View style={[circle(3.6), styles.eye]} />
     </View>
   );
 }
@@ -198,13 +205,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   square: { aspectRatio: 1 },
-  taut: { backgroundColor: gray.ink },
-  slack: { backgroundColor: gray.faint },
-  arm: { position: 'absolute', backgroundColor: gray.ink },
-  ring: { position: 'absolute', aspectRatio: 1, borderColor: gray.ink },
-  disc: { backgroundColor: gray.disc, borderColor: gray.ink },
-  track: { borderColor: gray.mid },
-  hole: { backgroundColor: gray.light, borderColor: gray.ink },
-  pin: { backgroundColor: gray.ink, overflow: 'hidden' },
-  spark: { flex: 1, backgroundColor: gray.light },
+  taut: { backgroundColor: paint.ink },
+  slack: { backgroundColor: paint.hole, opacity: 0.55 },
+  arm: { position: 'absolute', backgroundColor: paint.ink },
+  ring: { position: 'absolute', aspectRatio: 1, borderColor: paint.ink },
+  disc: { backgroundColor: paint.disc, borderColor: paint.ink },
+  track: { borderColor: paint.ink },
+  hole: { backgroundColor: paint.hole, borderColor: paint.ink },
+  pin: {
+    backgroundColor: paint.red,
+    borderColor: paint.ink,
+    overflow: 'hidden',
+  },
+  hub: { backgroundColor: paint.ink },
+  eye: { backgroundColor: paint.disc },
+  spark: { flex: 1, backgroundColor: paint.paper },
 });

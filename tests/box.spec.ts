@@ -267,6 +267,25 @@ test('CAI-08 · modo assistido só pelo aviso, com teclado', async ({ page }) =>
   ).toHaveAttribute('aria-checked', 'true');
 });
 
+for (const motion of ['no-preference', 'reduce'] as const)
+  test(`CAI-10 · troca de cena com movimento ${motion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    const pilot = new Pilot(page);
+    await pilot.open();
+    await pilot.start(0);
+    const cuts = page.getByTestId('stage').locator('img');
+    const first = await cuts.count();
+    while (pilot.box.stage === 'play' || pilot.box.stage === 'wait')
+      await pilot.hit();
+    await pilot.until((box) => box.level === 1);
+    await page.clock.runFor(200);
+    const during = await cuts.count();
+    await page.clock.runFor(1000);
+    const second = await cuts.count();
+    expect(second).toBeGreaterThan(first);
+    expect(during).toBe(motion === 'reduce' ? second : first + second);
+  });
+
 test('CAI-09 · início abre Caixa de Música e volta', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Caixa de Música' }).click();
