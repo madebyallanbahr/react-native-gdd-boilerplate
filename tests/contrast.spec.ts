@@ -97,3 +97,14 @@ test('DEV-02 e ORB-05 · contraste nas telas de Órbita', async ({ page }) => {
   await button('Encerrar').click();
   await check();
 });
+
+test('DEV-02 e CAI-09 · contraste na pausa de Caixa de Música', async ({
+  page,
+}) => {
+  await page.goto('/caixa');
+  await page.getByRole('button', { name: 'Pausar' }).click();
+  await page.getByRole('switch', { name: 'Modo assistido' }).click();
+  const { checked, bad } = await failures(page);
+  expect(checked).toBeGreaterThan(8);
+  expect(bad).toEqual([]);
+});

@@ -77,9 +77,14 @@ export default function Index() {
               ))
             )}
           </View>
-          <Link href="/orbita" testID="open-orbit" style={styles.link}>
-            Jogar Órbita
-          </Link>
+          <View style={styles.links}>
+            <Link href="/orbita" testID="open-orbit" style={styles.link}>
+              Jogar Órbita
+            </Link>
+            <Link href="/caixa" testID="open-box" style={styles.link}>
+              Caixa de Música
+            </Link>
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -118,6 +123,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     borderColor: '#53676c',
   },
+  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24 },
   link: {
     color: '#c6f97a',
     fontSize: 18,
