@@ -295,8 +295,10 @@ function Game({ initial }: { initial: Settings }) {
           { top: insets.top + 8, right: wide ? width / 2 + 12 : 12 },
         ]}
       >
-        <View style={styles.bar} />
-        <View style={styles.bar} />
+        <View style={styles.coin}>
+          <View style={styles.bar} />
+          <View style={styles.bar} />
+        </View>
       </Pressable>
       {native ? null : (
         <Text
@@ -335,19 +337,23 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 52,
     height: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // A paper disc keeps the bars clear of the roofs and the leaves behind.
+  coin: {
+    width: 40,
+    height: 40,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
-  },
-  // Paper with an ink edge reads over the sky, the roofs and the leaves.
-  bar: {
-    width: 9,
-    height: 22,
+    gap: 5,
     borderWidth: 1.5,
+    borderRadius: 20,
     borderColor: paint.ink,
     backgroundColor: paint.paper,
   },
+  bar: { width: 5, height: 16, backgroundColor: paint.ink },
   // Only for screen readers on the web. Phones receive announcements.
   spoken: {
     position: 'absolute',

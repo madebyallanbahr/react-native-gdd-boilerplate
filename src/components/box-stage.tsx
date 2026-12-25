@@ -2,7 +2,15 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { art, type Piece } from '@/components/box-art';
 import { paint } from '@/components/box-colors';
-import { Cut, degrees, Fade, Fox, run, Shadow } from '@/components/box-puppet';
+import {
+  Cut,
+  degrees,
+  Fade,
+  Fox,
+  run,
+  Shadow,
+  Spot,
+} from '@/components/box-puppet';
 
 // A paper theatre. Every hole of a phase paints one thing of the scene, in the
 // order of the holes. Units: a scene is 780 wide and 1006 tall, from the top of
@@ -18,34 +26,35 @@ type Prop = {
   scale?: number;
   sway?: number; // degrees at its note
   pivot?: string;
+  foot?: [number, number, number, number]; // shadow of a wall: x, y, w, slope
+  round?: [number, number, number]; // shadow of a figure: centre x, y and width
 };
 type Scene = {
   sky: number;
   moon: number;
+  moonAt?: [number, number]; // centre, when it is not in the middle
   ground: number;
   back: Prop[];
   fox?: { note: number; hat?: number; at: [number, number] };
   front: Prop[];
 };
 
+const rowFoot: Prop['foot'] = [0, 630, 316, -17];
+
 const scenes: Scene[] = [
   {
     sky: 0,
     moon: 1,
+    moonAt: [140, 300],
     ground: 2,
-    back: [
-      { piece: 'shop', note: 2, side: 'left', at: [-11, 366], scale: 0.8 },
-      { piece: 'lane', note: 2, side: 'right', at: [410, 340], scale: 0.9 },
-    ],
+    back: [{ piece: 'wall', note: 2, side: 'left', at: [-32, 398], sway: -3 }],
     front: [
-      { piece: 'row', note: 2, side: 'left', at: [-62, 366], scale: 0.84 },
-      { piece: 'house', note: 2, side: 'right', at: [488, 146], scale: 1.18 },
+      { piece: 'near', note: 2, side: 'right', at: [238, -46], sway: 0.6 },
       {
-        piece: 'window',
+        piece: 'sill',
         note: 3,
         side: 'right',
-        at: [488 + 110.7 * 1.18, 146 + 274.9 * 1.18],
-        scale: 1.18,
+        at: [238 + 239.5, -46 + 215.7],
         sway: 0,
       },
     ],
@@ -60,8 +69,14 @@ const scenes: Scene[] = [
     ],
     fox: { note: 7, at: [196, 440] },
     front: [
-      { piece: 'row', note: 2, side: 'left', at: [-108, 292] },
-      { piece: 'house', note: 5, side: 'right', at: [533, 226] },
+      { piece: 'row', note: 2, side: 'left', at: [-108, 292], foot: rowFoot },
+      {
+        piece: 'house',
+        note: 5,
+        side: 'right',
+        at: [533, 226],
+        foot: [86, 668, 200, 22.4],
+      },
       {
         piece: 'window',
         note: 5,
@@ -84,19 +99,20 @@ const scenes: Scene[] = [
         sway: -3,
         pivot: '40% 100%',
       },
+    ],
+    fox: { note: 7, hat: 8, at: [84, 420] },
+    front: [
+      { piece: 'row', note: 2, side: 'left', at: [-172, 320], foot: rowFoot },
       {
-        piece: 'traveller',
+        piece: 'runner',
         note: 4,
         side: 'right',
-        at: [432, 595],
-        scale: 0.72,
-        sway: -5,
-        pivot: '65% 100%',
+        at: [478, 671],
+        scale: 1.15,
+        sway: -4,
+        pivot: '64% 98%',
+        round: [172, 162, 92],
       },
-    ],
-    fox: { note: 7, hat: 8, at: [112, 420] },
-    front: [
-      { piece: 'row', note: 2, side: 'left', at: [-172, 320] },
       {
         piece: 'reeds',
         note: 6,
@@ -236,32 +252,59 @@ function Set({
           },
         ]}
       >
-        {p.piece === 'window' ? null : <Shadow piece={p.piece} lift={7 * u} />}
+        {p.foot ? (
+          <View
+            style={[
+              styles.foot,
+              {
+                left: p.foot[0] * s,
+                top: p.foot[1] * s,
+                width: p.foot[2] * s,
+                height: 20 * u,
+                transform: [{ skewY: `${p.foot[3]}deg` }],
+              },
+            ]}
+          />
+        ) : null}
+        {p.round ? (
+          <Spot x={p.round[0] * s} y={p.round[1] * s} w={p.round[2] * s} />
+        ) : null}
+        {p.piece === 'window' || p.piece === 'sill' ? null : (
+          <Shadow piece={p.piece} lift={7 * u} />
+        )}
         <Cut piece={p.piece} on={on(p.note)} reduced={reduced} />
       </Animated.View>
     );
   };
-  const moon = Math.max(y(130), Math.min(height * 0.1, 40));
+  const moon = scene.moonAt
+    ? y(scene.moonAt[1] - 100)
+    : Math.max(y(130), Math.min(height * 0.1, 40));
   return (
     <>
       <Animated.View
         style={[
           styles.moon,
           {
-            left: width / 2 - 100 * u,
+            left: scene.moonAt
+              ? (scene.moonAt[0] - 100) * u
+              : width / 2 - 100 * u,
             top: moon,
             width: 200 * u,
             borderRadius: 100 * u,
-            transform: away
-              ? [
-                  {
-                    translateY: away.interpolate({
+            transform: [
+              {
+                translateY: away
+                  ? away.interpolate({
                       inputRange: [0, 1],
                       outputRange: path(-moon - 200 * u),
+                    })
+                  : flashes[scene.moon].interpolate({
+                      inputRange: [0, 1],
+                      // It hangs from a thread and dips at its note.
+                      outputRange: [0, reduced ? 0 : 16 * u],
                     }),
-                  },
-                ]
-              : [],
+              },
+            ],
           },
         ]}
       >
@@ -323,4 +366,10 @@ const styles = StyleSheet.create({
   },
   earth: { flex: 1, backgroundColor: paint.ground },
   piece: { position: 'absolute' },
+  foot: {
+    position: 'absolute',
+    transformOrigin: '0% 0%',
+    backgroundColor: paint.shade,
+    opacity: 0.35,
+  },
 });

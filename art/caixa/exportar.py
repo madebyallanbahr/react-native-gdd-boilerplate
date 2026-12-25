@@ -23,10 +23,14 @@ casa=casas.casa(); jan=[(851,299),(908,287),(951,264),(951,437),(851,435)]; z=ca
 mix=co.copy(); mix[z]=ap[z]; salva('casa',0,ap,740); salva('casa',1,mix,740)
 ys,xs=np.nonzero(z); bb=(xs.min(),ys.min(),xs.max()+1,ys.max()+1)
 for i,v in((0,ap),(1,co)): v=v.copy(); v[...,3]=np.where(z,v[...,3],0); salva('janela',i,v,740,bb)
+perto=casas.casa(casas.PERTO,660); z=perto.m(jan); ap,co=perto.sai(False),perto.sai(); mix=co.copy(); mix[z]=ap[z]; salva('perto',0,ap,1089); salva('perto',1,mix,1089)
+ys,xs=np.nonzero(z); bb=(xs.min(),ys.min(),xs.max()+1,ys.max()+1)
+for i,v in((0,ap),(1,co)): v=v.copy(); v[...,3]=np.where(z,v[...,3],0); salva('vigia',i,v,1089,bb)
 for n,f,uh in(('fila',casas.fila,640),('loja',casas.loja,560),('fundo',casas.fundo,520)):
     p=f(); salva(n,0,p.sai(False),uh); salva(n,1,p.sai(),uh)
 for i in(0,1):
-    salva('salgueiro',i,campo.salgueiro(i),760); salva('capim',i,campo.capim(i),150); salva('viajante',i,campo.viajante().sai(bool(i)),290)
+    salva('salgueiro',i,campo.salgueiro(i),760); salva('capim',i,campo.capim(i),150); salva('homem',i,campo.homem().sai(bool(i)),171)
+    salva('muro',i,casas.muro(i),410)
 F=raposa.monta()
 def rgba(v): return Image.fromarray(cv2.cvtColor(v,cv2.COLOR_BGRA2RGBA))
 back=lambda im: cv2.cvtColor(np.asarray(im),cv2.COLOR_RGBA2BGRA)

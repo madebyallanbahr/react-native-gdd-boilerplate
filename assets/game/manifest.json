@@ -9,8 +9,8 @@
       "memory": 131072
     },
     "caixa": {
-      "bytes": 3145728,
-      "memory": 44040192
+      "bytes": 3670016,
+      "memory": 52428800
     }
   },
   "assets": [
@@ -249,6 +249,90 @@
       }
     },
     {
+      "file": "caixa-perto-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria vista de perto. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-perto-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria vista de perto. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-vigia-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: janela com a mulher, vista de perto. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-vigia-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: janela com a mulher, vista de perto. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-muro-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34, The Metropolitan Museum of Art, JP1475. Recorte: muro, telhados e pinheiro ao longe. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-muro-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34, The Metropolitan Museum of Art, JP1475. Recorte: muro, telhados e pinheiro ao longe. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
+        "date": "2026-12-25"
+      }
+    },
+    {
       "file": "caixa-casa-0.png",
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
@@ -445,11 +529,11 @@
       }
     },
     {
-      "file": "caixa-viajante-0.png",
+      "file": "caixa-homem-0.png",
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: viajante com a capa ao vento. Linha original sobre papel, sem cor. Receita em art/caixa.",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: homem que corre atrás do chapéu. Linha original sobre papel, sem cor. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
@@ -459,11 +543,11 @@
       }
     },
     {
-      "file": "caixa-viajante-1.png",
+      "file": "caixa-homem-1.png",
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: viajante com a capa ao vento. Tinta chapada por região sob a linha original. Receita em art/caixa.",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: homem que corre atrás do chapéu. Tinta chapada por região sob a linha original. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",

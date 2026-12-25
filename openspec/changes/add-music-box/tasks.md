@@ -18,5 +18,5 @@
 ## 4. Decisão
 
 - [ ] 4.1 O dono aprova o visual e o jogo no iPhone
-- [ ] 4.2 Latência do toque ao som registrada no iPhone
+- [x] 4.2 Latência do toque ao som registrada no iPhone
 - [ ] 4.3 Playtest com cinco pessoas: quatro entendem o toque sem ajuda e três querem ver a próxima cena
