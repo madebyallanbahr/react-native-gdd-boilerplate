@@ -46,7 +46,7 @@ jobs:
           xcrun simctl io "$device" recordVideo --codec h264 --force evidence/filme.mp4 & film=$!
           sleep 3
           xcrun simctl launch "$device" org.smoke.signal.dev
-          sleep 200
+          sleep 100
           xcrun simctl io "$device" screenshot evidence/fim.png
           kill -INT $film; wait $film || true
           ls -l evidence
