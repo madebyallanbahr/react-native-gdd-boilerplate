@@ -31,3 +31,5 @@ else
 fi
 mkdir -p evidence/large
 maestro test --debug-output evidence/large --test-output-dir evidence/large -e APP_ID="$APP_ID" .maestro/ampliado 2>&1 | tee evidence/maestro-large.log
+
+node scripts/statusbar.mjs "$1" evidence | tee evidence/statusbar.log
