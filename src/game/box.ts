@@ -103,6 +103,36 @@ function crossed(box: Box, to: number): number[] {
   });
 }
 
+const melody = (box: Box) => box.stage === 'play' || box.stage === 'finale';
+
+// Pins that will sound exactly this many steps from now, so a slow audio
+// player can be started early. Zero steps ahead is what the last step heard.
+export function soon(box: Box, lead: number): readonly number[] {
+  if (lead <= 0) return box.heard;
+  if (!melody(box)) return [];
+  const to = box.travel + speed(box) * lead;
+  if (box.stage === 'finale' && to >= level(box).tracks * TURN) return [];
+  const from = { ...box, travel: to - speed(box) };
+  return crossed(from, to).filter((i) => i !== box.skip);
+}
+
+// Steps until the next pin sounds by itself, or Infinity.
+export function ahead(box: Box): number {
+  if (!melody(box)) return Infinity;
+  const { start, tracks, holes } = level(box);
+  const cycle = tracks * TURN;
+  let nearest = Infinity;
+  for (const i of box.pins) {
+    const { at, track } = holes[i];
+    const first = track * TURN + ((at - start + 360) % 360) * 100;
+    let left = (((first - box.travel) % cycle) + cycle) % cycle || cycle;
+    if (i === box.skip) left += cycle;
+    if (box.stage === 'finale' && box.travel + left >= cycle) continue;
+    nearest = Math.min(nearest, left);
+  }
+  return Math.ceil(nearest / speed(box));
+}
+
 export function step(box: Box): Box {
   if (box.stage === 'done') return box;
   const cycle = level(box).tracks * TURN;

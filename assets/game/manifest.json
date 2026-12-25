@@ -249,254 +249,153 @@
       }
     },
     {
-      "file": "caixa-perto-0.png",
+      "file": "caixa-silencio.wav",
       "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria vista de perto. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "author": "Template contributors",
+      "license": "MIT",
       "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "kind": "generated",
+        "tool": "scripts/generate.mjs",
         "date": "2026-12-25"
       }
     },
     {
-      "file": "caixa-perto-1.png",
+      "file": "caixa-aba-ar.png",
       "scene": "caixa",
-      "author": "Utagawa Hiroshige",
+      "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria vista de perto. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-vigia-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: janela com a mulher, vista de perto. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-vigia-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: janela com a mulher, vista de perto. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-muro-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34, The Metropolitan Museum of Art, JP1475. Recorte: muro, telhados e pinheiro ao longe. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-muro-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34, The Metropolitan Museum of Art, JP1475. Recorte: muro, telhados e pinheiro ao longe. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-casa-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-casa-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-janela-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: janela com a mulher. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-janela-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: janela com a mulher. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-fila-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: fila de casas. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-fila-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: fila de casas. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-fundo-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casa ao fundo. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-fundo-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casa ao fundo. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-loja-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34, The Metropolitan Museum of Art, JP1475. Recorte: loja com toldo, letreiros removidos. Linha original sobre papel, sem cor. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-loja-1.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34, The Metropolitan Museum of Art, JP1475. Recorte: loja com toldo, letreiros removidos. Tinta chapada por região sob a linha original. Receita em art/caixa. Ficha oficial ainda por conferir no navegador.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
-        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-        "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-salgueiro-0.png",
-      "scene": "caixa",
-      "author": "Utagawa Hiroshige",
-      "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: salgueiro. Linha original sobre papel, sem cor. Receita em art/caixa.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
         "licenseUrl": "https://www.clevelandart.org/open-access",
-        "sha256": "3c2a69e71005c201de0963c3d83e0bff1eba9e9acc43d660df66c8b37ce73a53",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
         "date": "2026-12-25"
       }
     },
     {
-      "file": "caixa-salgueiro-1.png",
+      "file": "caixa-aba-arma.png",
       "scene": "caixa",
-      "author": "Utagawa Hiroshige",
+      "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: salgueiro. Tinta chapada por região sob a linha original. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
-        "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
         "licenseUrl": "https://www.clevelandart.org/open-access",
-        "sha256": "3c2a69e71005c201de0963c3d83e0bff1eba9e9acc43d660df66c8b37ce73a53",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-fica-d.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-fica-e.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-pousa-d.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-pousa-e.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-salta.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-sem-cor.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-volta-d.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-aba-volta-e.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça, deformado com a raposa. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
         "date": "2026-12-25"
       }
     },
@@ -505,7 +404,7 @@
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: capim. Linha original sobre papel, sem cor. Receita em art/caixa.",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: capim. Sem cor, em tinta e papel. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
@@ -519,7 +418,7 @@
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: capim. Tinta chapada por região sob a linha original. Receita em art/caixa.",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: capim. Tinta chapada sob a linha original. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
@@ -529,11 +428,207 @@
       }
     },
     {
+      "file": "caixa-casa-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria com a janela, com o telhado estendido por palha da própria gravura. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-casa-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria com a janela, com o telhado estendido por palha da própria gravura. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-chapeu.png",
+      "scene": "caixa",
+      "author": "Ohara Koson",
+      "license": "CC0-1.0",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu de folha de lótus. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-direita-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casas atrás da hospedaria, com a base refeita com tábuas da própria gravura. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-direita-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casas atrás da hospedaria, com a base refeita com tábuas da própria gravura. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-estrela-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Seki (The Fifty-Three Stations of the Tokaido), Cleveland Museum of Art, 1930.186. Recorte: floco de neve usado como estrela, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1930.186/1930.186_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "c331e62197e082662aa652a224c6fe1096bd7d8bd826f82b6e32455e331e6797",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-estrela-2.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Seki (The Fifty-Three Stations of the Tokaido), Cleveland Museum of Art, 1930.186. Recorte: floco de neve usado como estrela, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1930.186/1930.186_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "c331e62197e082662aa652a224c6fe1096bd7d8bd826f82b6e32455e331e6797",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-estrela-3.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Seki (The Fifty-Three Stations of the Tokaido), Cleveland Museum of Art, 1930.186. Recorte: floco de neve usado como estrela, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1930.186/1930.186_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "c331e62197e082662aa652a224c6fe1096bd7d8bd826f82b6e32455e331e6797",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-fila-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casas da esquerda da rua. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-fila-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casas da esquerda da rua. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-folha-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Numazu (The Fifty-Three Stations of the Tokaido), c. 1850, Cleveland Museum of Art, 1985.236. Recorte: folha solta, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1985.236/1985.236_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "2344cc69897ab6d959222673401d9e29fdbf4a65f64eb85d7b8a3dd31b9690a9",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-folha-2.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Numazu (The Fifty-Three Stations of the Tokaido), c. 1850, Cleveland Museum of Art, 1985.236. Recorte: folha solta, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1985.236/1985.236_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "2344cc69897ab6d959222673401d9e29fdbf4a65f64eb85d7b8a3dd31b9690a9",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-grao-ceu.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: grão da tinta do céu, em ladrilho sem emenda. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-grao-chao.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: grão da tinta do chão, em ladrilho sem emenda. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
       "file": "caixa-homem-0.png",
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: homem que corre atrás do chapéu. Linha original sobre papel, sem cor. Receita em art/caixa.",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: viajante. Sem cor, em tinta e papel. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
@@ -547,7 +642,7 @@
       "scene": "caixa",
       "author": "Utagawa Hiroshige",
       "license": "CC0-1.0",
-      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: homem que corre atrás do chapéu. Tinta chapada por região sob a linha original. Receita em art/caixa.",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: viajante. Tinta chapada sob a linha original. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
@@ -557,11 +652,151 @@
       }
     },
     {
-      "file": "caixa-raposa-0.png",
+      "file": "caixa-longe-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: fileira de telhados ao fundo. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-longe-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: fileira de telhados ao fundo. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-meio-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casa, cerca e árvore do meio da rua. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-meio-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: casa, cerca e árvore do meio da rua. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-mulher-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: mulher na janela. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-mulher-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: mulher na janela. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-nevoa.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Numazu (The Fifty-Three Stations of the Tokaido), c. 1850, Cleveland Museum of Art, 1985.236. Recorte: nuvem, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1985.236/1985.236_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "2344cc69897ab6d959222673401d9e29fdbf4a65f64eb85d7b8a3dd31b9690a9",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-perto-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria de perto, com a janela vazada. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-perto-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: hospedaria de perto, com a janela vazada. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-poeira.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Seki (The Fifty-Three Stations of the Tokaido), Cleveland Museum of Art, 1930.186. Recorte: copa nevada usada como poeira, só a forma. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1930.186/1930.186_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "c331e62197e082662aa652a224c6fe1096bd7d8bd826f82b6e32455e331e6797",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-raposa-ar.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: corpo da raposa. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -571,11 +806,11 @@
       }
     },
     {
-      "file": "caixa-raposa-1.png",
+      "file": "caixa-raposa-arma.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: corpo da raposa. Cor original suavizada. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -585,11 +820,11 @@
       }
     },
     {
-      "file": "caixa-cauda-0.png",
+      "file": "caixa-raposa-fica-d.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: cauda em peça móvel. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -599,11 +834,11 @@
       }
     },
     {
-      "file": "caixa-cauda-1.png",
+      "file": "caixa-raposa-fica-e.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: cauda em peça móvel. Cor original suavizada. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -613,11 +848,11 @@
       }
     },
     {
-      "file": "caixa-pata-0.png",
+      "file": "caixa-raposa-pousa-d.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: pata em peça móvel. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -627,11 +862,11 @@
       }
     },
     {
-      "file": "caixa-pata-1.png",
+      "file": "caixa-raposa-pousa-e.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: pata em peça móvel. Cor original suavizada. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -641,11 +876,11 @@
       }
     },
     {
-      "file": "caixa-aba-0.png",
+      "file": "caixa-raposa-salta.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -655,11 +890,11 @@
       }
     },
     {
-      "file": "caixa-aba-1.png",
+      "file": "caixa-raposa-sem-cor.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu na cabeça. Cor original suavizada. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Sem cor, em tinta e papel. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -669,11 +904,11 @@
       }
     },
     {
-      "file": "caixa-chapeu-0.png",
+      "file": "caixa-raposa-volta-d.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu solto, falhas preenchidas com a própria folha. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -683,11 +918,11 @@
       }
     },
     {
-      "file": "caixa-chapeu-1.png",
+      "file": "caixa-raposa-volta-e.png",
       "scene": "caixa",
       "author": "Ohara Koson",
       "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: chapéu solto, falhas preenchidas com a própria folha. Cor original suavizada. Receita em art/caixa.",
+      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa deformada em uma pose da dança. Receita em art/caixa.",
       "provenance": {
         "kind": "external",
         "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
@@ -697,41 +932,91 @@
       }
     },
     {
-      "file": "caixa-raposa-solta-0.png",
-      "scene": "caixa",
-      "author": "Ohara Koson",
-      "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa sem chapéu, cabeça recomposta com o próprio pelo. Sem cor, em tinta e papel. Receita em art/caixa.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
-        "licenseUrl": "https://www.clevelandart.org/open-access",
-        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-raposa-solta-1.png",
-      "scene": "caixa",
-      "author": "Ohara Koson",
-      "license": "CC0-1.0",
-      "changes": "Dancing Fox, Cleveland Museum of Art, 2016.546. Recorte: raposa sem chapéu, cabeça recomposta com o próprio pelo. Cor original suavizada. Receita em art/caixa.",
-      "provenance": {
-        "kind": "external",
-        "url": "https://openaccess-cdn.clevelandart.org/2016.546/2016.546_print.jpg",
-        "licenseUrl": "https://www.clevelandart.org/open-access",
-        "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
-        "date": "2026-12-25"
-      }
-    },
-    {
-      "file": "caixa-silencio.wav",
+      "file": "caixa-rua-1.png",
       "scene": "caixa",
       "author": "Template contributors",
       "license": "MIT",
       "provenance": {
         "kind": "generated",
-        "tool": "scripts/generate.mjs",
+        "tool": "art/caixa/exportar.py",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-rua-2.png",
+      "scene": "caixa",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "art/caixa/exportar.py",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-rua-3.png",
+      "scene": "caixa",
+      "author": "Template contributors",
+      "license": "MIT",
+      "provenance": {
+        "kind": "generated",
+        "tool": "art/caixa/exportar.py",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-sala-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: sala atrás da janela. Sem cor, em tinta e papel. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-sala-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34, The Metropolitan Museum of Art, JP506. Recorte: sala atrás da janela. Tinta chapada sob a linha original. Conferido pelo dono na página oficial em 2026-12-25. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://images.metmuseum.org/CRDImages/as/original/DP122212.jpg",
+        "licenseUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-salgueiro-0.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: salgueiro. Sem cor, em tinta e papel. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "3c2a69e71005c201de0963c3d83e0bff1eba9e9acc43d660df66c8b37ce73a53",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "file": "caixa-salgueiro-1.png",
+      "scene": "caixa",
+      "author": "Utagawa Hiroshige",
+      "license": "CC0-1.0",
+      "changes": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34, Cleveland Museum of Art, 1948.307. Recorte: salgueiro. Tinta chapada sob a linha original. Receita em art/caixa.",
+      "provenance": {
+        "kind": "external",
+        "url": "https://openaccess-cdn.clevelandart.org/1948.307/1948.307_print.jpg",
+        "licenseUrl": "https://www.clevelandart.org/open-access",
+        "sha256": "3c2a69e71005c201de0963c3d83e0bff1eba9e9acc43d660df66c8b37ce73a53",
         "date": "2026-12-25"
       }
     }

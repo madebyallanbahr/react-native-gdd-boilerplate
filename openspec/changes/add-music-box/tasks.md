@@ -13,7 +13,10 @@
 
 - [x] 3.1 CAI-10 Palco, bonecos, disco, pausa e fim, com troca de cena em tests/box.spec.ts
 - [x] 3.2 Recortes com receita em art/caixa, procedência e orçamento no manifesto
-- [ ] 3.3 O dono abre as fichas do Met 36957 e 55560 e confirma o domínio público
+- [x] 3.3 O dono abriu as fichas do Met 36957 e 55560 em 2026-12-25 e confirmou o domínio público
+- [x] 3.4 Vilarejo nas três fases, com contato com o chão em tests/box-stage.test.mjs
+- [x] 3.5 Dança, efeitos e íris a 12 desenhos por segundo
+- [ ] 3.6 Som antecipado e fluidez confirmados no iPhone
 
 ## 4. Decisão
 

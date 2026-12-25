@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ahead,
   angle,
   begin,
   describe,
@@ -8,6 +9,7 @@ import {
   replay,
   rope,
   rules,
+  soon,
   step,
   tap,
   track,
@@ -15,7 +17,7 @@ import {
 } from '../src/game/box.ts';
 import { levels } from '../src/game/box-levels.ts';
 import { defaults, parse } from '../src/game/box-save.ts';
-import { tuning } from '../src/game/box-tuning.ts';
+import { lead, tuning } from '../src/game/box-tuning.ts';
 import { STEP_MS, TURN } from '../src/game/orbit.ts';
 
 const all = levels.flatMap((_, level) =>
@@ -220,4 +222,68 @@ test('CAI-08 ajustes gravados toleram dado danificado', () => {
     sound: false,
     vibration: true,
   });
+});
+
+test('CAI-02 o som antecipado sai na nota certa, uma vez cada', () => {
+  for (const { level, assisted } of all)
+    for (const early of [0, 10, 24]) {
+      let box = fresh(level, assisted);
+      for (let i = 0; i < 3; i++) box = hit(box);
+      const [heard, sent] = [[], []];
+      const from = box.tick;
+      while (box.stage !== 'done' && box.tick < from + 6000) {
+        // The lead looks at the same phase, before any touch changes it.
+        const before = box;
+        box =
+          box.stage === 'play' && box.tick === from + 2600
+            ? hit(box)
+            : step(box);
+        if (box === before) break;
+        for (const hole of soon(box, early))
+          sent.push([hole, box.tick + early]);
+        for (const hole of box.heard) heard.push([hole, box.tick]);
+        if (box.level !== level || box.outcome === 'out') break;
+      }
+      const end = box.tick - early;
+      const cut = (list) =>
+        list.filter(([, at]) => at > from + early && at < end);
+      // The note of the touch itself is never sent early.
+      const touched = cut(heard).filter(
+        ([hole, at]) => !sent.some((s) => s[0] === hole && s[1] === at),
+      );
+      assert.ok(touched.length <= 1, `${level} ${early}`);
+      for (const [hole, at] of cut(sent))
+        assert.ok(
+          heard.some((h) => h[0] === hole && h[1] === at),
+          `fantasma ${hole} na fase ${level + 1}`,
+        );
+    }
+});
+
+test('CAI-02 a antecipação cabe antes da primeira nota da melodia', () => {
+  const steps = Math.ceil((lead.most * 1000) / STEP_MS);
+  for (const { level, assisted } of all) {
+    let box = fresh(level, assisted);
+    while (box.stage === 'play') box = hit(box);
+    box = until(box, (b) => b.stage === 'finale');
+    const sent = [];
+    while (box.stage === 'finale' && box.level === level) {
+      sent.push(...soon(box, steps));
+      box = step(box);
+    }
+    assert.equal(sent.length, levels[level].holes.length);
+  }
+});
+
+test('CAI-10 o tempo até a próxima nota é o que o laço cumpre', () => {
+  for (const { level, assisted } of all) {
+    let box = fresh(level, assisted);
+    assert.equal(ahead(box), Infinity);
+    for (let i = 0; i < 3; i++) box = hit(box);
+    const wait = ahead(box);
+    const from = box.tick;
+    box = until(step(box), (b) => b.heard.length > 0 || b.outcome === 'out');
+    if (box.outcome !== 'out')
+      assert.ok(Math.abs(box.tick - from - wait) <= 1, `${level}`);
+  }
 });

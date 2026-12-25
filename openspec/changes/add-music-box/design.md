@@ -18,25 +18,32 @@ Entregar as três fases com a identidade aprovada, sem mudar o ajuste do protót
 - Cada som tem dois tocadores já posicionados em zero, com arquivo local e sessão de áudio ativa. play() não espera busca nem rede, e uma nota não corta a anterior.
 - O som toca com a chave de silencioso ativada, ao contrário de Órbita, porque a melodia é o próprio jogo.
 - O gesto de voltar da borda fica desligado, pois tocar na borda é tocar uma nota. A saída está na pausa.
-- Redução de movimento remove o salto do pino, o deslize do anel, a dança, o balanço, o voo do chapéu e a troca de cena. Restam as mudanças de cor. O giro do braço é a mecânica e permanece.
+- Redução de movimento remove o salto do pino, o deslize do anel, a dança, o balanço, o voo do chapéu, a poeira, as folhas, o vento e a íris. Restam as mudanças de cor, com névoa e vagalumes parados. O giro do braço é a mecânica e permanece.
 - Som: um laço de silêncio mantém a saída de áudio acordada entre as notas no aparelho. No iPhone do dono, com 51 toques, a nota começou 176 ms depois do toque na mediana e 205 ms no p95. Cerca de 160 ms são do AVPlayer, depois do play(). O laço não mostrou ganho.
+- Notas já encaixadas são previsíveis. No iPhone o play() delas sai 160 ms antes, para soarem quando o braço passa. O valor e o limite de 200 ms estão em src/game/box-tuning.ts. Android e web ficam em zero até haver medida. O toque do jogador não ganha com isso: nele a cor e a vibração saem antes do som, sem esperar o tocador.
 
 ### Arte
 
 - Uma só tradição: gravuras de Utagawa Hiroshige, da série Tokaido, e a raposa de Ohara Koson. Todas com licença CC0 no manifesto, então a lista de licenças não muda.
-- Tinta chapada por região sob a linha original. Cada peça tem duas imagens, sem cor e colorida, e a nota troca uma pela outra. Laranja só na raposa, vermelho só nos pinos do disco.
-- Desenhados em código: disco, céu, lua, chão, moldura e sombras. Nada foi ilustrado nem gerado por IA.
+- As três fases mostram o mesmo vilarejo: a janela de perto, a rua inteira e a saída para os campos. As casas são todas de Goyu, a única vista encontrada com casas dos dois lados da rua.
+- Tinta chapada por região sob a linha original. Cada peça tem duas imagens, sem cor e colorida, e a nota troca uma pela outra. A imagem sem cor já traz a sombra do papel e a de contato com o chão. Laranja só na raposa, vermelho só nos pinos do disco.
+- Desenhados em código: disco, lua, forma da estrada, fundos chapados, vagalumes, riscos de vento, íris e moldura. O grão do céu e do chão é o da tinta impressa. Estrelas são flocos de neve de Seki. Nada foi ilustrado nem gerado por IA.
 - Notas e peças, na ordem dos furos:
-  - Fase 1: céu, lua, rua com a hospedaria de perto, janela.
-  - Fase 2: céu, lua, casas da esquerda, loja, casa ao fundo, hospedaria com a janela, chão, raposa.
-  - Fase 3: céu, lua, casa, salgueiro, homem que corre atrás do chapéu, chão, capim, raposa, chapéu.
+  - Fase 1: céu, lua com estrelas, rua com a hospedaria de perto, janela com a mulher.
+  - Fase 2: céu, lua com estrelas, casas da esquerda, casa do meio, telhados ao fundo, hospedaria, estrada, raposa.
+  - Fase 3: céu, lua com estrelas, casa, salgueiro, viajante, estrada e campo, capim, raposa, chapéu.
+- Bonecos e efeitos andam a 12 desenhos por segundo. O disco e o braço continuam lisos, porque são o ritmo. A raposa são nove poses, cada uma deformada da mesma gravura, com um leve tremor da tinta. Ela pousa na nota, estica, agacha e salta para pousar na próxima nota já conhecida.
+- Um efeito de ambiente e um de reação por fase, sempre com causa na cena: vagalumes e a mulher que acompanha; névoa e poeira do pouso; folhas e o vento que leva o chapéu. Chapados, sem brilho, desfoque ou degradê, e fora do disco e da raposa.
+- Na troca de fase uma íris de tinta fecha a cena velha e abre a nova em dez desenhos. A nova carrega embaixo enquanto a velha some.
+- Só entram técnicas gerais da animação dos anos 1930. Nenhum personagem, traço, letreiro ou efeito vem de outro jogo. Riscos de filme e sépia ficaram fora, porque o material aqui é papel.
+- src/components/box-scenes.ts guarda posições, tamanhos e a linha de base de cada peça. tests/box-stage.test.mjs lê os PNGs e falha se uma base subir acima do chão, em seis tamanhos de palco, parada ou em movimento.
 - Receita reproduzível em art/caixa, fora do pacote do app. Os originais ficam fora do Git, com endereço e sha256 em fontes.json.
-- Orçamento da cena: 3,5 MiB em disco e 50 MiB decodificados, contra 3,1 MiB e 46,3 MiB usados. O total soma as três fases. Montadas, a fase 1 usa cerca de 9 MB, a 2 cerca de 23 MB e a 3 cerca de 25 MB, com duas cenas por 760 ms na troca. A fase 1 tem peças próprias, mais próximas, para a janela ser o foco.
+- Orçamento da cena sem mudança: 3,5 MiB em disco e 50 MiB decodificados. O uso caiu de 3,1 para 2,7 MiB e de 46,3 para 42,6 MiB. O total soma as três fases.
 - Fonte Besley, OFL 1.1, uma Clarendon como as de 1845. Está em assets/fonts com a licença.
 
 ## Risks / Trade-offs
 
-- As obras JP506 e JP1475 do Met têm domínio público na API oficial, mas a página da ficha recusou o acesso. Não leve a produção antes de abrir as duas, listadas em art/caixa/fontes.json.
+- A obra JP506 do Met está em domínio público. A página recusou o acesso automático, então o dono conferiu a ficha oficial em 2026-12-25: https://www.metmuseum.org/art/collection/search/36957. A JP1475 também foi conferida, mas saiu do jogo.
 - AVPlayer não garante latência baixa. A mediana de 176 ms no iPhone passa dos 80 ms desejados. Reduzir isso pede uma build própria com react-native-audio-api, decisão do dono.
 - As notas em laço saem na granularidade do quadro, até 16,7 ms em 60 Hz.
 - O leitor de tela pode falar por cima da música. Acertos não são anunciados, só erros, fim da corda e troca de fase.

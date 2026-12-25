@@ -1,162 +1,82 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { art, type Piece } from '@/components/box-art';
-import { paint } from '@/components/box-colors';
 import {
+  Animated,
+  Easing,
+  Image,
+  Platform,
+  StyleSheet,
+  View,
+} from 'react-native';
+import { grain, roads, stars } from '@/components/box-art';
+import { paint } from '@/components/box-colors';
+import { Dust, Effect, Iris } from '@/components/box-effects';
+import { DRAWING, drawn, flash, iris } from '@/components/box-moves';
+import {
+  type Beat,
   Cut,
-  degrees,
   Fade,
   Fox,
-  run,
-  Shadow,
+  Pair,
   Spot,
+  useDrawings,
 } from '@/components/box-puppet';
+import {
+  cuts,
+  frame,
+  press,
+  type Prop,
+  type Scene,
+  scenes,
+  TALL,
+} from '@/components/box-scenes';
 
 // A paper theatre. Every hole of a phase paints one thing of the scene, in the
-// order of the holes. Units: a scene is 780 wide and 1006 tall, from the top of
-// the screen to the edge of the stage.
-const TALL = 1006;
-const HORIZON = 800;
-type Side = 'left' | 'middle' | 'right' | 'all';
-type Prop = {
-  piece: Piece;
-  note: number;
-  side: Side;
-  at: [number, number];
-  scale?: number;
-  sway?: number; // degrees at its note
-  pivot?: string;
-  foot?: [number, number, number, number]; // shadow of a wall: x, y, w, slope
-  round?: [number, number, number]; // shadow of a figure: centre x, y and width
-};
-type Scene = {
-  sky: number;
-  moon: number;
-  moonAt?: [number, number]; // centre, when it is not in the middle
-  ground: number;
-  back: Prop[];
-  fox?: { note: number; hat?: number; at: [number, number] };
-  front: Prop[];
-};
-
-const rowFoot: Prop['foot'] = [0, 630, 316, -17];
-
-const scenes: Scene[] = [
-  {
-    sky: 0,
-    moon: 1,
-    moonAt: [140, 300],
-    ground: 2,
-    back: [{ piece: 'wall', note: 2, side: 'left', at: [-32, 398], sway: -3 }],
-    front: [
-      { piece: 'near', note: 2, side: 'right', at: [238, -46], sway: 0.6 },
-      {
-        piece: 'sill',
-        note: 3,
-        side: 'right',
-        at: [238 + 239.5, -46 + 215.7],
-        sway: 0,
-      },
-    ],
-  },
-  {
-    sky: 0,
-    moon: 1,
-    ground: 6,
-    back: [
-      { piece: 'shop', note: 3, side: 'left', at: [-54, 262] },
-      { piece: 'lane', note: 4, side: 'right', at: [472, 300] },
-    ],
-    fox: { note: 7, at: [196, 440] },
-    front: [
-      { piece: 'row', note: 2, side: 'left', at: [-108, 292], foot: rowFoot },
-      {
-        piece: 'house',
-        note: 5,
-        side: 'right',
-        at: [533, 226],
-        foot: [86, 668, 200, 22.4],
-      },
-      {
-        piece: 'window',
-        note: 5,
-        side: 'right',
-        at: [533 + 110.7, 226 + 274.9],
-        sway: 0,
-      },
-    ],
-  },
-  {
-    sky: 0,
-    moon: 1,
-    ground: 5,
-    back: [
-      {
-        piece: 'willow',
-        note: 3,
-        side: 'right',
-        at: [340, 116],
-        sway: -3,
-        pivot: '40% 100%',
-      },
-    ],
-    fox: { note: 7, hat: 8, at: [84, 420] },
-    front: [
-      { piece: 'row', note: 2, side: 'left', at: [-172, 320], foot: rowFoot },
-      {
-        piece: 'runner',
-        note: 4,
-        side: 'right',
-        at: [478, 671],
-        scale: 1.15,
-        sway: -4,
-        pivot: '64% 98%',
-        round: [172, 162, 92],
-      },
-      {
-        piece: 'reeds',
-        note: 6,
-        side: 'all',
-        at: [0, 872],
-        sway: -1.5,
-        pivot: '50% 100%',
-      },
-    ],
-  },
-];
-
+// order of the holes.
 export type StageProps = {
   level: number;
   pins: readonly number[];
   flashes: readonly Animated.Value[];
-  beat: number; // counts the notes heard, so the puppets keep time
+  beat: Beat; // counts the notes heard, so the puppets keep time
   gone: boolean; // the wind already took the hat
   reduced: boolean;
   width: number;
   height: number;
 };
+type Old = { level: number; pins: readonly number[]; clock: Animated.Value };
 
 export function BoxStage(props: StageProps) {
   const { level, pins, reduced, width, height } = props;
-  // The scene that leaves keeps its paint while the next one slides in.
   const [shown, setShown] = useState({ level, pins });
-  const [old, setOld] = useState<{ level: number; pins: readonly number[] }>();
+  const [old, setOld] = useState<Old>();
+  const [open, setOpen] = useState(true); // the iris already let the old go
   if (shown.level !== level) {
-    setOld(reduced ? undefined : shown);
+    if (!reduced) {
+      setOld({ ...shown, clock: new Animated.Value(0) });
+      setOpen(false);
+    }
     setShown({ level, pins });
   } else if (shown.pins !== pins) setShown({ level, pins });
-  const [slide] = useState(() => new Animated.Value(1));
   useEffect(() => {
     if (!old) return;
-    slide.setValue(0);
-    const move = run(slide, 1, 760, Easing.inOut(Easing.cubic));
-    move.start(({ finished }) => {
-      if (finished) setOld(undefined);
+    const move = Animated.timing(old.clock, {
+      toValue: iris.length,
+      duration: iris.length * DRAWING,
+      easing: Easing.linear,
+      useNativeDriver: Platform.OS !== 'web',
     });
-    return () => move.stop();
-  }, [old, slide]);
-  const lit = (at: number, on: readonly number[]) =>
-    on.includes(scenes[at].sky);
+    move.start();
+    // The new scene loads under the old one, which goes while all is ink.
+    const change = setTimeout(
+      () => setOpen(true),
+      (iris.holes.length + iris.shut / 2) * DRAWING,
+    );
+    const end = setTimeout(() => setOld(undefined), iris.length * DRAWING);
+    return () => {
+      move.stop();
+      clearTimeout(change);
+      clearTimeout(end);
+    };
+  }, [old]);
   return (
     <View
       testID="stage"
@@ -165,19 +85,17 @@ export function BoxStage(props: StageProps) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Fade on={lit(level, pins)} reduced={reduced} style={styles.night} />
-      <Set key={level} {...props} away={old ? slide : undefined} />
-      {/* The old scene leaves over the new one, so its floor never cuts it. */}
-      {old ? (
+      <Set key={level} {...props} />
+      {old && !open ? (
         <Set
           key={old.level}
           {...props}
           level={old.level}
           pins={old.pins}
-          away={slide}
           still
         />
       ) : null}
+      {old ? <Iris clock={old.clock} width={width} height={height} /> : null}
     </View>
   );
 }
@@ -191,164 +109,260 @@ function Set({
   reduced,
   width,
   height,
-  away,
   still = false,
-}: StageProps & {
-  away?: Animated.Value;
-  still?: boolean;
-}) {
+}: StageProps & { still?: boolean }) {
   const scene = scenes[level];
-  // Wide stages crop the empty sky first, so the puppets stay large.
-  const u = Math.min(width / 780, height / (TALL - 190));
-  const y = (value: number) => height - (TALL - value) * u;
-  const x = (side: Side, value: number) =>
-    side === 'left'
-      ? value * u
-      : side === 'right'
-        ? width - (780 - value) * u
-        : width / 2 + (value - 390) * u;
+  const { u, x, y, top, moon } = frame(width, height);
   const on = (note: number) => pins.includes(note);
-  // Wings leave by the sides, the rest goes down through the floor. The scene
-  // that arrives makes the same move backwards.
-  const path = (far: number) => (still ? [0, far] : [far, 0]);
-  const shift = (side: Side) => {
-    if (!away) return [];
-    const far =
-      side === 'left' ? -width * 0.6 : side === 'right' ? width * 0.75 : height;
-    const move = away.interpolate({
-      inputRange: [0, 1],
-      outputRange: path(far),
-    });
-    return side === 'left' || side === 'right'
-      ? [{ translateX: move }]
-      : [{ translateY: move }];
-  };
+  const moves = !reduced && !still;
+  const nod = useDrawings(`${beat.count}`, 5, moves && beat.count > 0);
   const prop = (p: Prop, i: number) => {
-    const { w, h } = art[p.piece];
     const s = (p.scale ?? 1) * u;
-    const all = p.side === 'all';
-    const sway = p.sway ?? (p.side === 'left' ? -1.4 : 1.4);
+    const { w, h } = cuts[p.piece];
+    const left = x(p.at[0]);
+    // Nothing outside the stage is worth drawing.
+    if (left + w * s < -20 || left > width + 20) return null;
+    const pivot = p.pivot ?? [w / 2, h];
     return (
       <Animated.View
         key={`${p.piece}-${i}`}
         style={[
           styles.piece,
           {
-            left: all ? -12 : x(p.side, p.at[0]),
+            left,
             top: y(p.at[1]),
-            width: all ? width + 24 : w * s,
+            width: w * s,
             height: h * s,
             transformOrigin:
-              p.pivot ?? (p.side === 'left' ? '0% 100%' : '100% 100%'),
-            transform: [
-              ...shift(p.side),
-              {
-                rotate:
-                  reduced || still || !sway
-                    ? '0deg'
-                    : degrees(flashes[p.note], sway),
-              },
-            ],
+              p.piece === 'woman'
+                ? '100% 100%'
+                : `${(pivot[0] / w) * 100}% ${(pivot[1] / h) * 100}%`,
+            transform: moves ? motion(p, flashes[p.note], nod, u, on) : [],
           },
         ]}
       >
-        {p.foot ? (
-          <View
-            style={[
-              styles.foot,
-              {
-                left: p.foot[0] * s,
-                top: p.foot[1] * s,
-                width: p.foot[2] * s,
-                height: 20 * u,
-                transform: [{ skewY: `${p.foot[3]}deg` }],
-              },
-            ]}
-          />
-        ) : null}
-        {p.round ? (
-          <Spot x={p.round[0] * s} y={p.round[1] * s} w={p.round[2] * s} />
-        ) : null}
-        {p.piece === 'window' || p.piece === 'sill' ? null : (
-          <Shadow piece={p.piece} lift={7 * u} />
-        )}
         <Cut piece={p.piece} on={on(p.note)} reduced={reduced} />
       </Animated.View>
     );
   };
-  const moon = scene.moonAt
-    ? y(scene.moonAt[1] - 100)
-    : Math.max(y(130), Math.min(height * 0.1, 40));
+  const spots = [...scene.back, ...scene.front].flatMap(({ spot }) =>
+    spot ? [spot] : [],
+  );
+  const lit = on(scene.sky);
+  const night = on(scene.moon);
+  const effect = {
+    beat,
+    pins,
+    gone,
+    moves,
+    x,
+    y,
+    u,
+    on: on(scene.ambientNote),
+    kind: scene.ambient,
+  };
+  const { fox } = scene;
   return (
-    <>
+    <View style={styles.set}>
+      <Fade on={lit} reduced={reduced} style={styles.night} />
+      <Tiles kind="sky" from={top} to={scene.horizon} {...{ x, y, u, width }} />
+      <Fade on={night} reduced={reduced} style={styles.all}>
+        <Stars scene={scene} tint={paint.paper} {...{ x, y, u }} />
+      </Fade>
+      {night ? null : (
+        <Stars scene={scene} tint={paint.plainStar} {...{ x, y, u }} />
+      )}
       <Animated.View
         style={[
           styles.moon,
           {
-            left: scene.moonAt
-              ? (scene.moonAt[0] - 100) * u
-              : width / 2 - 100 * u,
-            top: moon,
-            width: 200 * u,
-            borderRadius: 100 * u,
+            left: x(scene.moonAt[0] - 88),
+            top: y(moon(scene.moonAt[1]) - 88),
+            width: 176 * u,
+            borderRadius: 88 * u,
             transform: [
               {
-                translateY: away
-                  ? away.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: path(-moon - 200 * u),
-                    })
-                  : flashes[scene.moon].interpolate({
-                      inputRange: [0, 1],
-                      // It hangs from a thread and dips at its note.
-                      outputRange: [0, reduced ? 0 : 16 * u],
-                    }),
+                // It hangs from a thread and dips at its note.
+                translateY: moves
+                  ? flashes[scene.moon].interpolate(flash(12 * u))
+                  : 0,
               },
             ],
           },
         ]}
       >
-        <Fade on={on(scene.moon)} reduced={reduced} style={styles.moonlight} />
+        <Fade on={night} reduced={reduced} style={styles.moonlight} />
       </Animated.View>
-      {scene.back.map(prop)}
-      <Animated.View
+      {scene.ambient === 'mist' ? <Effect {...effect} /> : null}
+      <View style={[styles.floor, { top: y(scene.horizon) }]}>
+        <Fade on={on(scene.ground)} reduced={reduced} style={styles.earth} />
+      </View>
+      <Pair
+        plain={roads[scene.road]}
+        painted={roads[scene.road]}
+        tints={[paint.plainRoad, paint.road]}
+        on={on(scene.ground)}
+        reduced={reduced}
         style={[
-          styles.floor,
+          styles.piece,
           {
-            top: y(HORIZON),
-            opacity:
-              away && still
-                ? away.interpolate({
-                    inputRange: [0, 0.4, 1],
-                    outputRange: [1, 0, 0],
-                  })
-                : 1,
+            left: x(-140),
+            top: y(scene.horizon),
+            width: 940 * u,
+            height: (TALL - scene.horizon) * u,
           },
         ]}
-      >
-        <Fade on={on(scene.ground)} reduced={reduced} style={styles.earth} />
-      </Animated.View>
-      {scene.fox ? (
+      />
+      <Tiles
+        kind="ground"
+        from={scene.horizon}
+        to={TALL}
+        {...{ x, y, u, width }}
+      />
+      {spots.map(([left, at, w]) => (
+        <Spot key={left} x={x(left)} y={y(at)} w={w * u} />
+      ))}
+      {scene.back.map(prop)}
+      {scene.ambient === 'mist' ? null : <Effect {...effect} />}
+      {fox ? (
         <Fox
-          {...scene.fox}
-          left={x('middle', scene.fox.at[0])}
-          top={y(scene.fox.at[1])}
-          u={u}
-          pins={pins}
-          beat={beat}
-          gone={gone}
-          still={reduced || still}
-          reduced={reduced}
-          shift={shift('middle')}
+          {...fox}
+          {...{ pins, beat, gone, reduced, x, y, u }}
+          still={!moves}
+          dusty={scene.dust ? <Dust {...{ beat, fox, x, y, u }} /> : null}
         />
       ) : null}
       {scene.front.map(prop)}
-    </>
+    </View>
+  );
+}
+
+// What each kind of piece does at its note. Houses only give in, so their base
+// never rises from the ground.
+function motion(
+  p: Prop,
+  value: Animated.Value,
+  nod: Animated.Value,
+  u: number,
+  on: (note: number) => boolean,
+) {
+  if (p.piece === 'woman') {
+    // She follows every note once her window is lit.
+    const turn = drawn(on(p.note) ? [0, 1.4, 2, 1.2, 0] : [0]);
+    return [
+      {
+        rotate: nod.interpolate({
+          ...turn,
+          outputRange: turn.outputRange.map((v) => `${v}deg`),
+        }),
+      },
+    ];
+  }
+  if (p.move === 'press') {
+    const give = flash(-press);
+    return [
+      {
+        scaleY: value.interpolate({
+          ...give,
+          outputRange: give.outputRange.map((v) => 1 + v),
+        }),
+      },
+    ];
+  }
+  if (p.move === 'slide')
+    return [{ translateX: value.interpolate(flash((p.by ?? 0) * u)) }];
+  if (p.move === 'turn') {
+    const turn = flash(p.by ?? 0);
+    return [
+      {
+        rotate: value.interpolate({
+          ...turn,
+          outputRange: turn.outputRange.map((v) => `${v}deg`),
+        }),
+      },
+    ];
+  }
+  return [];
+}
+
+type Space = {
+  x: (value: number) => number;
+  y: (value: number) => number;
+  u: number;
+};
+// Snowflakes of a print, as dots left in the paper.
+function Stars({
+  scene,
+  tint,
+  x,
+  y,
+  u,
+}: Space & { scene: Scene; tint: string }) {
+  return scene.stars.map(([left, at], i) => {
+    const size = [9, 6, 5, 7][i % 4] * u;
+    return (
+      <Image
+        key={i}
+        source={stars[i % stars.length]}
+        fadeDuration={0}
+        style={[
+          styles.piece,
+          { left: x(left), top: y(at), width: size, height: size },
+          { tintColor: tint },
+        ]}
+      />
+    );
+  });
+}
+
+// The grain of the printed ink repeats without a seam, at its own size.
+const TILE = 340;
+function Tiles({
+  kind,
+  from,
+  to,
+  width,
+  x,
+  y,
+  u,
+}: Space & {
+  kind: keyof typeof grain;
+  from: number;
+  to: number;
+  width: number;
+}) {
+  const up = kind === 'sky';
+  const rows = Math.ceil((to - from) / TILE);
+  const columns = Math.ceil(width / u / TILE);
+  return (
+    <View style={[styles.tiles, { top: y(from), height: (to - from) * u }]}>
+      {Array.from({ length: rows * columns }, (_, i) => {
+        const row = Math.floor(i / columns);
+        return (
+          <Image
+            key={i}
+            source={grain[kind]}
+            fadeDuration={0}
+            style={[
+              styles.piece,
+              {
+                left: x(780 - TILE * ((i % columns) + 1)),
+                top: (up ? to - from - TILE * (row + 1) : TILE * row) * u,
+                width: TILE * u,
+                height: TILE * u,
+              },
+            ]}
+          />
+        );
+      })}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   stage: { overflow: 'hidden', backgroundColor: paint.plainSky },
+  set: { ...StyleSheet.absoluteFill, backgroundColor: paint.plainSky },
+  all: StyleSheet.absoluteFill,
   night: { ...StyleSheet.absoluteFill, backgroundColor: paint.night },
   moon: {
     position: 'absolute',
@@ -357,6 +371,7 @@ const styles = StyleSheet.create({
     backgroundColor: paint.plainMoon,
   },
   moonlight: { flex: 1, backgroundColor: paint.moon },
+  tiles: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
   floor: {
     position: 'absolute',
     left: 0,
@@ -366,10 +381,4 @@ const styles = StyleSheet.create({
   },
   earth: { flex: 1, backgroundColor: paint.ground },
   piece: { position: 'absolute' },
-  foot: {
-    position: 'absolute',
-    transformOrigin: '0% 0%',
-    backgroundColor: paint.shade,
-    opacity: 0.35,
-  },
 });

@@ -25,3 +25,9 @@ export const pace = {
   rewind: 0.7, // the arm runs to the first note of the melody
   lock: 0.12, // a second touch this close is ignored
 };
+
+// Seconds between play() and the sound. Notes already on the disc start this
+// much earlier, so they sound when the arm passes. Measured on an iPhone: 160
+// ms in the median. Other platforms wait for their own measure. A touch cannot
+// be known in advance, so its sound gains nothing from this.
+export const lead = { ios: 0.16, android: 0, web: 0, most: 0.2 };

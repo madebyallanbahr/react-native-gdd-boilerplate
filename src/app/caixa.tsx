@@ -22,18 +22,22 @@ import { BoxStage } from '@/components/box-stage';
 import { moveFocus } from '@/components/focus';
 import { TapSurface } from '@/components/tap-surface';
 import {
+  ahead,
   angle,
   begin,
   type Box,
   describe,
   rope,
   rules,
+  soon,
   step,
   tap,
   track,
 } from '@/game/box';
 import { levels, radii } from '@/game/box-levels';
 import { parse, type Settings } from '@/game/box-save';
+import { lead } from '@/game/box-tuning';
+import { STEP_MS } from '@/game/orbit';
 import { useAppPause } from '@/hooks/use-app-pause';
 import { useFixedLoop } from '@/hooks/use-fixed-loop';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
@@ -43,6 +47,18 @@ import { createStore } from '@/lib/store';
 type Mode = 'playing' | 'paused' | 'over';
 const store = createStore(AsyncStorage, 'caixa', parse);
 const native = Platform.OS !== 'web';
+const early = Math.round(
+  (Math.min(
+    lead.most,
+    Platform.OS === 'ios'
+      ? lead.ios
+      : Platform.OS === 'android'
+        ? lead.android
+        : lead.web,
+  ) *
+    1000) /
+    STEP_MS,
+);
 const most = Math.max(...levels.map((level) => level.holes.length));
 
 export default function MusicBox() {
@@ -89,7 +105,7 @@ function Game({ initial }: { initial: Settings }) {
   // view changes on events only. The ref holds the frame-by-frame box.
   const [view, setView] = useState(() => begin(0, initial.assisted));
   const box = useRef(view);
-  const [beat, setBeat] = useState(0);
+  const [beat, setBeat] = useState({ count: 0, next: Infinity });
   const [popped, setPopped] = useState<Popped>();
   const [spoken, setSpoken] = useState('');
   const [turning] = useState(() => new Animated.Value(angle(view) / 100));
@@ -108,8 +124,9 @@ function Game({ initial }: { initial: Settings }) {
     if (native) AccessibilityInfo.announceForAccessibility(text);
     else setSpoken(text);
   };
-  const flash = (hole: number) => {
-    setBeat((count) => count + 1);
+  const flash = (hole: number, now: Box) => {
+    const next = ahead(now) * STEP_MS;
+    setBeat(({ count }) => ({ count: count + 1, next }));
     const value = flashes[hole];
     value.setValue(1);
     Animated.sequence([
@@ -145,8 +162,9 @@ function Game({ initial }: { initial: Settings }) {
     )
       setView(next);
   };
-  const fail = (next: Box) => {
+  const fail = (next: Box, touched?: { at?: number }) => {
     if (settings.vibration) buzz('miss');
+    if (touched) play('miss', touched.at);
     if (next.outcome === 'out') {
       play('out');
       say(`A corda acabou. ${describe(next)}`);
@@ -158,10 +176,14 @@ function Game({ initial }: { initial: Settings }) {
     for (let i = 0; i < count; i++) {
       const before = next;
       next = step(before);
-      for (const hole of next.heard) {
-        play(levels[next.level].holes[hole].note);
-        flash(hole);
-      }
+      // The sound starts a little before the arm arrives. The picture does not.
+      for (const hole of soon(next, early))
+        play(
+          levels[next.level].holes[hole].note,
+          undefined,
+          performance.now() + early * STEP_MS,
+        );
+      for (const hole of next.heard) flash(hole, next);
       if (next.cue && next.assisted) {
         play('cue');
         if (settings.vibration) buzz('cue');
@@ -176,18 +198,18 @@ function Game({ initial }: { initial: Settings }) {
     const before = box.current;
     const next = tap(before);
     if (next === before) return;
+    // Picture and vibration go first: they never wait for the audio player.
+    show(next);
     if (next.outcome === 'hit') {
       const [hole] = next.heard;
-      play(levels[next.level].holes[hole].note, at);
-      flash(hole);
       if (settings.vibration) buzz('hit');
+      flash(hole, next);
+      play(levels[next.level].holes[hole].note, at);
     } else {
-      play('miss', at);
       const hole = before.pins.at(-1);
       if (hole !== undefined) setPopped({ hole, id: next.taps.length });
-      fail(next);
+      fail(next, { at });
     }
-    show(next);
   };
 
   const running = mode === 'playing' && ready;

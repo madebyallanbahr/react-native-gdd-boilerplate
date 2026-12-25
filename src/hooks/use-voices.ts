@@ -95,7 +95,9 @@ export function useVoices(enabled: boolean) {
     };
   }, []);
 
-  const play = (name: Voice, touchedAt?: number) => {
+  // A note already on the disc is asked for early, and due says when the arm
+  // passes it.
+  const play = (name: Voice, touchedAt?: number, due?: number) => {
     const pool = pools.current[name];
     if (!enabled || !pool) return;
     const player = pool.players[pool.next];
@@ -106,6 +108,7 @@ export function useVoices(enabled: boolean) {
       return;
     }
     if (__DEV__ && touchedAt !== undefined) measure(player, name, touchedAt);
+    else if (__DEV__ && due !== undefined) measure(player, name, due, true);
   };
   return { ready, play };
 }
@@ -113,10 +116,15 @@ export function useVoices(enabled: boolean) {
 // Development only. The player clock tells when the sound really started, so it
 // is read as soon as it moves. The output buffer of the device is not visible
 // from here.
-function measure(player: AudioPlayer, name: Voice, touch: number) {
+function measure(
+  player: AudioPlayer,
+  name: Voice,
+  touch: number,
+  loop = false,
+) {
   const called = performance.now();
   // Some platforms stamp touches with another clock. Then count from play().
-  const same = called >= touch && called - touch < 500;
+  const same = loop || (called >= touch && called - touch < 500);
   const touchedAt = same ? touch : called;
   const ms = (value: number) => Math.round(value);
   const poll = setInterval(() => {
@@ -125,6 +133,7 @@ function measure(player: AudioPlayer, name: Voice, touch: number) {
     if (heard <= 0 && now - called < 1000) return;
     clearInterval(poll);
     const start = heard > 0 ? `${ms(now - heard - touchedAt)} ms` : 'não tocou';
+    if (loop) return console.log(`[caixa] ${name} braço→início ${start}`);
     console.log(
       `[caixa] ${name}${same ? '' : ' (sem hora do toque)'} toque→play ${ms(called - touchedAt)} ms, toque→início ${start}`,
     );

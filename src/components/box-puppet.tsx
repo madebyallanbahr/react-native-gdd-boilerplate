@@ -1,192 +1,208 @@
-import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
   Image,
+  type ImageStyle,
   Platform,
+  type StyleProp,
   StyleSheet,
   View,
 } from 'react-native';
-import { art, type Piece } from '@/components/box-art';
+import {
+  art,
+  type Drawing,
+  fox,
+  hat as hats,
+  loose,
+} from '@/components/box-art';
 import { paint } from '@/components/box-colors';
+import {
+  dance,
+  DRAWING,
+  drawn,
+  lift,
+  type Pose,
+  poses,
+} from '@/components/box-moves';
+import { type Piece, type Scene, sole } from '@/components/box-scenes';
 
 const native = Platform.OS !== 'web';
-export const run = (
-  value: Animated.Value,
-  toValue: number,
-  duration: number,
-  easing = Easing.inOut(Easing.quad),
-) =>
-  Animated.timing(value, {
-    toValue,
-    duration,
-    easing,
-    useNativeDriver: native,
-  });
-export const degrees = (value: Animated.Value, by: number) =>
-  value.interpolate({
-    inputRange: [-1, 1],
-    outputRange: [`${-by}deg`, `${by}deg`],
-  });
+// One beat: how many notes sounded so far and the time until the next one that
+// is already on the disc.
+export type Beat = { count: number; next: number };
 
-// A jointed puppet: the body turns on the foot, the tail and the raised paw on
-// their pins. It takes one step at each note once it has colour.
+// A clock that counts drawings, not time. Each new key starts a fresh one, so
+// no drawing of the last move shows in the first frame of the next.
+export function useDrawings(key: string, length: number, runs: boolean) {
+  const [state, setState] = useState(() => ({
+    key: '',
+    clock: new Animated.Value(0),
+  }));
+  let { clock } = state;
+  if (state.key !== key) {
+    clock = new Animated.Value(0);
+    setState({ key, clock });
+  }
+  useEffect(() => {
+    if (!runs) return;
+    const move = Animated.timing(clock, {
+      toValue: length,
+      duration: length * DRAWING,
+      easing: Easing.linear,
+      useNativeDriver: native,
+    });
+    move.start();
+    return () => move.stop();
+  }, [clock, length, runs]);
+  return clock;
+}
+
+// Path of the hat in the wind, one place per drawing.
+const flight = Array.from({ length: 28 }, (_, i) => {
+  const t = i / 27;
+  const out = 1 - (1 - t) ** 2;
+  return {
+    x: -18 * Math.sin(t * 5) - 44 * out,
+    y: -190 * out + 20 * t * t,
+    turn: 12 * Math.sin(t * 3.4) - 12 * out,
+  };
+});
+
+// The fox is a set of drawings of the same print. It lands on every note once
+// it has colour, and on its hat too, when the hat has a note of its own.
 export function Fox({
+  at,
   note,
   hat,
-  left,
-  top,
-  u,
+  floor,
   pins,
   beat,
   gone,
   still,
   reduced,
-  shift,
-}: {
-  note: number;
-  hat?: number;
-  left: number;
-  top: number;
-  u: number;
+  x,
+  y,
+  u,
+  dusty,
+}: NonNullable<Scene['fox']> & {
   pins: readonly number[];
-  beat: number;
+  beat: Beat;
   gone: boolean;
-  still: boolean;
+  still: boolean; // a scene that leaves, or reduced motion
   reduced: boolean;
-  shift: { translateY?: unknown; translateX?: unknown }[];
+  x: (value: number) => number;
+  y: (value: number) => number;
+  u: number;
+  dusty: ReactNode;
 }) {
   const painted = pins.includes(note);
-  const [step] = useState(() => new Animated.Value(0));
-  const [flight] = useState(() => new Animated.Value(0));
-  const dances = painted && !still && !gone;
-  const last = useRef(beat);
-  useEffect(() => {
-    if (last.current === beat) return;
-    last.current = beat;
-    if (!dances) return;
-    const move = run(
-      step,
-      beat % 2 ? 1 : -1,
-      210,
-      Easing.out(Easing.back(1.6)),
-    );
-    move.start();
-    return () => move.stop();
-  }, [beat, dances, step]);
-  useEffect(() => {
-    if (!painted || still) step.setValue(0);
-  }, [painted, still, step]);
-  const taken = hat !== undefined && gone;
-  useEffect(() => {
-    if (!taken) return void flight.setValue(0);
-    const move = run(flight, 1, reduced ? 0 : 2600, Easing.out(Easing.quad));
-    move.start();
-    return () => move.stop();
-  }, [taken, flight, reduced]);
-  const part = (
-    piece: Piece,
-    on: boolean,
-    by = 0,
-    origin = '50% 50%',
-    shadow = false,
-  ) => {
-    const { w, h, x, y } = art[piece];
-    return (
-      <Animated.View
-        style={[
-          styles.piece,
-          {
-            left: x * u,
-            top: y * u,
-            width: w * u,
-            height: h * u,
-            transformOrigin: origin,
-            transform: [{ rotate: degrees(step, by) }],
-          },
-        ]}
-      >
-        {shadow ? (
-          <Shadow piece={piece} lift={6 * u} />
-        ) : (
-          <Cut piece={piece} on={on} reduced={reduced} />
-        )}
-      </Animated.View>
-    );
-  };
-  const between = (values: number[]) =>
-    flight.interpolate({ inputRange: [0, 0.35, 1], outputRange: values });
-  // Changing sides passes by the middle, which is the top of a small hop.
-  const lift = painted && !still ? -16 * u : 0;
-  const hop = step.interpolate({
-    inputRange: [-1, 0, 1],
-    outputRange: [0, lift, 0],
-    extrapolate: 'clamp',
+  const covered = hat === undefined ? painted : pins.includes(hat);
+  const dances = painted && covered && !still && beat.count > 0;
+  const [first] = useState(beat.count);
+  const moves: Pose[] =
+    dances && beat.count > first
+      ? dance(beat.count % 2 ? 'd' : 'e', beat.next)
+      : ['fica-d'];
+  const clock = useDrawings(`${beat.count}`, moves.length, moves.length > 1);
+  // On the last page the hat is already gone. It does not leave twice.
+  const [landed] = useState(gone);
+  const wind = useDrawings(`${gone}`, flight.length, gone && !still && !landed);
+  const away = hat !== undefined && gone;
+  const settled = reduced || still || landed;
+  // Drawings out of this move stay loaded, but cost nothing.
+  const show = (pose: Pose, on: boolean) =>
+    !on || !moves.includes(pose)
+      ? 0
+      : moves.length === 1
+        ? 1
+        : clock.interpolate(
+            drawn(moves.map((move) => (move === pose ? 1 : 0))),
+          );
+  const up = clock.interpolate(drawn(moves.map((move) => -lift(move) * u)));
+  const spread = clock.interpolate(
+    drawn(moves.map((move) => 1 - lift(move) / 130)),
+  );
+  const place = (d: Drawing) => ({
+    left: d.x * u,
+    top: d.y * u,
+    width: d.w * u,
+    height: d.h * u,
   });
-  const place = { left, top, width: 397 * u, height: 480 * u };
+  // Opacity goes on the image itself: Android clips a faded view to its box.
+  const drawing = (key: string, d: Drawing, more?: object) => (
+    <Animated.Image
+      key={key}
+      source={d.source}
+      fadeDuration={0}
+      resizeMode="stretch"
+      style={[styles.piece, place(d), more]}
+    />
+  );
+  const last = flight[flight.length - 1];
+  const blown = (key: 'x' | 'y') =>
+    settled
+      ? last[key] * u
+      : wind.interpolate(drawn(flight.map((f) => f[key] * u)));
+  // For two drawings the hat still has the holes of the paw and the ear. Then
+  // it is clear of them and the whole hat takes over, so no paw disappears.
+  const torn = wind.interpolate(drawn([1, 1, 0]));
+  const whole = wind.interpolate(drawn([0, 0, 1]));
+  const flying = [{ translateX: blown('x') }, { translateY: blown('y') }];
+  const turns = drawn(flight.map((f) => f.turn));
+  const turning = settled
+    ? `${last.turn}deg`
+    : wind.interpolate({
+        ...turns,
+        outputRange: turns.outputRange.map((v) => `${v}deg`),
+      });
   return (
     <>
-      {/* The foot never leaves this spot, so its shadow does not turn. */}
-      <Animated.View
-        style={[styles.piece, place, { transform: shift as never }]}
-      >
-        <Spot x={240 * u} y={470 * u} w={200 * u} />
-      </Animated.View>
       <Animated.View
         style={[
           styles.piece,
-          place,
-          {
-            transformOrigin: '56% 98%',
-            transform: [
-              ...shift,
-              { translateY: hop },
-              { rotate: degrees(step, 5.5) },
-            ] as never,
-          },
+          { left: x(at[0] + sole[0] + 4), top: y(floor) },
+          { transform: [{ scaleX: spread }] },
         ]}
       >
-        {/* All shadows go under all parts, so the joints stay hidden. */}
-        {[true, false].map((shadow) => (
-          <Fragment key={`${shadow}`}>
-            {part('tail', painted, -13, '10% 9%', shadow)}
-            {part('paw', painted, 16, '88% 45%', shadow)}
-            {part(taken ? 'bare' : 'fox', painted, 0, undefined, shadow)}
-          </Fragment>
-        ))}
-        {hat !== undefined && !taken ? part('worn', pins.includes(hat)) : null}
-        {taken ? (
-          <Animated.View
-            style={[
-              styles.piece,
-              {
-                left: art.hat.x * u,
-                top: art.hat.y * u,
-                width: art.hat.w * u,
-                height: art.hat.h * u,
-                transform: [
-                  { translateX: between([0, -20 * u, -140 * u]) },
-                  { translateY: between([0, -120 * u, -205 * u]) },
-                  {
-                    rotate: flight.interpolate({
-                      inputRange: [0, 0.35, 1],
-                      outputRange: ['0deg', '12deg', '-28deg'],
-                    }),
-                  },
-                ],
-              },
-            ]}
-          >
-            <Shadow piece="hat" lift={6 * u} />
-            <Cut piece="hat" on reduced={reduced} />
-          </Animated.View>
-        ) : null}
+        <Spot x={0} y={0} w={170 * u} />
+      </Animated.View>
+      {dances ? dusty : null}
+      <Animated.View
+        testID="fox"
+        style={[
+          styles.piece,
+          { left: x(at[0]), top: y(at[1]), transform: [{ translateY: up }] },
+        ]}
+      >
+        {painted ? null : drawing('plain', fox.plain)}
+        {poses.map((pose) =>
+          drawing(pose, fox[pose], { opacity: show(pose, painted) }),
+        )}
+        {covered ? null : drawing('bare hat', hats.plain)}
+        {poses.map((pose) =>
+          drawing(`${pose} hat`, hats[pose], {
+            opacity: show(pose, covered && !away),
+          }),
+        )}
+        {away && !settled
+          ? drawing('torn', hats['fica-d'], {
+              opacity: torn,
+              transform: flying,
+            })
+          : null}
+        {hat === undefined
+          ? null
+          : drawing('loose', loose, {
+              opacity: !away ? 0 : settled ? 1 : whole,
+              transform: [...flying, { rotate: turning }],
+            })}
       </Animated.View>
     </>
   );
 }
 
-// A flat round shadow where a figure touches the ground.
+// Flat shadow of a foot on the ground: a disc seen almost from the side.
 export function Spot({ x, y, w }: { x: number; y: number; w: number }) {
   return (
     <View
@@ -194,18 +210,6 @@ export function Spot({ x, y, w }: { x: number; y: number; w: number }) {
         styles.spot,
         { left: x - w / 2, top: y - w / 2, width: w, borderRadius: w / 2 },
       ]}
-    />
-  );
-}
-
-// The shadow is the same cut-out in one flat tone, as paper over paper.
-export function Shadow({ piece, lift }: { piece: Piece; lift: number }) {
-  return (
-    <Image
-      source={art[piece].plain}
-      fadeDuration={0}
-      resizeMode="stretch"
-      style={[styles.image, styles.shadow, { left: lift * 0.7, top: lift }]}
     />
   );
 }
@@ -219,24 +223,42 @@ export function Cut({
   on: boolean;
   reduced: boolean;
 }) {
-  const { plain, painted } = art[piece];
   return (
-    <>
-      <Image
-        source={plain}
-        fadeDuration={0}
-        resizeMode="stretch"
-        style={styles.image}
-      />
+    <Pair on={on} reduced={reduced} {...art[piece]} style={styles.image} />
+  );
+}
+
+// Two images in the same place. The note fades the second one in.
+export function Pair({
+  plain,
+  painted,
+  tints,
+  on,
+  reduced,
+  style,
+}: {
+  plain: Drawing['source'];
+  painted: Drawing['source'];
+  tints?: [string, string];
+  on: boolean;
+  reduced: boolean;
+  style: StyleProp<ImageStyle>;
+}) {
+  const image = (source: Drawing['source'], tint?: string) => (
+    <Image
+      source={source}
+      fadeDuration={0}
+      resizeMode="stretch"
+      style={[styles.image, tint ? { tintColor: tint } : null]}
+    />
+  );
+  return (
+    <View style={style as object}>
+      {image(plain, tints?.[0])}
       <Fade on={on} reduced={reduced} style={styles.image}>
-        <Image
-          source={painted}
-          fadeDuration={0}
-          resizeMode="stretch"
-          style={styles.image}
-        />
+        {image(painted, tints?.[1])}
       </Fade>
-    </>
+    </View>
   );
 }
 
@@ -254,7 +276,11 @@ export function Fade({
   const [value] = useState(() => new Animated.Value(on ? 1 : 0));
   useEffect(() => {
     if (reduced) return value.setValue(on ? 1 : 0);
-    const move = run(value, on ? 1 : 0, 150);
+    const move = Animated.timing(value, {
+      toValue: on ? 1 : 0,
+      duration: 150,
+      useNativeDriver: native,
+    });
     move.start();
     return () => move.stop();
   }, [on, reduced, value]);
@@ -271,7 +297,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     aspectRatio: 1,
     backgroundColor: paint.shade,
-    opacity: 0.35,
+    opacity: 0.38,
     transform: [{ scaleY: 0.13 }],
   },
   image: {
@@ -281,5 +307,4 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  shadow: { tintColor: paint.shade, opacity: 0.3 },
 });

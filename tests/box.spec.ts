@@ -274,16 +274,19 @@ for (const motion of ['no-preference', 'reduce'] as const)
     await pilot.open();
     await pilot.start(0);
     const cuts = page.getByTestId('stage').locator('img');
-    const first = await cuts.count();
+    const iris = page.getByTestId('iris');
     while (pilot.box.stage === 'play' || pilot.box.stage === 'wait')
       await pilot.hit();
     await pilot.until((box) => box.level === 1);
     await page.clock.runFor(200);
+    // The old scene is still on top while the iris closes.
     const during = await cuts.count();
+    await expect(iris).toHaveCount(motion === 'reduce' ? 0 : 1);
     await page.clock.runFor(1000);
-    const second = await cuts.count();
-    expect(second).toBeGreaterThan(first);
-    expect(during).toBe(motion === 'reduce' ? second : first + second);
+    const after = await cuts.count();
+    await expect(iris).toHaveCount(0);
+    if (motion === 'reduce') expect(during).toBe(after);
+    else expect(during).toBeGreaterThan(after);
   });
 
 test('CAI-09 · início abre Caixa de Música e volta', async ({ page }) => {

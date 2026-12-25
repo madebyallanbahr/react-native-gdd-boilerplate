@@ -1,5 +1,5 @@
 {
-  "_uso": "Baixe cada arquivo como originais/<nome>.jpg, instale numpy, scipy, pillow e opencv-python-headless e rode python exportar.py ../../assets/game dentro desta pasta. A saída também traz medidas.json, com os tamanhos usados em src/components/box-art.ts. Ele não vai para o app.",
+  "_uso": "Baixe cada arquivo como originais/<nome>.jpg, instale numpy, scipy, pillow e opencv-python-headless e rode python exportar.py ../../assets/game dentro desta pasta. A saída também traz arquivos medidas-*.json, com os tamanhos usados em src/components/box-scenes.ts. Ele não vai para o app.",
   "obras": {
     "goyu": {
       "obra": "Goyu: Tabibito Ryujo (série Cinquenta e Três Estações da Tokaido), c. 1833–34",
@@ -10,18 +10,7 @@
       "licenca": "CC0-1.0",
       "licencaUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
       "sha256": "61f7efd7c0d02b762d7aa65ee7ec83604b93960d72c8a03d900cdfa287d1de5b",
-      "conferencia": "PENDENTE: a API oficial do museu marca domínio público, mas a página da ficha recusou o acesso (429). O dono precisa abrir o link antes da versão final."
-    },
-    "narumi": {
-      "obra": "Narumi, Meibutsu Arimatsu Shibori (mesma série), c. 1833–34",
-      "autor": "Utagawa Hiroshige",
-      "acervo": "The Metropolitan Museum of Art, JP1475",
-      "ficha": "https://www.metmuseum.org/art/collection/search/55560",
-      "arquivo": "https://images.metmuseum.org/CRDImages/as/original/DP122236.jpg",
-      "licenca": "CC0-1.0",
-      "licencaUrl": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-      "sha256": "481fa795ba3823092edd5950750f322d91bacdaab97a931fdb7172d3f6f02275",
-      "conferencia": "PENDENTE: mesmo caso de goyu."
+      "conferencia": "Conferido pelo dono na página oficial em 2026-12-25: Public Domain, Open Access. https://www.metmuseum.org/art/collection/search/36957"
     },
     "yokkaichi": {
       "obra": "Yokkaichi: View of the Mie River (mesma série), c. 1833–34",
@@ -43,6 +32,28 @@
       "licenca": "CC0-1.0",
       "licencaUrl": "https://www.clevelandart.org/open-access",
       "sha256": "f033494a8b8d74e16ccf583ea9ed6f78d26c1a0e5db4afae79b613a735221247",
+      "conferencia": "CC0 no registro oficial da obra em 2026-12-25."
+    },
+    "seki": {
+      "obra": "Seki (The Fifty-Three Stations of the Tokaido)",
+      "autor": "Utagawa Hiroshige",
+      "acervo": "Cleveland Museum of Art, 1930.186",
+      "ficha": "https://clevelandart.org/art/1930.186",
+      "arquivo": "https://openaccess-cdn.clevelandart.org/1930.186/1930.186_print.jpg",
+      "licenca": "CC0-1.0",
+      "licencaUrl": "https://www.clevelandart.org/open-access",
+      "sha256": "c331e62197e082662aa652a224c6fe1096bd7d8bd826f82b6e32455e331e6797",
+      "conferencia": "CC0 no registro oficial da obra em 2026-12-25."
+    },
+    "numazu": {
+      "obra": "Numazu (The Fifty-Three Stations of the Tokaido), c. 1850",
+      "autor": "Utagawa Hiroshige",
+      "acervo": "Cleveland Museum of Art, 1985.236",
+      "ficha": "https://clevelandart.org/art/1985.236",
+      "arquivo": "https://openaccess-cdn.clevelandart.org/1985.236/1985.236_print.jpg",
+      "licenca": "CC0-1.0",
+      "licencaUrl": "https://www.clevelandart.org/open-access",
+      "sha256": "2344cc69897ab6d959222673401d9e29fdbf4a65f64eb85d7b8a3dd31b9690a9",
       "conferencia": "CC0 no registro oficial da obra em 2026-12-25."
     }
   }
