@@ -1,25 +1,29 @@
 # Arte mobile
 
-Descreva no GDD função, silhueta, câmera, tamanho em tela, paleta, estados e uso de transparência. Para cada referência registre autor, URL original, data, licença e prova de permissão. Separe inspiração de material incorporado. Prefira autoria própria. Para CC BY mantenha crédito, link da licença e alterações também nos créditos distribuídos em assets/CREDITS.md. Bloqueie direitos desconhecidos.
+Este documento cobre formato, manifesto e custo. O que pode ser arte final e como ela é aprovada está em [QUALITY](QUALITY.md).
+
+Descreva no GDD função, silhueta, câmera, tamanho em tela, paleta, estados e uso de transparência. Para cada referência registre autor, URL original, data, licença e prova de permissão. Separe inspiração de material incorporado. Para CC BY mantenha crédito, link da licença e alterações também nos créditos distribuídos em assets/CREDITS.md. Bloqueie direitos desconhecidos.
 
 1. Guarde fontes editáveis fora do pacote. Para protótipos offline, `pnpm run assets:generate` recria apenas os exemplos beacon em assets/game com PNGJS e a API glTF Transform. O aplicativo não carrega esses exemplos automaticamente.
-2. Opcionalmente, com Blender instalado execute `blender --background --factory-startup --python-exit-code 1 --python scripts/blender.py`. A API bpy cria uma esfera em build/orb.glb sem rede. Confira pivô, normais, escala em metros e orientação no visualizador. Copie o resultado aprovado para assets/game e acrescente a entrada no manifesto com `provenance.kind` generated, `tool` scripts/blender.py e direitos reais.
+2. Opcionalmente, com Blender instalado execute `blender --background --factory-startup --python-exit-code 1 --python scripts/blender.py`. A API bpy cria uma esfera em build/orb.glb sem rede. Confira pivô, normais, escala em metros e orientação no visualizador. Copie o resultado aprovado para assets/game e acrescente a entrada no manifesto com `stage` prototype, `provenance.kind` generated, `tool` scripts/blender.py e direitos reais.
 3. Para sprites, exporte PNG RGBA, recorte margens e teste em 1x e 3x. Para modelos, aplique transformações, simplifique malha e exporte GLB autônomo sem texturas neste perfil. Rode `pnpm run assets:check`. O limite por arquivo é 1 MiB, PNG até 1024 por eixo, GLB validado por Khronos e até 10 mil triângulos. Verifique manualmente leitura, transparência e custo de GPU. A lista de licenças não comprova titularidade.
 
 ## Manifesto
 
-assets/game/manifest.json tem `scenes`, com orçamento por cena, e `assets`, com uma entrada por arquivo. O validador rejeita arquivo fora do manifesto, entrada sem arquivo e qualquer campo abaixo ausente ou com valor como desconhecido.
+assets/game/manifest.json tem `scenes`, com orçamento por cena, `assets`, com uma entrada por arquivo da pasta, e `app`, com uma entrada por imagem usada em app.json. Em `app`, `file` é o caminho desde a raiz e não há `scene`. O validador rejeita arquivo fora do manifesto, entrada sem arquivo e qualquer campo abaixo ausente ou com valor como desconhecido.
 
 | Campo | Regra |
 | --- | --- |
 | file | kebab-case .png, .glb ou .wav |
 | scene | chave existente em `scenes` |
+| stage | `prototype` ou `final`. `generated` nunca é final |
 | author | pessoa ou organização titular |
 | license | MIT, CC0-1.0 ou CC-BY-4.0 |
 | provenance.date | data ISO da criação ou obtenção |
 | provenance.kind `generated` | `tool` aponta um gerador versionado, como scripts/generate.mjs |
 | provenance.kind `original` | `source` aponta arquivo editável no repositório ou URL https privada do estúdio |
-| provenance.kind `external` | `url` e `licenseUrl` https e `sha256` do arquivo obtido. Se o arquivo mudou, `changes` descreve a alteração |
+| provenance.kind `external` | `url` e `licenseUrl` https e `sha256` do arquivo obtido. Se o arquivo mudou, `changes` descreve a alteração. Para ser final, `checked` traz `by` e `date` de quem conferiu a licença da peça |
+| provenance.kind `ai` | `tool` diz a ferramenta. Para ser final, `exception` traz `by`, `date` e `link` da aprovação do dono |
 | attribution e changes | obrigatórios em CC-BY-4.0. `attribution` contém o autor e é repetido em assets/CREDITS.md com o link da licença |
 
 Licenças NC, ND, SA, GPL e desconhecidas ficam bloqueadas. Para adicionar outra licença altere `licenses` em scripts/assets.mjs na mesma mudança OpenSpec, com justificativa.
@@ -37,6 +41,8 @@ O validador lê app.json e aplica as regras do guia de ícones e splash do Expo 
 - `android.adaptiveIcon`: foreground e monochrome quadrados com pelo menos 432 px (108 dp em xxxhdpi), com transparência e conteúdo dentro dos 72 dp centrais. O background opaco tem as dimensões do foreground.
 - Splash do plugin expo-splash-screen, inclusive `dark`: fundo transparente e largura de pelo menos 3 × `imageWidth`.
 - `web.favicon`: quadrado com pelo menos 48 px.
+
+As imagens atuais são as do template padrão do Expo, sob MIT, e estão como `prototype`. O símbolo do Expo é marca de terceiro. Troque todas antes de marcar um jogo como produção.
 
 ## Carregar e descartar modelos
 

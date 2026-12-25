@@ -2,6 +2,10 @@
 
 Read the exact versioned docs at https://docs.expo.dev/versions/v58.0.0/ before writing any code.
 
+## Padrão de qualidade
+
+Todo jogo, atual ou futuro, usa assets refinados e level design limpo, moderno e conciso. Nada com cara de AI slop. Antes de propor, criar ou revisar algo visível, leia [docs/QUALITY.md](docs/QUALITY.md), a única fonte de critérios, origem e portões. Só o dono aprova um portão. CI verde não aprova arte.
+
 ## Jogos mobile
 
 Leia docs/SPEC.md antes de alterar comportamento. Para features novas use a skill local grill-me e depois game-change. Para arte use game-art. Os arquivos em .agents/skills são canônicos. Claude lê os mesmos por links em .claude/skills. Em clientes sem descoberta automática leia o SKILL.md diretamente.

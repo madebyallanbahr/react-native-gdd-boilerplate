@@ -11,6 +11,8 @@ Este arquivo guarda ordem e critério de saída. O estado de cada tarefa vive no
 | 5 | Validação em aparelho e primeiro beta | Em andamento em [add-device-validation](../openspec/changes/add-device-validation/tasks.md) |
 | 6 | Um jogo original pequeno feito com o template | Em andamento em [add-orbit](../openspec/changes/add-orbit/tasks.md) |
 
+Todo jogo novo passa pelos portões de [QUALITY](QUALITY.md). Sinal e Órbita são exemplos técnicos.
+
 ## Fase 5
 
 A CI cobre texto a cerca de 200% nos dois sistemas e contraste na web. Uma pessoa com aparelhos cobre o restante pelo [roteiro](DEVICES.md). Contas, assinatura e ambientes seguem [DELIVERY](DELIVERY.md) e pertencem ao dono do produto.

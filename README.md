@@ -20,7 +20,7 @@ pnpm run test:web
 pnpm run test:native
 ```
 
-Comece por [produto](docs/PRD.md), [design](docs/GDD.md), [fluxo OpenSpec](docs/SPEC.md), [tarefas](docs/TASKS.md) e [fases](docs/ROADMAP.md). Consulte [agentes](AGENTS.md), [arte e licenças](docs/ART.md), [QA e smoke real](docs/QA.md) e [fontes](docs/SOURCES.md). Use [modelos](docs/templates) ao iniciar outro jogo.
+Comece por [produto](docs/PRD.md), [design](docs/GDD.md), [fluxo OpenSpec](docs/SPEC.md), [tarefas](docs/TASKS.md) e [fases](docs/ROADMAP.md). Consulte [agentes](AGENTS.md), [padrão de qualidade](docs/QUALITY.md), [arte e licenças](docs/ART.md), [QA e smoke real](docs/QA.md) e [fontes](docs/SOURCES.md). Use [modelos](docs/templates) ao iniciar outro jogo.
 
 ## Entrega
 

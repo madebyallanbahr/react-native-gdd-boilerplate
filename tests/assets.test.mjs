@@ -29,6 +29,7 @@ const scenes = { menu: { bytes: 1000, memory: 5000 } };
 const generated = {
   file: 'orb.png',
   scene: 'menu',
+  stage: 'prototype',
   author: 'Ana',
   license: 'MIT',
   provenance: {
@@ -88,7 +89,7 @@ test('ART-01 procedência verificável e direitos', () => {
   );
   fails(
     { ...generated, provenance: { kind: 'achado', date: '2026-12-20' } },
-    /generated, original ou external/,
+    /generated, original, external ou ai/,
   );
   fails(
     {
