@@ -11,6 +11,9 @@ const vocabulary = {
     'minimalist|minimalista',
     'premium',
     'cartoon|cartum',
+    'low poly|lowpoly|poligonal|baixo poligono|poucos poligonos',
+    'cel shading|cel shaded|toon|sombreado cartum|sombreamento cartum',
+    'monochrome|monocromatico|monocromatica',
     'futuristic|futurista',
     'retro',
     'relaxing|relaxante',
@@ -29,6 +32,8 @@ const vocabulary = {
     'purple|roxo',
     'pastel|pasteis',
     'cyan|ciano',
+    'yellow|amarelo|amarela',
+    'teal|turquesa|turquoise',
   ],
   material: [
     'dark wood|madeira escura',
@@ -44,6 +49,9 @@ const vocabulary = {
     'glow|brilho',
     'outline|contorno',
     'chains|correntes',
+    'flat shading|facetado|facetada|faceted',
+    'fog|nevoa|neblina',
+    'depth of field|desfoque de fundo',
     'rounded shapes|formas arredondadas',
   ],
 };

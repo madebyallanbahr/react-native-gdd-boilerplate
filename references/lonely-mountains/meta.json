@@ -1,0 +1,23 @@
+{
+  "title": "Lonely Mountains: Downhill",
+  "type": "gameplay",
+  "tags": [
+    "gameplay",
+    "game",
+    "3d",
+    "montanha",
+    "bicicleta",
+    "corrida",
+    "pedra"
+  ],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["green"],
+    "material": ["stone"],
+    "detail": ["flat shading", "depth of field"]
+  },
+  "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/711540/ss_ef1b736412dd901b736bc56dbf1b5da902d540c1.600x338.jpg?t=1765990642",
+  "date": "2026-12-26",
+  "rights": "Steam · Megagon Industries. Apenas consulta. Direitos da imagem não verificados, sem autorização de reprodução.",
+  "assets": []
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Kenney · Nature Kit",
+  "type": "asset-3d",
+  "tags": [
+    "asset",
+    "3d",
+    "model",
+    "modelo",
+    "cc0",
+    "natureza",
+    "árvore",
+    "pedra",
+    "terreno",
+    "rio"
+  ],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["teal", "orange"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://kenney.nl/assets/nature-kit",
+  "date": "2026-12-26",
+  "rights": "CC0 declarado na página do pacote em 26/12/2026. Conferir o arquivo de licença ao baixar. Nenhum arquivo copiado.",
+  "assets": []
+}

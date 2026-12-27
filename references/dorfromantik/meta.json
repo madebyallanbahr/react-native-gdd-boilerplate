@@ -1,0 +1,29 @@
+{
+  "title": "Dorfromantik",
+  "type": "gameplay",
+  "tags": [
+    "gameplay",
+    "game",
+    "3d",
+    "tabuleiro",
+    "peças",
+    "floresta",
+    "puzzle"
+  ],
+  "direction": {
+    "style": [
+      "low poly"
+    ],
+    "color": [
+      "pink",
+      "green"
+    ],
+    "detail": [
+      "flat shading"
+    ]
+  },
+  "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/ss_a49e5fcc5301e8a05a1da7ce233a5377cf680e98.600x338.jpg?t=1786951108",
+  "date": "2026-12-26",
+  "rights": "Steam · Toukana Interactive. Apenas consulta. Direitos da imagem não verificados, sem autorização de reprodução.",
+  "assets": []
+}

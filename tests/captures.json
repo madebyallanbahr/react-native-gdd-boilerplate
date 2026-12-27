@@ -1,0 +1,14 @@
+{
+  "signal": { "see": "route", "sizes": ["small", "phone", "tablet"] },
+  "orbit-menu": {
+    "path": "/orbita",
+    "see": "start",
+    "sizes": ["small", "phone"]
+  },
+  "orbit-play": { "path": "/orbita", "tap": ["start"], "see": "release" },
+  "orbit-pause": {
+    "path": "/orbita",
+    "tap": ["start", "pause"],
+    "see": "continue"
+  }
+}

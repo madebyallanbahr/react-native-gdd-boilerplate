@@ -8,7 +8,23 @@ Todo jogo, atual ou futuro, usa assets refinados e level design limpo, moderno e
 
 ## Jogos mobile
 
-Leia docs/SPEC.md antes de alterar comportamento. Para features novas use a skill local grill-me e depois game-change. Para arte use game-art. Os arquivos em .agents/skills são canônicos. Claude lê os mesmos por links em .claude/skills. Em clientes sem descoberta automática leia o SKILL.md diretamente.
+Leia docs/SPEC.md antes de alterar comportamento. Para features novas use a skill local grill-me e depois game-change. Os arquivos em .agents/skills são canônicos. Claude lê os mesmos por links em .claude/skills. Em clientes sem descoberta automática leia o SKILL.md diretamente.
+
+Leia a skill do assunto antes de começar, não depois do problema:
+
+| Trabalho | Skill |
+| --- | --- |
+| Decidir uma feature | grill-me |
+| Planejar, implementar e arquivar | game-change |
+| Fase, mapa, cenário e câmera | game-level |
+| Origem, licença e registro de arte | game-art |
+| Modelo 3D, personagem e textura | game-modeling |
+| Luz, reflexo, desempenho e nível gráfico | game-rendering |
+| Contorno, cartum, facetado, brilho, sumir e faísca | game-effects |
+| Música, ambiente, efeito, voz e vibração | game-audio |
+| Gesto, tutorial, menu, diálogo e gravação | game-interaction |
+| Revisar captura | design-critique |
+| Capturar, abrir no celular e ouvir o dono | game-playtest |
 
 Os revisores em .claude/agents são consultivos e somente leitura. Quando a delegação estiver autorizada, forneça a cada um o ID e as entradas descritas no arquivo. Produto e design revisam antes do delta, engenharia, UX e arte antes da integração, QA antes do arquivo. Sem subagentes, aplique os mesmos critérios localmente. O responsável pela mudança integra os resultados e executa os testes.
 

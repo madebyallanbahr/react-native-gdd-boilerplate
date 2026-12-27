@@ -39,4 +39,8 @@ A tentativa ao vivo de research com GhostChess recebeu HTTP 403 por limite anôn
 
 ## Revisão visual
 
+`pnpm run capture` abre os estados de tests/captures.json em cada tamanho e monta build/captures/sheet.png, em cor e em cinza a cerca de um terço. Use `gone` para esperar a abertura sair da frente. `pnpm run phone` confere o túnel do `pnpm start` e abre o QR.
+
+Em 26/12/2026, PRO-05 e PRO-06: os seis efeitos foram vistos em um pote e em uma caixa de correio low poly, no Chromium com SwiftShader. Contorno dobra as chamadas da peça (2 para 4 e 3 para 6), faísca soma uma e os demais não somam. O cenário low poly gravado tem 1.010 triângulos e uma chamada. Falta ver em aparelho e medir quadro, memória e calor.
+
 CI verde não aprova arte. Guarde capturas reais por estado e plataforma, aplique design-critique e registre o parecer Q1 a Q7 de [QUALITY](QUALITY.md) na mudança do jogo.

@@ -226,6 +226,26 @@ test('REF-04 directions, evidence, gaps and strict filters', (t) => {
     assert.deepEqual(brief(pt).results, brief(en).results);
   }
 });
+test('PRO-06 repertório low poly, contorno e acervos CC0', (t) => {
+  const run = lab(t, true);
+  const ids = (q, type) =>
+    run(['brief', '--offline', '--type', type, q]).results.map((r) => r.id);
+  for (const [pt, en, type, ...first] of [
+    ['ilha low poly', 'low poly island', 'gameplay', 'alba', 'islanders'],
+    ['low poly névoa', 'low poly fog', 'gameplay', 'grow-home'],
+    ['jogo mobile low poly', 'low poly mobile game', 'gameplay', 'lumberjack'],
+    ['contorno toon', 'cel shading outline', 'gameplay', 'okami', 'sable'],
+    ['masmorra', 'dungeon', 'asset-3d', 'kenney-dungeon'],
+    ['animais low poly', 'low poly animals', 'asset-3d', 'quaternius-animals'],
+  ]) {
+    assert.deepEqual(ids(pt, type).slice(0, first.length), first, pt);
+    assert.deepEqual(ids(en, type), ids(pt, type), en);
+  }
+  // Only what was read on the page of the pack can be called CC0.
+  for (const row of run(['index', '--type', 'asset-3d']))
+    if (/^(kenney|quaternius)/.test(row.id))
+      assert.match(row.rights, /^CC0 declarado na página/);
+});
 test('REF-04 add and index validate structured evidence', (t) => {
   const run = lab(t);
   run(

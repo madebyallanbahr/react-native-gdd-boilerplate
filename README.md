@@ -22,6 +22,18 @@ pnpm run test:native
 
 Comece por [produto](docs/PRD.md), [design](docs/GDD.md), [fluxo OpenSpec](docs/SPEC.md), [tarefas](docs/TASKS.md) e [fases](docs/ROADMAP.md). Consulte [agentes](AGENTS.md), [padrão de qualidade](docs/QUALITY.md), [arte e licenças](docs/ART.md), [QA e smoke real](docs/QA.md) e [fontes](docs/SOURCES.md). Use [modelos](docs/templates) ao iniciar outro jogo.
 
+## Produzir um jogo
+
+As skills em [.agents/skills](.agents/skills) cobrem o caminho inteiro. Peça pelo assunto ou siga a ordem:
+
+1. grill-me e [GDD](docs/templates/GDD.md): ideia, câmera, tabela de gestos e tabela de som.
+2. game-level: planta e bloco cinza jogável.
+3. game-modeling, game-rendering e game-effects: uma peça e um cenário finais, com luz gravada, contorno no que se toca e níveis gráficos.
+4. game-interaction e game-audio: gesto, tutorial, menu, música e efeito na mesma fatia.
+5. game-playtest: `pnpm run capture`, `pnpm start` e `pnpm run phone`. O dono joga e responde uma pergunta.
+
+As ferramentas de arte e som estão em [ART](docs/ART.md).
+
 ## Entrega
 
 Consulte o [bootstrap e a auditoria de entrega](docs/DELIVERY.md).

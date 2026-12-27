@@ -1,0 +1,14 @@
+{
+  "title": "A Short Hike",
+  "type": "gameplay",
+  "tags": ["gameplay", "game", "3d", "floresta", "exploração", "cabana"],
+  "direction": {
+    "style": ["low poly", "cozy relaxing"],
+    "color": ["orange", "green"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_f2123fea859e299736a3e99d130238c784d53e75.600x338.jpg?t=1797389488",
+  "date": "2026-12-26",
+  "rights": "Steam · adamgryu. Apenas consulta. Direitos da imagem não verificados, sem autorização de reprodução.",
+  "assets": []
+}

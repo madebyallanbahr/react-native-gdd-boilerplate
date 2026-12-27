@@ -19,4 +19,6 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 
 [ORB-01 a ORB-05](../openspec/changes/add-orbit/specs/orbit/spec.md) definem Órbita para P3 e G3. [ART-05](../openspec/changes/add-orbit/specs/art-pipeline/spec.md) estende direitos e orçamento a efeitos sonoros.
 
+[PRO-01 a PRO-06](../openspec/changes/add-production-playbook/specs/production-playbook/spec.md) definem skills de produção, ferramentas de arte e som, captura, níveis gráficos, efeitos e repertório low poly para P4.
+
 [QUA-01 a QUA-04](../openspec/changes/add-quality-gates/specs/quality-gates/spec.md) definem critérios visuais, origem, portões e bloqueio de produção para P4.

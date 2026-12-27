@@ -46,3 +46,26 @@ Inspeção das miniaturas oficiais de 600 × 338 da galeria Steam para PC. Cada 
 | [Townscaper](https://store.steampowered.com/app/1291340/) | [Cozy relaxante](../references/island-town/note.md) pelo agrupamento de casas sobre água calma |
 
 A [pausa do GhostChess](https://github.com/IanNorris/GhostChess/blob/5551995882633400600f06bfcd959056aa48eee3/screenshots/07-pause-menu.png) mostra Resume verde. O coletor só associa essa cor ao nome e blob inspecionados. Outro conteúdo exige nova análise.
+
+## PRO-06 · Low poly, cartum e contorno em 26/12/2026
+
+Inspeção das galerias oficiais em 600 × 338 na Steam, das oito capturas do Lumberjack no Google Play e das prévias dos pacotes 3D. Somente links e análise própria no repositório.
+
+| Galeria | Indício usado |
+| --- | --- |
+| [A Short Hike](https://store.steampowered.com/app/1055540/) | [Low poly com bordas em pixel e paleta de outono](../references/short-hike/note.md) |
+| [Dorfromantik](https://store.steampowered.com/app/1455840/) | [Peças facetadas sobre fundo liso e vazios que mostram onde jogar](../references/dorfromantik/note.md) |
+| [ISLANDERS](https://store.steampowered.com/app/1046030/) | [Ilha facetada, poucas matizes e margem clara](../references/islanders/note.md) |
+| [Alba](https://store.steampowered.com/app/1337010/) | [Cor chapada e um vermelho só para a personagem](../references/alba/note.md) |
+| [Lonely Mountains: Downhill](https://store.steampowered.com/app/711540/) | [Faces grandes e desfoque de fundo](../references/lonely-mountains/note.md) |
+| [Grow Home](https://store.steampowered.com/app/323320/) | [Névoa que separa os planos](../references/grow-home/note.md) |
+| [SUPERHOT](https://store.steampowered.com/app/322500/) | [Três cores com função](../references/superhot/note.md) |
+| [Monument Valley](https://store.steampowered.com/app/1927720/) | [Três tons por matiz e degradê](../references/monument-valley/note.md) |
+| [Sable](https://store.steampowered.com/app/757310/) | [Linha fina e cor chapada](../references/sable/note.md) |
+| [Okami HD](https://store.steampowered.com/app/587620/) | [Contorno de pincel](../references/okami/note.md) |
+| [Return of the Obra Dinn](https://store.steampowered.com/app/653530/) | [Dois tons e arestas claras](../references/obra-dinn/note.md) |
+| [Tiny Glade](https://store.steampowered.com/app/2198150/) | [Alças no próprio cenário](../references/tiny-glade/note.md) |
+| [Overcooked! 2](https://store.steampowered.com/app/728880/) | [Volumes arredondados e faísca em estrela](../references/overcooked/note.md) |
+| [Lumberjack - Chop Wood](https://play.google.com/store/apps/details?id=com.dobrogames.lumberjack) | [Boneco no anel, área tracejada e barra única](../references/lumberjack/note.md) |
+
+Pacotes com CC0 declarado na página: Kenney [Nature](https://kenney.nl/assets/nature-kit), [Furniture](https://kenney.nl/assets/furniture-kit), [City Suburban](https://kenney.nl/assets/city-kit-suburban) e [Mini Dungeon](https://kenney.nl/assets/mini-dungeon); Quaternius [Ultimate Nature](https://quaternius.com/packs/ultimatenature.html) e [Animated Animals](https://quaternius.com/packs/ultimateanimatedanimals.html). Só a prévia foi vista. Geometria, escala e animação não foram conferidas.

@@ -1,0 +1,23 @@
+{
+  "title": "Kenney · Mini Dungeon",
+  "type": "asset-3d",
+  "tags": [
+    "asset",
+    "3d",
+    "model",
+    "modelo",
+    "cc0",
+    "masmorra",
+    "dungeon",
+    "mapa"
+  ],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["purple", "orange"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://kenney.nl/assets/mini-dungeon",
+  "date": "2026-12-26",
+  "rights": "CC0 declarado na página do pacote em 26/12/2026. Conferir o arquivo de licença ao baixar. Nenhum arquivo copiado.",
+  "assets": []
+}

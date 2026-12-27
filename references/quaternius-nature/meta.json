@@ -1,0 +1,26 @@
+{
+  "title": "Quaternius · Ultimate Nature",
+  "type": "asset-3d",
+  "tags": [
+    "asset",
+    "3d",
+    "model",
+    "modelo",
+    "cc0",
+    "natureza",
+    "árvore",
+    "pedra",
+    "floresta",
+    "neve",
+    "outono"
+  ],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["green", "orange", "white"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://quaternius.com/packs/ultimatenature.html",
+  "date": "2026-12-26",
+  "rights": "CC0 declarado na página do pacote em 26/12/2026. Conferir o arquivo de licença ao baixar. Nenhum arquivo copiado.",
+  "assets": []
+}

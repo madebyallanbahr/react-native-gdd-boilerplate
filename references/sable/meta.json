@@ -1,0 +1,13 @@
+{
+  "title": "Sable",
+  "type": "gameplay",
+  "tags": ["gameplay", "game", "3d", "deserto", "exploração", "personagem"],
+  "direction": {
+    "style": ["cel shading"],
+    "detail": ["outline", "fog"]
+  },
+  "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/ss_f7cf5d40340dfcfc534daff63be314fdbb9e6817.600x338.jpg?t=1792068075",
+  "date": "2026-12-26",
+  "rights": "Steam · Shedworks. Apenas consulta. Direitos da imagem não verificados, sem autorização de reprodução.",
+  "assets": []
+}

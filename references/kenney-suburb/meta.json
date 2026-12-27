@@ -1,0 +1,14 @@
+{
+  "title": "Kenney · City Kit Suburban",
+  "type": "asset-3d",
+  "tags": ["asset", "3d", "model", "modelo", "cc0", "cidade", "casa", "rua"],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["green", "white"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://kenney.nl/assets/city-kit-suburban",
+  "date": "2026-12-26",
+  "rights": "CC0 declarado na página do pacote em 26/12/2026. Conferir o arquivo de licença ao baixar. Nenhum arquivo copiado.",
+  "assets": []
+}

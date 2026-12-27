@@ -1,0 +1,26 @@
+{
+  "title": "Kenney · Furniture Kit",
+  "type": "asset-3d",
+  "tags": [
+    "asset",
+    "3d",
+    "model",
+    "modelo",
+    "cc0",
+    "móvel",
+    "furniture",
+    "cozinha",
+    "interior",
+    "casa"
+  ],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["white", "red"],
+    "material": ["wood"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://kenney.nl/assets/furniture-kit",
+  "date": "2026-12-26",
+  "rights": "CC0 declarado na página do pacote em 26/12/2026. Conferir o arquivo de licença ao baixar. Nenhum arquivo copiado.",
+  "assets": []
+}

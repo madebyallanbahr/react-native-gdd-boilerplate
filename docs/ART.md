@@ -8,13 +8,37 @@ Descreva no GDD função, silhueta, câmera, tamanho em tela, paleta, estados e 
 2. Opcionalmente, com Blender instalado execute `blender --background --factory-startup --python-exit-code 1 --python scripts/blender.py`. A API bpy cria uma esfera em build/orb.glb sem rede. Confira pivô, normais, escala em metros e orientação no visualizador. Copie o resultado aprovado para assets/game e acrescente a entrada no manifesto com `stage` prototype, `provenance.kind` generated, `tool` scripts/blender.py e direitos reais.
 3. Para sprites, exporte PNG RGBA, recorte margens e teste em 1x e 3x. Para modelos, aplique transformações, simplifique malha e exporte GLB autônomo sem texturas neste perfil. Rode `pnpm run assets:check`. O limite por arquivo é 1 MiB, PNG até 1024 por eixo, GLB validado por Khronos e até 10 mil triângulos. Verifique manualmente leitura, transparência e custo de GPU. A lista de licenças não comprova titularidade.
 
+## Ferramentas
+
+| Comando | Faz |
+| --- | --- |
+| `node scripts/art/fetch.mjs texture <id>` | Baixa textura ou modelo CC0 do Poly Haven para build/sources, confere e guarda tamanho real e origem |
+| `python scripts/art/example.py <passo> <saida>` | Cena de exemplo do início ao fim, feita com scripts/art/kit.py. Copie para começar um jogo |
+| `python scripts/art/example_low.py <passo> <saida>` | O mesmo caminho em low poly, feito com scripts/art/low.py |
+| `python scripts/art/pack.py <gravados> <destino>` | Traz cada textura para até 1 MiB |
+| `node scripts/art/light.mjs <around.png> <luz.png>` | Transforma a foto do entorno em reflexos prontos |
+| `node scripts/art/view.mjs <glb> <png> <saida> [luz]` | Mostra o modelo como o jogo desenha, com custo |
+| `python scripts/art/example_sound.py <saida>` | Um som de cada tipo, feito com scripts/art/tone.py |
+
+O Blender entra como módulo do Python, sem instalar o programa. Fora do repositório:
+
+```sh
+uv venv --python 3.13 ~/.venvs/art
+uv pip install --python ~/.venvs/art/bin/python bpy==5.3.1 pillow numpy scipy lameenc \
+  --extra-index-url https://download.blender.org/pypi/
+```
+
+São algumas centenas de MB, usados só na produção de arte. O aplicativo e a CI não precisam disso. build/ não é versionado: registre no script o id de cada fonte baixada, para que outra pessoa refaça tudo.
+
+O que essas ferramentas produzem é `prototype`.
+
 ## Manifesto
 
 assets/game/manifest.json tem `scenes`, com orçamento por cena, `assets`, com uma entrada por arquivo da pasta, e `app`, com uma entrada por imagem usada em app.json. Em `app`, `file` é o caminho desde a raiz e não há `scene`. O validador rejeita arquivo fora do manifesto, entrada sem arquivo e qualquer campo abaixo ausente ou com valor como desconhecido.
 
 | Campo | Regra |
 | --- | --- |
-| file | kebab-case .png, .glb ou .wav |
+| file | kebab-case .png, .glb, .wav ou .mp3 |
 | scene | chave existente em `scenes` |
 | stage | `prototype` ou `final`. `generated` nunca é final |
 | author | pessoa ou organização titular |
@@ -30,7 +54,7 @@ Licenças NC, ND, SA, GPL e desconhecidas ficam bloqueadas. Para adicionar outra
 
 ## Orçamento por cena
 
-Cada cena declara `bytes`, a soma em disco, e `memory`, a memória estimada. O PNG conta largura × altura × 4 bytes RGBA decodificados, de modo que 1024² ocupa 4 MiB. O GLB conta os buffers de vértices e índices. O WAV conta as amostras e deve ser PCM de 16 bits com até 3 segundos. Para música use um formato comprimido e defina a regra em uma mudança própria. Mipmaps, atlas e cópias de GPU não entram e exigem perfil em aparelho conforme docs/QA.md. `node scripts/assets.mjs --markdown` gera a tabela publicada no resumo da CI.
+Cada cena declara `bytes`, a soma em disco, e `memory`, a memória estimada. O PNG conta largura × altura × 4 bytes RGBA decodificados, de modo que 1024² ocupa 4 MiB. O GLB conta os buffers de vértices e índices. O WAV conta as amostras e deve ser PCM de 16 bits com até 3 segundos e média de -26 dB ou mais, porque abaixo disso o efeito some no celular. Trilha e som ambiente usam MP3 MPEG-1 Layer III sem etiquetas, de 10 a 90 segundos e até 1 MiB, e contam o próprio tamanho, porque são decodificados enquanto tocam. Mipmaps, atlas e cópias de GPU não entram e exigem perfil em aparelho conforme docs/QA.md. `node scripts/assets.mjs --markdown` gera a tabela publicada no resumo da CI.
 
 ## Ícones e splash
 
