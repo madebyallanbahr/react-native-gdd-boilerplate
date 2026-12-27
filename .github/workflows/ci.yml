@@ -11,7 +11,32 @@ on:
     branches: [main]
 permissions:
   contents: read
+# A new push to the same pull request stops the outdated run. main never stops.
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.app.outputs.app }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: app
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          app=true
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            git diff --no-renames --name-only -z "$BASE...HEAD" > "$RUNNER_TEMP/files"
+            app=$(node scripts/changes.mjs < "$RUNNER_TEMP/files")
+          fi
+          echo "app=$app" | tee -a "$GITHUB_OUTPUT"
+          echo "Smoke nativo: $app" >> "$GITHUB_STEP_SUMMARY"
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -55,6 +80,8 @@ jobs:
       - if: matrix.suite == 'bundles'
         run: pnpm run test:native
   smoke:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
     defaults:
       run:
         shell: bash
@@ -87,23 +114,53 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: pnpm install --frozen-lockfile --prod=false
-      - run: |
+      - id: key
+        run: |
           mkdir evidence
           echo "$GITHUB_SHA" > evidence/sha
+          key=$(bash scripts/native.sh key ${{ matrix.platform }})
+          echo "native=$key" | tee -a "$GITHUB_OUTPUT" evidence/native
+      # main always compiles, because its run is the evidence for a release.
+      - id: shell
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v6
+        with:
+          path: build/shell/${{ matrix.platform }}
+          key: ${{ steps.key.outputs.native }}
+      - if: matrix.platform == 'ios' && steps.shell.outputs.cache-hit == 'true'
+        name: Boot simulator early
+        run: xcrun simctl boot "$(bash scripts/device.sh)"
+      - run: |
           curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.14.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - if: steps.shell.outputs.cache-hit == 'true'
+        name: Repack JavaScript
+        run: |
+          echo repack >> evidence/native
+          bash scripts/native.sh repack ${{ matrix.platform }}
+      - if: steps.shell.outputs.cache-hit != 'true'
+        name: Compile native app
+        run: |
+          echo compile >> evidence/native
           pnpm exec expo prebuild --platform ${{ matrix.platform }} --no-install
+          bash scripts/native.sh compile ${{ matrix.platform }}
+      - if: steps.shell.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: build/shell/${{ matrix.platform }}
+          key: ${{ steps.key.outputs.native }}
       - if: matrix.platform == 'android'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          android/gradlew -p android :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers 2 --stacktrace 2>&1 | tee evidence/gradle.log
           "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print android/app/build/outputs/apk/release/app-release.apk > evidence/manifest.xml
           python3 scripts/permissions.py evidence/manifest.xml
-      - if: matrix.platform == 'android'
-        uses: actions/cache@v6
+      - id: emulator
+        if: matrix.platform == 'android'
+        uses: actions/cache/restore@v6
         with:
           path: |
             /usr/local/lib/android/sdk/emulator
@@ -111,6 +168,15 @@ jobs:
           key: android-emulator-${{ runner.os }}-${{ hashFiles('scripts/emulator.sh') }}
       - if: matrix.platform == 'android'
         run: bash scripts/emulator.sh
+      # Only main saves this 1 GB image. Copies per pull request filled the quota.
+      - if: matrix.platform == 'android' && github.event_name == 'push' && steps.emulator.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            /usr/local/lib/android/sdk/emulator
+            /usr/local/lib/android/sdk/system-images/android-35/default/x86_64
+          key: android-emulator-${{ runner.os }}-${{ hashFiles('scripts/emulator.sh') }}
       - if: matrix.platform == 'android'
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -119,12 +185,7 @@ jobs:
           disable-animations: true
           script: bash scripts/smoke.sh android
       - if: matrix.platform == 'ios'
-        run: |
-          cd ios
-          pod install 2>&1 | tee ../evidence/pods.log
-          xcodebuild -workspace Signaldev.xcworkspace -scheme Signaldev -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build/ios ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build 2>&1 | tee ../evidence/xcode.log
-          cd ..
-          bash scripts/smoke.sh ios
+        run: bash scripts/smoke.sh ios
       - if: always()
         uses: actions/upload-artifact@v6
         with:
