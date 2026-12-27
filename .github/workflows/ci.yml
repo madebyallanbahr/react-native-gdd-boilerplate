@@ -127,9 +127,6 @@ jobs:
         with:
           path: build/shell/${{ matrix.platform }}
           key: ${{ steps.key.outputs.native }}
-      - if: matrix.platform == 'ios' && steps.shell.outputs.cache-hit == 'true'
-        name: Boot simulator early
-        run: xcrun simctl boot "$(bash scripts/device.sh)"
       - run: |
           curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.14.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"

@@ -10,23 +10,12 @@ if [[ "$1" == android ]]; then
 else
   app=$(find build/ios/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)
   python3 scripts/permissions.py "$app" | tee evidence/privacy.log
-  device=$(bash scripts/device.sh)
+  device=$(bash scripts/simulator.sh udid)
+  if [[ "${CI:-}" == true ]]; then bash scripts/simulator.sh slim; fi
   xcrun simctl bootstatus "$device" -b
   xcrun simctl list devices booted > evidence/device
   xcrun simctl install "$device" "$app"
-  # A simulator that just booted can hold a touch for seconds. Open the app until
-  # it answers fast twice in a row, for at most two minutes. Tests still run once.
-  fast=0
-  limit=$((SECONDS + 120))
-  while ((fast < 2 && SECONDS < limit)); do
-    before=$SECONDS
-    xcrun simctl launch --terminate-running-process "$device" "$APP_ID" > /dev/null
-    took=$((SECONDS - before))
-    echo "launch ${took}s, load $(sysctl -n vm.loadavg)" | tee -a evidence/warmup
-    if ((took <= 3)); then fast=$((fast + 1)); else fast=0; fi
-    sleep 5
-  done
-  xcrun simctl terminate "$device" "$APP_ID" || true
+  bash scripts/simulator.sh settle | tee evidence/settle
   # Cold XCUITest startup can take several minutes on hosted simulators.
   export MAESTRO_DRIVER_STARTUP_TIMEOUT=480000
 fi
