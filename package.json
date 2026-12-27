@@ -33,6 +33,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@expo/repack-app": "0.11.0",
     "@fission-ai/openspec": "^2.4.1",
     "@gltf-transform/core": "^4.5.1",
     "@playwright/test": "^1.66.0",

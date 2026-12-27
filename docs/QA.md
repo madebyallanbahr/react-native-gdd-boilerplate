@@ -37,6 +37,25 @@ Linux, Node 22.23.2, 20/12/2026. Passaram check (12 testes), test:web (2 cenári
 
 A tentativa ao vivo de research com GhostChess recebeu HTTP 403 por limite anônimo do GitHub. A imagem original foi acessada diretamente e o blob conferido. A importação foi validada com resposta simulada.
 
+## Tempo da CI
+
+Compilar o código nativo era a maior parte da espera, e quase nenhum PR muda código nativo. O smoke agora decide assim:
+
+| Situação | O que roda |
+| --- | --- |
+| PR só com docs, referências, skills, specs ou testes sem aparelho | quality, web e bundles. O smoke nativo é dispensado por [changes.mjs](../scripts/changes.mjs) |
+| PR que muda o jogo, com nativo igual | Reaproveita a casca nativa, troca o JavaScript com `@expo/repack-app` e roda todo o Maestro |
+| PR que muda o nativo | Compila tudo e guarda a casca para o próximo push |
+| `main` | Compila tudo, sempre. É a evidência exigida por scripts/candidate.mjs |
+
+A casca é achada pelo [fingerprint do Expo](https://docs.expo.dev/versions/v58.0.0/sdk/fingerprint/) no modo strict, pela versão das ferramentas e pelo próprio [native.sh](../scripts/native.sh). Ela é guardada sem JavaScript, então código antigo não pode ser testado por engano. O arquivo `native` no artefato do smoke diz se a execução usou `compile` ou `repack`. Arquivo que changes.mjs não conhece conta como mudança no app. Um push novo no PR cancela a execução anterior.
+
+Antes de compilar no Android, [ndk.sh](../scripts/ndk.sh) instala e confere NDK e CMake, com até três tentativas só nesse download.
+
+No iOS, [simulator.sh](../scripts/simulator.sh) desliga o Spotlight da máquina e espera 40% de CPU livre duas vezes seguidas antes de testar, por no máximo quatro minutos. Depois `.maestro/aquecer.yaml` abre o jogo uma vez, porque o primeiro fluxo do Maestro é o mais lento. Se o jogo não abrir, ele falha. As medidas ficam em `settle` no artefato. Um simulador recém-ligado sobrecarrega a máquina e [atrasa toques](https://github.com/actions/runner-images/issues/15553). Nenhum teste é repetido.
+
+O repack não serve para build de loja. Para forçar uma compilação em um PR, apague o cache `native-*` em Actions.
+
 ## Revisão visual
 
 `pnpm run capture` abre os estados de tests/captures.json em cada tamanho e monta build/captures/sheet.png, em cor e em cinza a cerca de um terço. Use `gone` para esperar a abertura sair da frente. `pnpm run phone` confere o túnel do `pnpm start` e abre o QR.

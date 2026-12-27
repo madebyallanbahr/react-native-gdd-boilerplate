@@ -10,10 +10,12 @@ if [[ "$1" == android ]]; then
 else
   app=$(find build/ios/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)
   python3 scripts/permissions.py "$app" | tee evidence/privacy.log
-  device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;print(next(d["udid"] for key, devices in json.load(sys.stdin)["devices"].items() if ".iOS-" in key for d in devices if d["name"].startswith("iPhone")))')
+  device=$(bash scripts/simulator.sh udid)
+  if [[ "${CI:-}" == true ]]; then bash scripts/simulator.sh quiet; fi
   xcrun simctl bootstatus "$device" -b
   xcrun simctl list devices booted > evidence/device
   xcrun simctl install "$device" "$app"
+  bash scripts/simulator.sh settle | tee evidence/settle
   # Cold XCUITest startup can take several minutes on hosted simulators.
   export MAESTRO_DRIVER_STARTUP_TIMEOUT=480000
 fi
