@@ -23,4 +23,6 @@ A cadeia P1 → G1 → SIG-01 → [execução](TASKS.md) separa objetivo, experi
 
 [PRO-07 e PRO-08](../openspec/changes/add-casual-references/specs/casual-references/spec.md) definem pesquisa de referência e anúncio e os guias de coleta e boneco palito para P4.
 
+[PRO-09](../openspec/changes/add-runner-references/specs/runner-references/spec.md) define o repertório e o guia de corrida com portão e pilha para P4.
+
 [QUA-01 a QUA-04](../openspec/changes/add-quality-gates/specs/quality-gates/spec.md) definem critérios visuais, origem, portões e bloqueio de produção para P4.

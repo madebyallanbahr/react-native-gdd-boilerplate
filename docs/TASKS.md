@@ -10,5 +10,6 @@
 | QUA-01 a 04 | [add-quality-gates](../openspec/changes/add-quality-gates/tasks.md) | Dono do produto, Arte técnica e Engenharia | [padrão](QUALITY.md), [validador](../scripts/games.mjs), [testes](../tests/games.test.mjs) |
 | PRO-01 a 06 | [add-production-playbook](../openspec/changes/add-production-playbook/tasks.md) | Engenharia, Arte técnica e dono do produto | [skills](../.agents/skills), [testes](../tests/production.test.mjs), [níveis](../src/lib/graphics.ts) |
 | PRO-07 e 08 | [add-casual-references](../openspec/changes/add-casual-references/tasks.md) | Design, Arte técnica e dono do produto | [skill](../.agents/skills/game-references/SKILL.md), [testes](../tests/visual.test.mjs) |
+| PRO-09 | [add-runner-references](../openspec/changes/add-runner-references/tasks.md) | Design e dono do produto | [guia](../.agents/skills/game-level/correr.md), [testes](../tests/visual.test.mjs) |
 
 O estado e as caixas de execução vivem exclusivamente no tasks.md vinculado. Registre execução real com SHA, alvo, comando, resultado, trace ou motivo de bloqueio.

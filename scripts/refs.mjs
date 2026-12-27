@@ -49,7 +49,7 @@ const groups = [
   'left esquerda',
   'right direita',
   'accessibility acessibilidade contrast contraste',
-  'runner corrida endless',
+  'runner corrida endless correr running',
   'architecture arquitetura loop',
   'composition composicao layout',
   'forest floresta',
@@ -65,6 +65,12 @@ const groups = [
   'collect coletar coleta collecting',
   'clean limpar limpeza cleaning',
   'crowd multidao',
+  'gate portao gates portoes',
+  'stack pilha empilhar stacking',
+  'stairs escada escadas',
+  'money dinheiro',
+  'barrel barril barris barrels',
+  'funny humor engracado engracada',
 ];
 const related = {
   chess: ['board', 'grid', 'turn-based', 'table', 'touch'],

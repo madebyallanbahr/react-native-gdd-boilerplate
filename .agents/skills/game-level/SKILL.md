@@ -1,6 +1,6 @@
 ---
 name: game-level
-description: Use ao desenhar fase, mapa, cenário, câmera, enquadramento ou progressão, ao criar ciclo de coletar, empilhar e construir (arcade idle), ou quando a tela está confusa, vazia, repetitiva ou o jogador não acha o próximo toque.
+description: Use ao desenhar fase, mapa, cenário, câmera, enquadramento ou progressão, ao criar ciclo de coletar, empilhar e construir (arcade idle) ou corrida com portões, pilha e multidão (runner), ou quando a tela está confusa, vazia, repetitiva ou o jogador não acha o próximo toque.
 ---
 
 # Cenário e level design
@@ -45,6 +45,10 @@ Apresente uma regra sozinha, combine com uma conhecida, depois vire a expectativ
 ## Coletar e construir
 
 Personagem que junta recurso, carrega e ergue o lugar segue [coletar](coletar.md): ciclo, mapa, variação e versão sem pressão.
+
+## Correr e escolher
+
+Personagem que avança sozinho, junta carga e escolhe um lado segue [correr](correr.md): ciclo, portão que é escolha, pista e humor.
 
 ## Clima
 

@@ -269,7 +269,11 @@ test('PRO-07 e PRO-08 palito, coleta e anúncio nos dois idiomas', (t) => {
     assert.deepEqual(ids(en), ids(pt), en);
   }
   // Guides point at cards by id, not by link.
-  for (const page of ['game-level/coletar.md', 'game-modeling/palito.md']) {
+  for (const page of [
+    'game-level/coletar.md',
+    'game-level/correr.md',
+    'game-modeling/palito.md',
+  ]) {
     const table = readFileSync(`.agents/skills/${page}`, 'utf8')
       .split('## Referências')[1]
       .split('\n## ')[0];
@@ -277,6 +281,22 @@ test('PRO-07 e PRO-08 palito, coleta e anúncio nos dois idiomas', (t) => {
     assert.ok(cards.length > 3, page);
     for (const [, id] of cards)
       assert.ok(existsSync(`references/${id}/note.md`), `${page}: ${id}`);
+  }
+});
+test('PRO-09 corrida, portão e pilha nos dois idiomas', (t) => {
+  const run = lab(t, true);
+  const ids = (q) =>
+    run(['brief', '--offline', '--type', 'gameplay', q]).results.map(
+      (r) => r.id,
+    );
+  for (const [pt, en, first] of [
+    ['correr pilha escada', 'runner stack stairs', 'money-stack'],
+    ['correr pilha ponte atalho', 'running stack ponte atalho', 'shortcut-run'],
+    ['correr barril promessa', 'runner barrel promessa', 'last-war'],
+    ['corrida engraçada portão', 'funny runner gate', 'tall-man-run'],
+  ]) {
+    assert.ok(ids(pt).includes(first), `${pt}: ${ids(pt)}`);
+    assert.deepEqual(ids(en), ids(pt), en);
   }
 });
 test('REF-04 add and index validate structured evidence', (t) => {

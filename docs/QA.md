@@ -45,4 +45,6 @@ Em 26/12/2026, PRO-05 e PRO-06: os seis efeitos foram vistos em um pote e em uma
 
 Em 27/12/2026, PRO-07 e PRO-08: fichas conferidas nas imagens das lojas, exceto Kingshot e Merge Mansion, que vêm de texto. As medidas de coleta e de boneco palito não passaram por bloco cinza nem aparelho.
 
+Em 27/12/2026, PRO-09: sete fichas novas conferidas nas capturas da App Store. Uma das três imagens do dono segue sem jogo identificado. As medidas de corrida não passaram por bloco cinza nem aparelho, e o guia não foi usado por agente independente.
+
 CI verde não aprova arte. Guarde capturas reais por estado e plataforma, aplique design-critique e registre o parecer Q1 a Q7 de [QUALITY](QUALITY.md) na mudança do jogo.
