@@ -50,6 +50,8 @@ Compilar o código nativo era a maior parte da espera, e quase nenhum PR muda c�
 
 A casca é achada pelo [fingerprint do Expo](https://docs.expo.dev/versions/v58.0.0/sdk/fingerprint/) no modo strict, pela versão das ferramentas e pelo próprio [native.sh](../scripts/native.sh). Ela é guardada sem JavaScript, então código antigo não pode ser testado por engano. O arquivo `native` no artefato do smoke diz se a execução usou `compile` ou `repack`. Arquivo que changes.mjs não conhece conta como mudança no app. Um push novo no PR cancela a execução anterior.
 
+Antes de compilar no Android, [ndk.sh](../scripts/ndk.sh) instala e confere NDK e CMake, com até três tentativas só nesse download.
+
 O repack não serve para build de loja. Para forçar uma compilação em um PR, apague o cache `native-*` em Actions.
 
 ## Revisão visual

@@ -139,6 +139,8 @@ jobs:
         run: |
           echo repack >> evidence/native
           bash scripts/native.sh repack ${{ matrix.platform }}
+      - if: matrix.platform == 'android' && steps.shell.outputs.cache-hit != 'true'
+        run: bash scripts/ndk.sh
       - if: steps.shell.outputs.cache-hit != 'true'
         name: Compile native app
         run: |
