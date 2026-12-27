@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: Aquecimento
+---
+# Runs first and only opens the game. The first launch under a cold driver took
+# over a minute on hosted simulators and held the touches of the next steps.
+- launchApp
+- extendedWaitUntil:
+    visible: "Siga o sinal"
+    timeout: 120000
+- tapOn: "Siga o sinal"
+- assertVisible: ".*PARTIDA 1"

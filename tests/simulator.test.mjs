@@ -16,19 +16,23 @@ const devices = {
     ],
   },
 };
-// `loads` are the values the machine reports, one per check.
-function run(command, { loads = [], env = {} } = {}) {
+// `frees` is the idle CPU the machine reports, one per check.
+function run(command, { frees = [], env = {} } = {}) {
   const home = mkdtempSync(join(tmpdir(), 'sim-'));
   const tool = (name, body) =>
     writeFileSync(join(home, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
   writeFileSync(join(home, 'devices.json'), JSON.stringify(devices));
-  writeFileSync(join(home, 'loads'), loads.join('\n') + '\n');
+  writeFileSync(join(home, 'frees'), frees.join('\n') + '\n');
   tool('xcrun', `cat "${home}/devices.json"`);
   tool(
-    'sysctl',
-    `n=$(head -1 "${home}/loads"); if (($(wc -l < "${home}/loads") > 1)); then sed -i 1d "${home}/loads"; fi; echo "{ $n.50 1.00 1.00 }"`,
+    'top',
+    `n=$(head -1 "${home}/frees"); if (($(wc -l < "${home}/frees") > 1)); then sed -i 1d "${home}/frees"; fi
+echo "CPU usage: 1.0% user, 0.0% sys, 99.0% idle"
+echo "CPU usage: 9.1% user, 9.1% sys, $n.8% idle"`,
   );
-  tool('ps', 'echo CPU');
+  // Long enough to break a pipe that closes early.
+  tool('ps', 'seq 200000');
+  tool('sudo', 'exit 0');
   const { status, stdout, stderr } = spawnSync(
     'bash',
     ['scripts/simulator.sh', command],
@@ -64,12 +68,15 @@ test('escolhe um iPhone e desliga só serviços ociosos antes de ligar', () => {
   assert.equal(run('slim', { env: { CI: '' } }).status, 2);
 });
 
-test('espera a carga baixar e segue com aviso se não baixar', () => {
-  const calm = run('settle', { loads: [450, 200, 59] });
+test('espera a CPU folgar duas vezes e segue com aviso se não folgar', () => {
+  const calm = run('settle', { frees: [3, 45, 20, 41, 60] });
   assert.equal(calm.status, 0, calm.output);
-  assert.match(calm.output, /load 450[\s\S]*load 200[\s\S]*load 59, testing/);
+  assert.deepEqual(
+    [...calm.output.matchAll(/cpu free (\d+)%/g)].map((m) => Number(m[1])),
+    [3, 45, 20, 41, 60],
+  );
   assert.doesNotMatch(calm.output, /warning/);
-  const busy = run('settle', { loads: [450], env: { SETTLE_LIMIT: '0' } });
+  const busy = run('settle', { frees: [5], env: { SETTLE_LIMIT: '0' } });
   assert.equal(busy.status, 0, busy.output);
-  assert.match(busy.output, /::warning::Simulator still busy, load 450/);
+  assert.match(busy.output, /::warning::Simulator still busy/);
 });

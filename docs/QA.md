@@ -52,7 +52,7 @@ A casca é achada pelo [fingerprint do Expo](https://docs.expo.dev/versions/v58.
 
 Antes de compilar no Android, [ndk.sh](../scripts/ndk.sh) instala e confere NDK e CMake, com até três tentativas só nesse download.
 
-No iOS, [simulator.sh](../scripts/simulator.sh) desliga serviços que o jogo não usa, como Siri, Saúde e Mapas, e espera a carga da máquina ficar abaixo de 60 antes de testar, por no máximo oito minutos. As medidas ficam em `settle` no artefato. Um simulador recém-ligado passa de 400 e [atrasa toques](https://github.com/actions/runner-images/issues/15553). Nenhum teste é repetido.
+No iOS, [simulator.sh](../scripts/simulator.sh) desliga serviços que o jogo não usa, como Siri, Saúde e Mapas, e espera 40% de CPU livre duas vezes seguidas antes de testar, por no máximo quatro minutos. Depois `.maestro/aquecer.yaml` abre o jogo uma vez, porque o primeiro fluxo do Maestro é o mais lento. Se o jogo não abrir, ele falha. As medidas ficam em `settle` no artefato. Um simulador recém-ligado sobrecarrega a máquina e [atrasa toques](https://github.com/actions/runner-images/issues/15553). Nenhum teste é repetido.
 
 O repack não serve para build de loja. Para forçar uma compilação em um PR, apague o cache `native-*` em Actions.
 
