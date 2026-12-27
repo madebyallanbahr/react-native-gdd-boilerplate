@@ -52,6 +52,14 @@ const groups = [
   'runner corrida endless',
   'architecture arquitetura loop',
   'composition composicao layout',
+  'forest floresta',
+  'tree arvore trees arvores',
+  'nature natureza',
+  'island ilha',
+  'mountain montanha',
+  'furniture movel moveis',
+  'dungeon masmorra',
+  'animal animais animals',
 ];
 const related = {
   chess: ['board', 'grid', 'turn-based', 'table', 'touch'],

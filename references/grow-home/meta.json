@@ -1,0 +1,14 @@
+{
+  "title": "Grow Home",
+  "type": "gameplay",
+  "tags": ["gameplay", "game", "3d", "robô", "escalada", "natureza"],
+  "direction": {
+    "style": ["low poly"],
+    "color": ["red", "blue"],
+    "detail": ["flat shading", "fog"]
+  },
+  "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323320/ss_1ac2691190f5031656fdcf458a5cdf464940e269.600x338.jpg?t=1773071765",
+  "date": "2026-12-26",
+  "rights": "Steam · Reflections, a Ubisoft Studio. Apenas consulta. Direitos da imagem não verificados, sem autorização de reprodução.",
+  "assets": []
+}

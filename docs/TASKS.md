@@ -8,5 +8,6 @@
 | DEV-01 a 03 | [add-device-validation](../openspec/changes/add-device-validation/tasks.md) | QA e dono do produto | [texto ampliado](../.maestro/ampliado/texto.yaml), [contraste](../tests/contrast.spec.ts), [roteiro](DEVICES.md) |
 | ORB-01 a 05, ART-05 | [add-orbit](../openspec/changes/add-orbit/tasks.md) | Design, Engenharia e QA | [regras](../tests/orbit.test.mjs), [web](../tests/orbit.spec.ts), [nativo](../.maestro/orbita.yaml) |
 | QUA-01 a 04 | [add-quality-gates](../openspec/changes/add-quality-gates/tasks.md) | Dono do produto, Arte técnica e Engenharia | [padrão](QUALITY.md), [validador](../scripts/games.mjs), [testes](../tests/games.test.mjs) |
+| PRO-01 a 06 | [add-production-playbook](../openspec/changes/add-production-playbook/tasks.md) | Engenharia, Arte técnica e dono do produto | [skills](../.agents/skills), [testes](../tests/production.test.mjs), [níveis](../src/lib/graphics.ts) |
 
 O estado e as caixas de execução vivem exclusivamente no tasks.md vinculado. Registre execução real com SHA, alvo, comando, resultado, trace ou motivo de bloqueio.

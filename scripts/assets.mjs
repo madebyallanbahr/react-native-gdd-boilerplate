@@ -69,8 +69,8 @@ function checkStage({ stage, provenance: p }, owner) {
 export function checkEntry(entry, { scenes = {}, ...options } = {}) {
   const errors = [];
   const fail = (message) => errors.push(`${entry?.file ?? '?'}: ${message}`);
-  if (!/^[a-z0-9-]+\.(png|glb|wav)$/.test(entry?.file ?? ''))
-    fail('nome deve ser kebab-case .png, .glb ou .wav');
+  if (!/^[a-z0-9-]+\.(png|glb|wav|mp3)$/.test(entry?.file ?? ''))
+    fail('nome deve ser kebab-case .png, .glb, .wav ou .mp3');
   if (!Object.hasOwn(scenes, entry?.scene ?? '')) fail('cena sem orçamento');
   return [...errors, ...checkRights(entry, options)];
 }
@@ -172,7 +172,36 @@ export function inspectWav(bytes) {
   if (format !== 1 || bits !== 16 || channels < 1 || channels > 2 || !rate)
     throw Error('use PCM de 16 bits mono ou estéreo');
   if (memory !== b.length - 44) throw Error('WAV truncado');
-  return { seconds: memory / (rate * channels * 2), memory };
+  let power = 0;
+  for (let at = 44; at + 1 < b.length; at += 2)
+    power += (b.readInt16LE(at) / 32768) ** 2;
+  // Average level in dB. The peak says nothing about how loud a sound feels.
+  const loud = 10 * Math.log10(power / (memory / 2) || 1e-12);
+  return { seconds: memory / (rate * channels * 2), memory, loud };
+}
+
+// Music and room sound: MPEG-1 Layer III, one constant rate from end to end.
+// It is decoded while it plays, so it costs about its own size in memory.
+export function inspectMp3(bytes) {
+  const b = Buffer.from(bytes);
+  const kbps = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256];
+  const rates = [44100, 48000, 32000];
+  let frames = 0;
+  let rate = 0;
+  for (let at = 0; at < b.length;) {
+    const speed = kbps[b[at + 2] >> 4];
+    const hertz = rates[(b[at + 2] >> 2) & 3];
+    if (b[at] !== 0xff || (b[at + 1] & 0xfe) !== 0xfa || !speed || !hertz)
+      throw Error('use MP3 MPEG-1 Layer III sem etiquetas');
+    if (rate && rate !== hertz) throw Error('MP3 com taxa variável');
+    rate = hertz;
+    const size = Math.floor((144000 * speed) / hertz) + ((b[at + 2] >> 1) & 1);
+    if (at + size > b.length) throw Error('MP3 truncado');
+    at += size;
+    frames++;
+  }
+  if (!frames) throw Error('MP3 vazio');
+  return { seconds: (frames * 1152) / rate, memory: b.length };
 }
 
 export async function inspectGlb(bytes) {
@@ -200,13 +229,21 @@ export async function measure(file, bytes) {
     ? inspectPng(bytes)
     : file.endsWith('.wav')
       ? inspectWav(bytes)
-      : await inspectGlb(bytes);
+      : file.endsWith('.mp3')
+        ? inspectMp3(bytes)
+        : await inspectGlb(bytes);
   const errors = [];
   if (bytes.length > 1024 * 1024) errors.push(`${file}: acima de 1 MiB`);
   if (file.endsWith('.png') && Math.max(info.width, info.height) > 1024)
     errors.push(`${file}: PNG acima de 1024 px por eixo`);
   if (file.endsWith('.wav') && !(info.seconds > 0 && info.seconds <= 3))
     errors.push(`${file}: efeito WAV fora de 0 a 3 s`);
+  if (file.endsWith('.wav') && info.loud < -26)
+    errors.push(
+      `${file}: ${info.loud.toFixed(1)} dB de média, some no celular. Use -26 dB ou mais, perto de -20`,
+    );
+  if (file.endsWith('.mp3') && !(info.seconds >= 10 && info.seconds <= 90))
+    errors.push(`${file}: trilha MP3 fora de 10 a 90 s`);
   if (file.endsWith('.glb')) {
     if (info.textures)
       errors.push(`${file}: use GLB sem texturas neste perfil`);

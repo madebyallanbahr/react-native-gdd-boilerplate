@@ -103,6 +103,22 @@ Os filtros --style, --color, --material e --detail exigem todos os valores, incl
 
 Consulte o [vocabulário PT/EN](../scripts/direction.mjs) para variantes. Valores desconhecidos em campos estruturados são inválidos. No texto livre ficam como termos comuns. Estilo é uma interpretação editorial da captura. Títulos, notas, tags automáticas e nomes de arquivo não confirmam direção. Sem cobertura em uma ficha, brief pode consultar os mesmos índices de REF-03. A consulta continua local. Research força a tentativa e --offline impede a rede.
 
+## Low poly, cartum e contorno
+
+```sh
+pnpm run refs brief --offline --type gameplay "ilha low poly"
+pnpm run refs brief --offline --type gameplay "contorno cel shading"
+pnpm run refs brief --offline --type gameplay "jogo mobile low poly"
+pnpm run refs research --offline --type gameplay --detail "fog"
+pnpm run refs brief --offline --type asset-3d "masmorra low poly"
+```
+
+O vocabulário aceita low poly, cel shading e monochrome em estilo, amarelo e turquesa em cor, e facetado, névoa e desfoque de fundo em detalhe. Use a galeria para decidir forma, paleta e separação de planos. O método está em [low-poly](../.agents/skills/game-modeling/low-poly.md) e em [game-effects](../.agents/skills/game-effects/SKILL.md).
+
+[Lumberjack](../references/lumberjack/note.md) é a referência de jogo casual de um dedo para celular, com ciclo, dados públicos da loja e queixas de jogadores. Instalações e presença de anúncios não informam receita nem lucro.
+
+As demais galerias são de PC. Elas orientam estilo, não o tamanho do alvo nem o desempenho no celular.
+
 ## Objetos e espaços em jogos mobile
 
 Agentes locais podem consultar as fichas versionadas diretamente na raiz deste checkout. Deixe `REFS_DIR` sem definir para usar `references/`. O índice é reconstruído em memória. Para obter as fontes e os limites de uso, abra `references/<id>/meta.json` e `note.md`. Os números junto aos links das capturas indicam a posição na galeria do iPhone nos EUA em 22/12/2026. Os links podem mudar por região ou atualização. As capturas não demonstram gestos, som, vibração ou tolerâncias.

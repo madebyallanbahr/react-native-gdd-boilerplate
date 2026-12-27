@@ -1,0 +1,14 @@
+{
+  "title": "SUPERHOT",
+  "type": "gameplay",
+  "tags": ["gameplay", "game", "3d", "ação", "tiro"],
+  "direction": {
+    "style": ["low poly", "minimalist"],
+    "color": ["white", "red", "black"],
+    "detail": ["flat shading"]
+  },
+  "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322500/ss_ae4a994de7b15e3cec3e56ae714cf7a44c7188cf.600x338.jpg?t=1726509130",
+  "date": "2026-12-26",
+  "rights": "Steam · SUPERHOT Team. Apenas consulta. Direitos da imagem não verificados, sem autorização de reprodução.",
+  "assets": []
+}
