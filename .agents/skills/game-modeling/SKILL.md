@@ -1,13 +1,13 @@
 ---
 name: game-modeling
-description: Use ao criar, importar ou corrigir modelo 3D, personagem, objeto, cenário ou textura (Blender, bpy, GLB, UV, PBR, Poly Haven, low poly), ou quando a peça parece de brinquedo, chapada, manchada ou fora de escala.
+description: Use ao criar, importar ou corrigir modelo 3D, personagem, objeto, cenário ou textura (Blender, bpy, GLB, UV, PBR, Poly Haven, low poly, boneco palito ou stickman), ou quando a peça parece de brinquedo, chapada, manchada ou fora de escala.
 ---
 
 # Modelagem e texturas
 
 A câmera do jogo vem antes do modelo. Modele só o que ela vê, no tamanho real, e julgue pela tela do celular.
 
-Leia docs/QUALITY.md e docs/ART.md. O preparo do Blender está em ART. Medidas, triângulos e divisão de peças por tipo de objeto estão em [medidas.md](medidas.md). Estilo de poucas faces: [low-poly.md](low-poly.md).
+Leia docs/QUALITY.md e docs/ART.md. O preparo do Blender está em ART. Medidas, triângulos e divisão de peças por tipo de objeto estão em [medidas.md](medidas.md). Estilo de poucas faces: [low-poly.md](low-poly.md). Personagem liso e sem rosto: [palito.md](palito.md).
 
 ## Ordem
 

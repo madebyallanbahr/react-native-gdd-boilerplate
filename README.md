@@ -26,7 +26,7 @@ Comece por [produto](docs/PRD.md), [design](docs/GDD.md), [fluxo OpenSpec](docs/
 
 As skills em [.agents/skills](.agents/skills) cobrem o caminho inteiro. Peça pelo assunto ou siga a ordem:
 
-1. grill-me e [GDD](docs/templates/GDD.md): ideia, câmera, tabela de gestos e tabela de som.
+1. game-references, grill-me e [GDD](docs/templates/GDD.md): o que já existe, ideia, câmera, tabela de gestos e tabela de som.
 2. game-level: planta e bloco cinza jogável.
 3. game-modeling, game-rendering e game-effects: uma peça e um cenário finais, com luz gravada, contorno no que se toca e níveis gráficos.
 4. game-interaction e game-audio: gesto, tutorial, menu, música e efeito na mesma fatia.

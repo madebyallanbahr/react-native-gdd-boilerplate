@@ -1,6 +1,6 @@
 ---
 name: game-level
-description: Use ao desenhar fase, mapa, cenário, câmera, enquadramento ou progressão, ou quando a tela está confusa, vazia, repetitiva ou o jogador não acha o próximo toque.
+description: Use ao desenhar fase, mapa, cenário, câmera, enquadramento ou progressão, ao criar ciclo de coletar, empilhar e construir (arcade idle), ou quando a tela está confusa, vazia, repetitiva ou o jogador não acha o próximo toque.
 ---
 
 # Cenário e level design
@@ -41,6 +41,10 @@ Mostre o objetivo antes de cobrar o caminho. Dê um lugar seguro para testar a r
 ## Progressão
 
 Apresente uma regra sozinha, combine com uma conhecida, depois vire a expectativa. Suba uma dificuldade por vez: tempo, espaço ou escolha. A cada três ou quatro fases, uma respira. Em jogo relaxante, a variação vem de objeto, pessoa e lugar, e não de punição.
+
+## Coletar e construir
+
+Personagem que junta recurso, carrega e ergue o lugar segue [coletar](coletar.md): ciclo, mapa, variação e versão sem pressão.
 
 ## Clima
 
