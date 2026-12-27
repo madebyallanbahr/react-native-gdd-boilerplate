@@ -11,7 +11,7 @@ else
   app=$(find build/ios/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)
   python3 scripts/permissions.py "$app" | tee evidence/privacy.log
   device=$(bash scripts/simulator.sh udid)
-  if [[ "${CI:-}" == true ]]; then bash scripts/simulator.sh slim; fi
+  if [[ "${CI:-}" == true ]]; then bash scripts/simulator.sh quiet; fi
   xcrun simctl bootstatus "$device" -b
   xcrun simctl list devices booted > evidence/device
   xcrun simctl install "$device" "$app"
