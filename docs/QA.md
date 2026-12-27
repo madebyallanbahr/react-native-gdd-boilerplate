@@ -52,6 +52,8 @@ A casca é achada pelo [fingerprint do Expo](https://docs.expo.dev/versions/v58.
 
 Antes de compilar no Android, [ndk.sh](../scripts/ndk.sh) instala e confere NDK e CMake, com até três tentativas só nesse download.
 
+No iOS, o smoke espera o simulador responder antes de testar, por no máximo dois minutos, e grava as medidas em `warmup`. Nenhum teste é repetido.
+
 O repack não serve para build de loja. Para forçar uma compilação em um PR, apague o cache `native-*` em Actions.
 
 ## Revisão visual
