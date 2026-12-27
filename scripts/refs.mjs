@@ -60,6 +60,11 @@ const groups = [
   'furniture movel moveis',
   'dungeon masmorra',
   'animal animais animals',
+  'stickman palito',
+  'ad anuncio ads anuncios',
+  'collect coletar coleta collecting',
+  'clean limpar limpeza cleaning',
+  'crowd multidao',
 ];
 const related = {
   chess: ['board', 'grid', 'turn-based', 'table', 'touch'],

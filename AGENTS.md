@@ -15,6 +15,7 @@ Leia a skill do assunto antes de começar, não depois do problema:
 | Trabalho | Skill |
 | --- | --- |
 | Decidir uma feature | grill-me |
+| Referência, concorrente e anúncio | game-references |
 | Planejar, implementar e arquivar | game-change |
 | Fase, mapa, cenário e câmera | game-level |
 | Origem, licença e registro de arte | game-art |

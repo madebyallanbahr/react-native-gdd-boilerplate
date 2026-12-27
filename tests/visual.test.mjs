@@ -1,7 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, cpSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { visualEntries, visualSources } from '../scripts/visual.mjs';
@@ -245,6 +252,32 @@ test('PRO-06 repertório low poly, contorno e acervos CC0', (t) => {
   for (const row of run(['index', '--type', 'asset-3d']))
     if (/^(kenney|quaternius)/.test(row.id))
       assert.match(row.rights, /^CC0 declarado na página/);
+});
+test('PRO-07 e PRO-08 palito, coleta e anúncio nos dois idiomas', (t) => {
+  const run = lab(t, true);
+  const ids = (q) =>
+    run(['brief', '--offline', '--type', 'gameplay', q]).results.map(
+      (r) => r.id,
+    );
+  for (const [pt, en, first] of [
+    ['palito floresta', 'stickman forest', 'join-lumberjack'],
+    ['palito coletar', 'stickman collect', 'burger-please'],
+    ['anúncio limpar', 'ad cleaning', 'design-show'],
+    ['multidão palito', 'stickman crowd', 'count-masters'],
+  ]) {
+    assert.equal(ids(pt)[0], first, pt);
+    assert.deepEqual(ids(en), ids(pt), en);
+  }
+  // Guides point at cards by id, not by link.
+  for (const page of ['game-level/coletar.md', 'game-modeling/palito.md']) {
+    const table = readFileSync(`.agents/skills/${page}`, 'utf8')
+      .split('## Referências')[1]
+      .split('\n## ')[0];
+    const cards = [...table.matchAll(/\| ([a-z][a-z-]+) \|$/gm)];
+    assert.ok(cards.length > 3, page);
+    for (const [, id] of cards)
+      assert.ok(existsSync(`references/${id}/note.md`), `${page}: ${id}`);
+  }
 });
 test('REF-04 add and index validate structured evidence', (t) => {
   const run = lab(t);

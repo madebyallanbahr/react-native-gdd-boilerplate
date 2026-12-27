@@ -119,6 +119,16 @@ O vocabulário aceita low poly, cel shading e monochrome em estilo, amarelo e tu
 
 As demais galerias são de PC. Elas orientam estilo, não o tamanho do alvo nem o desempenho no celular.
 
+## Boneco palito, coleta e promessa de anúncio
+
+```sh
+pnpm run refs brief --offline --type gameplay "palito floresta"
+pnpm run refs brief --offline --type gameplay "palito coletar"
+pnpm run refs brief --offline --type gameplay "anúncio limpar"
+```
+
+O método está em [game-references](../.agents/skills/game-references/SKILL.md), o ciclo em [coletar](../.agents/skills/game-level/coletar.md) e o personagem em [palito](../.agents/skills/game-modeling/palito.md). Um anúncio que não mostra o jogo ainda diz o que chamou atenção. Registre a promessa, o que o jogo entrega e o teste.
+
 ## Objetos e espaços em jogos mobile
 
 Agentes locais podem consultar as fichas versionadas diretamente na raiz deste checkout. Deixe `REFS_DIR` sem definir para usar `references/`. O índice é reconstruído em memória. Para obter as fontes e os limites de uso, abra `references/<id>/meta.json` e `note.md`. Os números junto aos links das capturas indicam a posição na galeria do iPhone nos EUA em 22/12/2026. Os links podem mudar por região ou atualização. As capturas não demonstram gestos, som, vibração ou tolerâncias.

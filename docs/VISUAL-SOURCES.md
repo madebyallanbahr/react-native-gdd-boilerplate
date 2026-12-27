@@ -69,3 +69,20 @@ Inspeção das galerias oficiais em 600 × 338 na Steam, das oito capturas do Lu
 | [Lumberjack - Chop Wood](https://play.google.com/store/apps/details?id=com.dobrogames.lumberjack) | [Boneco no anel, área tracejada e barra única](../references/lumberjack/note.md) |
 
 Pacotes com CC0 declarado na página: Kenney [Nature](https://kenney.nl/assets/nature-kit), [Furniture](https://kenney.nl/assets/furniture-kit), [City Suburban](https://kenney.nl/assets/city-kit-suburban) e [Mini Dungeon](https://kenney.nl/assets/mini-dungeon); Quaternius [Ultimate Nature](https://quaternius.com/packs/ultimatenature.html) e [Animated Animals](https://quaternius.com/packs/ultimateanimatedanimals.html). Só a prévia foi vista. Geometria, escala e animação não foram conferidas.
+
+## PRO-07 · Boneco palito, coleta e anúncio em 27/12/2026
+
+Capturas das lojas e quadros de trailer vistos na origem, fora do repositório. Kingshot e Merge Mansion vêm de texto, sem anúncio assistido. A biblioteca de anúncios da Meta não foi aberta. Só links e análise própria aqui.
+
+| Fonte | Indício usado |
+| --- | --- |
+| [Join Lumberjack: Craft & Build](https://apps.apple.com/us/app/join-lumberjack-craft-build/id1612417093) | [Floresta que vira tocos e casa](../references/join-lumberjack/note.md) |
+| [Farm Land: Farming Life Game](https://apps.apple.com/us/app/farm-land-farming-life-game/id1563700162) | [Uma cor por papel e gesto de perto](../references/farm-land/note.md) |
+| [My Mini Mart](https://apps.apple.com/us/app/my-mini-mart/id1592004814) | [Acessório no lugar do rosto e pilha visível](../references/mini-mart/note.md) |
+| [Burger Please!](https://apps.apple.com/us/app/burger-please/id1668713081) | [Cliente neutro, jogador colorido e fila](../references/burger-please/note.md) |
+| [Count Masters: Crowd Runner 3D](https://apps.apple.com/us/app/count-masters-crowd-runner-3d/id1568245971) | [Multidão legível com duas cores e um número](../references/count-masters/note.md) |
+| [Real War: Not Fake](https://apps.apple.com/us/app/real-war-not-fake/id6753818799) | [O jogo do anúncio feito de propósito](../references/real-war/note.md) |
+| [Kingshot](https://www.asa.org.uk/rulings/century-games-pte-ltd.html) | [Coleta anunciada, estratégia entregue](../references/kingshot/note.md) |
+| [Design Show e Makeover Time](https://play.google.com/store/apps/details?id=com.zbs.designshow.android) | [Limpeza anunciada, combinar peças entregue](../references/design-show/note.md) |
+| [Merge Mansion](https://fakeadgames.com/archive/merge-mansion) | [Segredo anunciado, juntar itens entregue](../references/merge-mansion/note.md) |
+| [Cozy Repair](https://play.google.com/store/apps/details?id=com.fc.electronic.repair.shop.simulator) | [Antes e depois, com arte de loja mais rica que o jogo](../references/cozy-repair/note.md) |
