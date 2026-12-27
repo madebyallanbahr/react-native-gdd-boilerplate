@@ -16,7 +16,8 @@ check() {
     fi
   done
   avd=$(mktemp -d)
-  echo no | ANDROID_AVD_HOME="$avd" "$bin/avdmanager" create avd --force -n probe --package "$package" || status=1
+  # Not a pipe: with pipefail, a tool that ends before reading "no" would fail.
+  ANDROID_AVD_HOME="$avd" "$bin/avdmanager" create avd --force -n probe --package "$package" <<<no || status=1
   rm -rf "$avd"
   return "$status"
 }
