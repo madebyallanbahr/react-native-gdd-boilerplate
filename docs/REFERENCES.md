@@ -150,3 +150,13 @@ O teste compara os dois primeiros resultados em português e inglês, com e sem 
 | desmontar objetos | disassemble objects | Remoção de peças e puzzle mecânico |
 
 Na terceira posição, palavras do título podem produzir coincidências como The Room Pocket para “room” e Assemble with Care para “assemble”. Confira a evidência antes de usar esses resultados.
+
+## Corrida, portão e pilha
+
+```sh
+pnpm run refs brief --offline --type gameplay "correr portão"
+pnpm run refs brief --offline --type gameplay "correr pilha escada"
+pnpm run refs brief --offline --type gameplay "corrida engraçada"
+```
+
+O ciclo, a conta do portão e o humor estão em [correr](../.agents/skills/game-level/correr.md).

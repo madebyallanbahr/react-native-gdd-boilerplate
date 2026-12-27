@@ -86,3 +86,17 @@ Capturas das lojas e quadros de trailer vistos na origem, fora do repositório. 
 | [Design Show e Makeover Time](https://play.google.com/store/apps/details?id=com.zbs.designshow.android) | [Limpeza anunciada, combinar peças entregue](../references/design-show/note.md) |
 | [Merge Mansion](https://fakeadgames.com/archive/merge-mansion) | [Segredo anunciado, juntar itens entregue](../references/merge-mansion/note.md) |
 | [Cozy Repair](https://play.google.com/store/apps/details?id=com.fc.electronic.repair.shop.simulator) | [Antes e depois, com arte de loja mais rica que o jogo](../references/cozy-repair/note.md) |
+
+## PRO-09 · Corrida, portão e pilha em 27/12/2026
+
+Partiu de três imagens enviadas pelo dono, que não entram no repositório. A da multidão é a primeira captura de [Count Masters](../references/count-masters/note.md). A do barril tem o mesmo tipo de soldado de Last War, com origem do anúncio não confirmada. A da escada de dinheiro não foi identificada, e Money Stack Run é só o jogo mais parecido encontrado. As demais capturas foram abertas na App Store. Nenhum jogo foi jogado.
+
+| Fonte | Indício usado |
+| --- | --- |
+| [Last War: Survival](https://apps.apple.com/us/app/last-war-survival/id6448786147) | [Prêmio em cima do obstáculo, com o custo escrito](../references/last-war/note.md) |
+| [Money Stack Run: Cash Rush](https://apps.apple.com/us/app/money-stack-run-cash-rush/id6783236377) | [Pilha que vira escada](../references/money-stack/note.md) |
+| [Run Rich 3D](https://apps.apple.com/us/app/run-rich-3d/id1568102990) | [Estado na roupa e no andar](../references/run-rich/note.md) |
+| [Shortcut Run](https://apps.apple.com/us/app/shortcut-run/id1533397036) | [Carga gasta para cortar caminho](../references/shortcut-run/note.md) |
+| [Roof Rails](https://apps.apple.com/us/app/roof-rails/id1524760095) | [Carga que muda o tamanho do corpo](../references/roof-rails/note.md) |
+| [Tall Man Run](https://apps.apple.com/us/app/tall-man-run/id1599121822) | [Corpo como placar](../references/tall-man-run/note.md) |
+| [Not a Fake Ad](https://apps.apple.com/us/app/not-a-fake-ad/id6828212029) | [Coleção de jogos de anúncio](../references/not-fake-ad/note.md) |
