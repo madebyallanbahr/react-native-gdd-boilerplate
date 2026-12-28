@@ -8,7 +8,7 @@ Todo jogo, atual ou futuro, usa assets refinados e level design limpo, moderno e
 
 ## Jogos mobile
 
-Leia docs/SPEC.md antes de alterar comportamento. Para features novas use a skill local grill-me e depois game-change. Os arquivos em .agents/skills são canônicos. Claude lê os mesmos por links em .claude/skills. Em clientes sem descoberta automática leia o SKILL.md diretamente.
+Em jogo novo comece por [docs/BRIEF.md](docs/BRIEF.md): sem as respostas mínimas do dono, não escreva código nem arte. Leia docs/SPEC.md antes de alterar comportamento. Para features novas use a skill local grill-me e depois game-change. Os arquivos em .agents/skills são canônicos. Claude lê os mesmos por links em .claude/skills. Em clientes sem descoberta automática leia o SKILL.md diretamente.
 
 Leia a skill do assunto antes de começar, não depois do problema:
 

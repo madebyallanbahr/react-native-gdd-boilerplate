@@ -43,6 +43,36 @@ test('PRO-01 cada skill se encontra, se descreve e aponta para o que existe', ()
   }
 });
 
+test('PRO-10 o brief diz quem responde, pergunta o mesmo e aponta para o que existe', () => {
+  const guide = readFileSync('docs/BRIEF.md', 'utf8');
+  const form = readFileSync('docs/templates/BRIEF.md', 'utf8');
+  const items = guide.match(/^- \[ \] .+/gm);
+  assert.ok(items.length > 30);
+  for (const item of items)
+    assert.match(item, /^- \[ \] \*\*(Dono|IA|Prova)\*\* /);
+  assert.equal(
+    guide.match(/^\| \d \|/gm).length,
+    form.match(/^\d\. /gm).length,
+  );
+  for (const gate of [1, 2, 3, 4]) {
+    const stage = guide.split(`### ${gate}. `)[1].split('\n##')[0];
+    assert.match(stage, /\*\*Dono\*\* Aprovação escrita/);
+  }
+  for (const [page, folder] of [
+    [guide, 'docs'],
+    [form, 'docs/templates'],
+  ])
+    for (const [, link] of page.matchAll(/\]\((?!https?:)([^)#]+)/g))
+      assert.ok(existsSync(join(folder, link)), link);
+  for (const path of [
+    'AGENTS.md',
+    'README.md',
+    '.agents/skills/grill-me/SKILL.md',
+    '.agents/skills/game-change/SKILL.md',
+  ])
+    assert.match(readFileSync(path, 'utf8'), /docs\/BRIEF\.md/, path);
+});
+
 const wav = (volume, count = 4000) => {
   const b = Buffer.alloc(44 + count * 2);
   b.write('RIFF', 0);

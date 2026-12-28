@@ -24,7 +24,7 @@ Comece por [produto](docs/PRD.md), [design](docs/GDD.md), [fluxo OpenSpec](docs/
 
 ## Produzir um jogo
 
-As skills em [.agents/skills](.agents/skills) cobrem o caminho inteiro. Peça pelo assunto ou siga a ordem:
+As skills em [.agents/skills](.agents/skills) cobrem o caminho inteiro. Antes, responda as oito perguntas do [brief](docs/BRIEF.md), que também traz o checklist de cada etapa. Peça pelo assunto ou siga a ordem:
 
 1. game-references, grill-me e [GDD](docs/templates/GDD.md): o que já existe, ideia, câmera, tabela de gestos e tabela de som.
 2. game-level: planta e bloco cinza jogável.
